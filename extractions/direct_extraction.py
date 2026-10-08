@@ -2,7 +2,7 @@ import json
 import yaml
 
 
-def run_agent_1(json_path, yaml_path):
+def extract_metadata(json_path, yaml_path):
 
     # Open the JSON file
     with open(json_path, "r") as file:
@@ -29,4 +29,4 @@ def run_agent_1(json_path, yaml_path):
             sort_keys=False
         )
 
-    print("Agent 1 complete.")
+    print("Metadata extraction complete.")

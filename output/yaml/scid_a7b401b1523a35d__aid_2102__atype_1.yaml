@@ -1,0 +1,77 @@
+scenario:
+  sid: null
+  ego_id: null
+  current_time: null
+  future_time: null
+  related_agent_ids: []
+  related_qa_ids: []
+environment:
+  intersection_type: 4-way
+  lane_count: null
+  road_lane_description: null
+  traffic_controls:
+    traffic_light:
+      present: null
+      state: null
+      distance_m: null
+    stop_sign:
+      present: null
+  road_features:
+    crosswalk:
+      present: null
+      distance_m: null
+    speed_bump:
+      present: true
+      distance_m: 1
+  intersection_center:
+    front_m: 9
+    behind_m: null
+    left_m: null
+    right_m: 22
+ego:
+  id: null
+  speed_mps: null
+  motion: null
+  maneuver: null
+  lane:
+    description: null
+    index_from_left: null
+    index_from_right: null
+  intersection_state: null
+  position_relative_to_intersection:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+    distance_m: null
+  heading:
+    relative_to_intersection: null
+  traffic_controls:
+    traffic_light:
+      present: null
+      state: null
+    stop_sign:
+      present: null
+    crosswalk:
+      present: null
+      distance_m: null
+    speed_bump:
+      present: null
+      distance_m: null
+  future_action: null
+surrounding_agents: []
+interactions: []
+behaviors:
+  ego:
+    name: null
+    parameters: {}
+  surrounding_agents: []
+source:
+  env_q: []
+  env_a: []
+  ego_q: []
+  ego_a: []
+  sur_q: []
+  sur_a: []
+  int_q: []
+  int_a: []

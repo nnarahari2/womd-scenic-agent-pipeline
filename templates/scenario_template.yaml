@@ -6,6 +6,7 @@ scenario:
   related_agent_ids: []
   related_qa_ids: []
 
+
 environment:
   intersection_type: null
   lane_count: null
@@ -15,6 +16,7 @@ environment:
     traffic_light:
       present: null
       state: null
+      distance_m: null
 
     stop_sign:
       present: null
@@ -154,7 +156,7 @@ behaviors:
 
   surrounding_agents: []
 
-  # Each surrounding behavior:
+  # Each surrounding behavior should follow this structure:
   #
   # - agent_id: null
   #   name: null
