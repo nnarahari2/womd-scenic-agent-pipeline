@@ -1,10 +1,16 @@
 scenario:
-  sid: null
-  ego_id: null
-  current_time: null
-  future_time: null
-  related_agent_ids: []
-  related_qa_ids: []
+  sid: 2b1c16edcb3ac7f2
+  ego_id: 403
+  current_time: 1.0
+  future_time: 3.0
+  related_agent_ids:
+  - 313
+  - 403
+  - 302
+  related_qa_ids:
+  - 0
+  - 1
+  - 2
 environment:
   intersection_type: 4-way
   lane_count: 2
