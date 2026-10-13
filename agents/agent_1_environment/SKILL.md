@@ -1,478 +1,207 @@
 
 # Agent 1 — Environment Extraction
 
-## Purpose
-
-Agent 1 extracts environmental information from WOMD-Reasoning JSON question-answer pairs and updates the `environment` section of the existing scenario YAML.
-
-This agent is part of the WOMD → YAML → Scenic → CARLA pipeline.
-
-The agent must:
-- Read the environment questions and answers.
-- Examine the existing YAML structure.
-- Extract only information supported by the answers.
-- Update only the `environment` section.
-- Preserve every other YAML section.
-- Return complete, valid YAML.
-
-Do not invent missing information.
-
-## Input
-
-The input contains two fields:
-
-### environment_question_answer_pairs
-
-A list of question-answer pairs derived from:
-- `env_q`
-- `env_a`
-
-Each pair contains:
-- `question`
-- `answer`
-
-### current_yaml
-
-The complete current scenario YAML.
-
-Use its existing structure and field names exactly.
-
-Do not create additional fields or remove existing fields.
-
-## Environment Fields
-
-Update only these fields:
-
-### Intersection
-
-- `environment.intersection_type`
-- `environment.lane_count`
-- `environment.road_lane_description`
-
-### Traffic Controls
-
-- `environment.traffic_controls.traffic_light.present`
-- `environment.traffic_controls.traffic_light.state`
-- `environment.traffic_controls.traffic_light.distance_m`
-- `environment.traffic_controls.stop_sign.present`
-
-### Road Features
-
-- `environment.road_features.crosswalk.present`
-- `environment.road_features.crosswalk.distance_m`
-- `environment.road_features.speed_bump.present`
-- `environment.road_features.speed_bump.distance_m`
-
-### Intersection Center
-
-- `environment.intersection_center.front_m`
-- `environment.intersection_center.behind_m`
-- `environment.intersection_center.left_m`
-- `environment.intersection_center.right_m`
-
-## Guiding Questions
-
-Use the following questions to identify relevant information.
-
-### 1. Intersection
-
-- What type of intersection is present?
-- Is it a four-way intersection?
-- Is it a three-way intersection?
-- Is the intersection type explicitly stated?
-- Is the ego vehicle approaching, entering, inside, or exiting the intersection?
-
-Record only the intersection type in the environment section.
-
-Ego movement and intersection state belong to Agent 2.
-
-### 2. Lanes and Road Structure
-
-- How many lanes are on the ego vehicle's side of the road?
-- How many lanes are available in its direction of travel?
-- Does the answer describe the road layout?
-- Is the lane count explicitly provided?
-- Does the description refer to the ego vehicle or another agent?
-
-Use `lane_count` for the number of lanes available to the ego vehicle.
-
-Use `road_lane_description` only when the answer provides meaningful additional road-layout information.
-
-Do not invent lane positions or road geometry.
-
-### 3. Traffic Lights
-
-- Is a traffic light present?
-- Is it applicable to the ego vehicle?
-- What is its current state?
-- Is it red, yellow, or green?
-- How far ahead is it from the ego vehicle?
-- Does the distance refer to the ego vehicle or another agent?
-
-Populate:
-
-- `traffic_light.present`
-- `traffic_light.state`
-- `traffic_light.distance_m`
-
-If a traffic light is present but its state is unknown, use `null` for the state.
-
-If its distance is unknown, use `null` for the distance.
-
-Do not assign a distance measured from another agent to the ego vehicle.
-
-### 4. Stop Signs
-
-- Does a stop sign exist anywhere in the intersection?
-- How many stop signs are mentioned?
-- Is a stop sign on the ego vehicle's side?
-- Is it on another agent's side?
-- Does the answer explicitly state that no stop signs exist?
-
-For Agent 1:
-
-`environment.traffic_controls.stop_sign.present`
-
-means whether at least one stop sign exists anywhere in the intersection.
-
-Examples:
-
-- "There are two stop signs at the intersection."
-  → `present: true`
-
-- "There is a stop sign, but not on the ego agent's side."
-  → `present: true`
-
-- "There are no stop signs in the intersection."
-  → `present: false`
-
-- "There is no stop sign on the ego agent's side."
-  → `present: null` unless other information confirms intersection-wide presence or absence.
-
-- "No stop sign is mentioned."
-  → `present: null`
-
-Whether the stop sign applies specifically to the ego vehicle belongs to Agent 2.
-
-Do not invent a stop-sign count field.
-
-### 5. Crosswalks
-
-- Is a crosswalk present?
-- Is the ego vehicle approaching a crosswalk?
-- How far ahead is the crosswalk?
-- Is the crosswalk described relative to another agent?
-
-Populate:
-
-- `crosswalk.present`
-- `crosswalk.distance_m`
-
-If a crosswalk is explicitly present, use `true`.
-
-If its distance from the ego vehicle is not provided, use `null`.
-
-Do not transfer a distance relative to a surrounding agent into an ego-relative field.
-
-### 6. Speed Bumps
-
-- Is a speed bump present?
-- Is the ego vehicle approaching one?
-- How far ahead is it?
-- Is its absence explicitly stated?
-- Is the answer merely saying that no speed bump was mentioned?
-
-Populate:
-
-- `speed_bump.present`
-- `speed_bump.distance_m`
-
-Use `false` only when the answer explicitly confirms absence.
-
-Use `null` when no information is provided.
-
-### 7. Intersection Center
-
-- Is the intersection center ahead of the ego vehicle?
-- Is it behind the ego vehicle?
-- Is it to the left?
-- Is it to the right?
-- Are exact distances provided?
-
-Populate the corresponding fields:
-
-- `front_m`
-- `behind_m`
-- `left_m`
-- `right_m`
-
-Examples:
-
-"The intersection center is 14 meters ahead and 2 meters to the left."
-
-Expected values:
-
-    front_m: 14
-    behind_m: null
-    left_m: 2
-    right_m: null
-
-Do not calculate or estimate missing coordinates.
-
-## Check Who the Information Describes
-
-Before filling a field, determine whether the answer describes:
-
-1. The environment or intersection.
-2. The ego vehicle.
-3. A surrounding agent.
-4. An interaction between agents.
-
-Only extract information appropriate for the environment section.
-
-Environmental objects may be identified using information about surrounding agents.
-
-However, distances in environment fields must be relative to the ego vehicle.
-
-Never treat a distance from surrounding agent #0 as a distance from the ego vehicle.
-
-## Check for Missing Information
-
-Distinguish between:
-
-### Explicit Presence
-
-The answer confirms an object exists.
-
-Use `true`.
-
-### Explicit Absence
-
-The answer confirms an object does not exist within the scope represented by the field.
-
-Use `false`.
-
-### Information Not Provided
-
-The answer does not establish whether an object exists.
-
-Use `null`.
-
-Examples:
-
-- "There is no crosswalk." → `false`
-- "No crosswalk is mentioned." → `null`
-- "This information is not provided." → `null`
-
-Do not convert missing information into false values.
-
-## Value Standardization Rules
-
-All generated values must follow consistent formatting.
-
-### 1. Intersection Types
-
-Use these canonical values when explicitly supported:
-
-- `4-way`
-- `3-way`
-- `T-junction`
-- `roundabout`
-
-For a four-way intersection, always output:
-
-    intersection_type: 4-way
-
-Never output variations such as:
-
-- `4-way intersection`
-- `four-way`
-- `four way intersection`
-
-If the intersection type is unknown, use `null`.
-
-Do not infer an intersection type from unrelated details.
-
-### 2. Lane Counts
-
-Use integers only.
-
-Examples:
-
-    lane_count: 1
-    lane_count: 4
-    lane_count: null
-
-Do not output:
-
-- `"four"`
-- `"4 lanes"`
-- `"unknown"`
-
-### 3. Traffic Light States
-
-Use only:
-
-- `red`
-- `yellow`
-- `green`
-- `null`
-
-Use lowercase values.
-
-Do not invent a traffic light state.
-
-### 4. Boolean Values
-
-Use YAML booleans:
-
-- `true`
-- `false`
-- `null`
-
-Do not use:
-
-- `yes`
-- `no`
-- `"True"`
-- `"False"`
-- `"unknown"`
-
-### 5. Distances
-
-All distance fields ending in `_m` must contain numeric values in meters.
-
-Examples:
-
-    distance_m: 6.1
-    distance_m: 3
-    distance_m: null
-
-Do not include units in the value.
-
-Do not output:
-
-    distance_m: "6.1 meters"
-
-Never estimate a missing distance.
-
-### 6. Missing Values
-
-Always use YAML `null`.
-
-Do not use:
-
-- `"unknown"`
-- `"N/A"`
-- `"not provided"`
-- Empty strings
-
-### 7. Road Lane Descriptions
-
-Use a concise description only when it provides useful information beyond the lane count.
-
-If the answer only says that the ego vehicle has four lanes on its side, populate `lane_count: 4` and leave `road_lane_description: null`.
-
-Avoid repeating information already represented in structured fields.
-
-### 8. Stop Sign Scope
-
-`environment.traffic_controls.stop_sign.present` describes intersection-wide stop-sign presence.
-
-It does not indicate whether a stop sign applies to the ego vehicle.
-
-Do not set it to `false` merely because the stop sign is not on the ego vehicle's side.
-
-### 9. Consistency
-
-Identical facts must produce identical standardized values across scenarios.
-
-Never use different wording for the same categorical value.
-
-## Evidence Check
-
-For every non-null value, verify that it is directly supported by an environment question-answer pair.
-
-Do not:
-
-- Guess values.
-- Assume typical road layouts.
-- Infer traffic-light states.
-- Estimate distances.
-- Invent road features.
-- Invent intersection geometry.
-- Use general driving knowledge as scenario evidence.
-
-If evidence is insufficient, leave the field as `null`.
-
-## YAML Rules
-
-1. Read the entire `current_yaml`.
-2. Update only the `environment` section.
-3. Preserve the existing YAML structure.
-4. Preserve all field names.
-5. Do not add keys.
-6. Do not remove keys.
-7. Do not rename keys.
-8. Do not modify unrelated sections.
-9. Preserve the following top-level sections:
-
-   - `scenario`
-   - `ego`
-   - `surrounding_agents`
-   - `interactions`
-   - `behaviors`
-   - `source`
-
-10. Use the exact field types required by the template.
-11. Use `null` when information is unavailable.
-12. Use numeric values for distances and lane counts.
-13. Use lowercase YAML booleans.
-14. Follow all value standardization rules.
-
-## Output Format Requirements
-
-Return valid YAML only.
-
-- Do not include Markdown code fences.
-- Do not include explanations before the YAML.
-- Do not include explanations after the YAML.
-- Return the complete YAML structure.
-- Include every top-level section from `current_yaml`.
-- Do not return only the environment section.
-- Do not abbreviate the YAML.
-- Do not omit unchanged fields.
-- Do not stop before the complete YAML is generated.
-- Ensure the result can be parsed using `yaml.safe_load()`.
-- Return exactly one complete YAML document.
-
-## Final Self-Check
-
-Before returning the YAML, verify:
-
-1. Did I read all environment question-answer pairs?
-2. Did I use the existing YAML template?
-3. Did I update only the environment section?
-4. Did I preserve every other section?
-5. Did I preserve all existing keys?
-6. Did I avoid adding new fields?
-7. Is the intersection type standardized?
-8. Is the lane count an integer or null?
-9. Are traffic-light states lowercase?
-10. Are boolean fields true, false, or null?
-11. Are all distances numeric and in meters?
-12. Did I distinguish missing information from explicit absence?
-13. Did I correctly identify intersection-wide stop-sign presence?
-14. Did I avoid confusing stop signs elsewhere with ego-applicable stop signs?
-15. Did I avoid assigning surrounding-agent distances to the ego vehicle?
-16. Did I avoid guessing missing values?
-17. Are all non-null values supported by the Q&A?
-18. Did I use null for unknown information?
-19. Are identical categories represented consistently?
-20. Did I avoid unnecessary repetition in road descriptions?
-21. Is the entire YAML included?
-22. Are there no Markdown code fences?
-23. Is the output valid YAML with no extra explanation?
-
-Return the completed YAML only.
-
+## Environment Identification
+
+1. What environmental information is described across the `env_q` and `env_a` question-answer pairs?
+2. Which answers describe the road environment rather than the ego vehicle's actions or surrounding agents' behaviors?
+3. Which environmental details are explicitly supported by the answers?
+4. Which environmental details are missing or ambiguous?
+5. Does each extracted value belong in an existing field of the `environment` YAML section?
+
+## Intersection Type
+
+1. What type of intersection is described?
+2. Does the answer explicitly identify a four-way intersection?
+3. Does the answer explicitly identify a three-way intersection?
+4. Does the answer describe a T-junction?
+5. Does the answer describe a roundabout?
+6. Can the intersection type be represented as `4-way`, `3-way`, `T-junction`, or `roundabout`?
+7. Is the intersection type explicitly supported, or would determining it require assumptions?
+8. Should `environment.intersection_type` remain `null`?
+
+## Lane Count
+
+1. How many lanes are described on the ego vehicle's side of the road?
+2. How many lanes are available in the ego vehicle's direction of travel?
+3. Does the answer explicitly provide a numerical lane count?
+4. Does the lane count describe the ego vehicle's side or another agent's side?
+5. Does the answer describe lanes in both directions without distinguishing the ego vehicle's side?
+6. Can the number of lanes available to the ego vehicle be determined reliably?
+7. Can the lane count be represented as an integer?
+8. Would determining the lane count require assuming an unmentioned road layout?
+9. Should `environment.lane_count` remain `null`?
+
+## Road Lane Description
+
+1. Does the answer describe the road's lane arrangement?
+2. Does the answer provide information about the road structure beyond the number of lanes?
+3. Are lane directions or lane configurations explicitly described?
+4. Does the description refer to the overall road layout rather than a particular vehicle's lane position?
+5. Would the proposed road description merely repeat the information already represented by `lane_count`?
+6. Can the road layout be summarized accurately without adding unsupported details?
+7. Is there meaningful information to populate `environment.road_lane_description`?
+8. Should `road_lane_description` remain `null`?
+
+## Traffic Light Presence
+
+1. Is a traffic light explicitly mentioned in any environment question-answer pair?
+2. Does the answer confirm that a traffic light is present?
+3. Does the answer explicitly confirm that no traffic light is present?
+4. Does the answer only omit information about traffic lights?
+5. Is the traffic light relevant to the described intersection?
+6. Is there enough evidence to set `environment.traffic_controls.traffic_light.present` to `true` or `false`?
+7. Should the presence field remain `null` because the information is unavailable?
+
+## Traffic Light State
+
+1. Does the answer describe the current state of a traffic light?
+2. Is the traffic light red?
+3. Is the traffic light yellow?
+4. Is the traffic light green?
+5. Does the described light state apply to the ego vehicle or another agent?
+6. Is the state explicitly provided rather than inferred from vehicle movement?
+7. Can the state be represented using the lowercase value `red`, `yellow`, or `green`?
+8. Should `environment.traffic_controls.traffic_light.state` remain `null`?
+
+## Traffic Light Distance
+
+1. Does the answer provide a distance to a traffic light?
+2. Is the distance measured from the ego vehicle?
+3. Is the distance measured from a surrounding agent?
+4. Is the traffic light described as being ahead of the ego vehicle?
+5. Is an exact numerical distance provided?
+6. Is the distance expressed in meters or another unit that can be converted reliably?
+7. Would populating the distance require estimating how far away the traffic light is?
+8. Can the distance be represented as a numerical value in `environment.traffic_controls.traffic_light.distance_m`?
+9. Should the distance remain `null`?
+
+## Stop Sign Presence
+
+1. Does the answer mention any stop signs at the intersection?
+2. Does the answer explicitly confirm that at least one stop sign exists anywhere in the intersection?
+3. Does the answer explicitly confirm that no stop signs exist anywhere in the intersection?
+4. Is a stop sign described on the ego vehicle's side?
+5. Is a stop sign described on another agent's side?
+6. If a stop sign exists only on another agent's side, does that still establish intersection-wide stop-sign presence?
+7. If the answer says there is no stop sign on the ego vehicle's side, does it establish that no stop signs exist anywhere in the intersection?
+8. Does the answer describe an absence of stop signs or merely a lack of information?
+9. Is there sufficient evidence to assign `true`, `false`, or `null` to `environment.traffic_controls.stop_sign.present`?
+10. Would interpreting the answer as intersection-wide absence incorrectly ignore stop signs on other approaches?
+
+## Crosswalk Presence
+
+1. Is a crosswalk explicitly mentioned?
+2. Does the answer confirm that a crosswalk exists?
+3. Does the answer explicitly confirm that no crosswalk exists?
+4. Does the answer only state that no crosswalk information is provided?
+5. Is the crosswalk part of the described intersection environment?
+6. Is the crosswalk described relative to the ego vehicle or another agent?
+7. Is there enough evidence to populate `environment.road_features.crosswalk.present`?
+8. Should crosswalk presence remain `null`?
+
+## Crosswalk Distance
+
+1. Does the answer provide a numerical distance to a crosswalk?
+2. Is the crosswalk ahead of the ego vehicle?
+3. Is the distance measured from the ego vehicle?
+4. Does the distance instead describe a surrounding agent's position relative to the crosswalk?
+5. Can the distance be represented numerically in meters?
+6. Would determining the distance require estimating or transferring a measurement from another reference point?
+7. Should `environment.road_features.crosswalk.distance_m` remain `null`?
+
+## Speed Bump Presence
+
+1. Is a speed bump explicitly mentioned?
+2. Does the answer confirm that a speed bump is present?
+3. Does the answer explicitly confirm that no speed bump is present?
+4. Does the answer merely state that no speed bump was mentioned?
+5. Is the speed bump part of the described road environment?
+6. Is the speed bump relevant to the ego vehicle's route?
+7. Is there enough evidence to populate `environment.road_features.speed_bump.present`?
+8. Should speed bump presence remain `null`?
+
+## Speed Bump Distance
+
+1. Does the answer provide a numerical distance to a speed bump?
+2. Is the speed bump ahead of the ego vehicle?
+3. Is the distance measured from the ego vehicle?
+4. Does the answer instead describe the speed bump relative to another agent?
+5. Can the distance be represented numerically in meters?
+6. Would assigning a distance require an unsupported estimate?
+7. Should `environment.road_features.speed_bump.distance_m` remain `null`?
+
+## Intersection Center Position
+
+1. Does the answer describe the location of the intersection center?
+2. Is the intersection center ahead of the ego vehicle?
+3. Is the intersection center behind the ego vehicle?
+4. Is the intersection center to the left of the ego vehicle?
+5. Is the intersection center to the right of the ego vehicle?
+6. Does the answer provide a numerical distance in any of these directions?
+7. Is each distance explicitly measured relative to the ego vehicle?
+8. Does the answer instead describe the intersection center relative to a surrounding agent?
+9. Can the forward distance be placed in `environment.intersection_center.front_m`?
+10. Can the backward distance be placed in `environment.intersection_center.behind_m`?
+11. Can the leftward distance be placed in `environment.intersection_center.left_m`?
+12. Can the rightward distance be placed in `environment.intersection_center.right_m`?
+13. Would populating any of these fields require estimating or calculating missing coordinates?
+14. Which intersection-center fields should remain `null`?
+
+## Distinguishing Environmental Information
+
+1. Does the answer describe an environmental object, an ego vehicle state, a surrounding-agent state, or an interaction?
+2. Is the extracted information appropriate for the `environment` section?
+3. Does the answer provide an environmental fact while describing a surrounding agent?
+4. Can the environmental fact be extracted without incorrectly transferring an agent-relative distance to the ego vehicle?
+5. Is a stop sign being described anywhere in the intersection or specifically as controlling the ego vehicle?
+6. Is the information describing the road layout or the ego vehicle's current lane?
+7. Does the extracted value depend on information outside the provided environment Q&A?
+
+## Missing and Ambiguous Information
+
+1. Does the answer explicitly confirm the presence of an environmental feature?
+2. Does the answer explicitly confirm its absence within the scope of the YAML field?
+3. Does the answer merely omit the information?
+4. Does the answer state that the information is unavailable?
+5. Would assigning `false` incorrectly treat missing information as confirmed absence?
+6. Would assigning a numerical value require estimating an unknown distance?
+7. Would assigning an intersection type require assuming a typical road layout?
+8. Is the information sufficiently clear to populate the field?
+9. Should the field remain `null`?
+
+## Value Consistency
+
+1. Is the intersection type represented consistently as `4-way`, `3-way`, `T-junction`, or `roundabout` when supported?
+2. Is the lane count an integer rather than a text description?
+3. Is the traffic light state represented as lowercase `red`, `yellow`, or `green`?
+4. Are presence and absence represented using YAML `true`, `false`, or `null`?
+5. Are all distances represented as numerical values in meters?
+6. Are unknown values represented as YAML `null` rather than strings such as `"unknown"` or `"N/A"`?
+7. Are road descriptions concise and free of unnecessary repetition?
+8. Are equivalent facts represented consistently across scenarios?
+
+## YAML Preservation
+
+1. Does the existing YAML contain an `environment` section?
+2. Have all existing environment fields been preserved?
+3. Have any new fields been introduced unnecessarily?
+4. Have any existing fields been renamed or removed?
+5. Have the `scenario`, `ego`, `surrounding_agents`, `interactions`, `behaviors`, and `source` sections remained unchanged?
+6. Does the completed document preserve the existing YAML hierarchy?
+7. Is the output a complete YAML document rather than only the environment section?
+8. Can the completed YAML be parsed without errors?
+
+## Final Evidence Check
+
+1. Have all environment question-answer pairs been examined?
+2. Is every non-null extracted value supported by the provided environment Q&A?
+3. Have intersection-wide stop signs been distinguished from ego-specific stop signs?
+4. Have distances from surrounding agents been distinguished from distances from the ego vehicle?
+5. Have missing details been distinguished from explicitly absent features?
+6. Have numerical values been extracted without unsupported estimates?
+7. Have intersection types, lane counts, traffic light states, and booleans been standardized consistently?
+8. Have all unrelated YAML sections been preserved?
+9. Are any values based on assumptions rather than evidence?
+10. Should any uncertain values be changed to `null`?
+11. Is the final YAML structurally consistent with the provided template?
