@@ -30,26 +30,26 @@ environment:
     right_m: null
 ego:
   id: null
-  speed_mps: null
-  motion: null
+  speed_mps: 12
+  motion: accelerating
   maneuver: null
   lane:
-    description: null
-    index_from_left: null
+    description: first lane from the left
+    index_from_left: 1
     index_from_right: null
   intersection_state: null
   position_relative_to_intersection:
-    front_m: null
+    front_m: 12.0
     behind_m: null
     left_m: null
-    right_m: null
+    right_m: 2.0
     distance_m: null
   heading:
-    relative_to_intersection: null
+    relative_to_intersection: heading towards the intersection
   traffic_controls:
     traffic_light:
-      present: null
-      state: null
+      present: true
+      state: green arrow
     stop_sign:
       present: null
     crosswalk:

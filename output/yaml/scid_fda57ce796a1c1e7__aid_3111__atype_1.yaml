@@ -30,13 +30,13 @@ environment:
     right_m: null
 ego:
   id: null
-  speed_mps: null
-  motion: null
+  speed_mps: 16
+  motion: decelerating
   maneuver: null
   lane:
-    description: null
+    description: first lane from the right
     index_from_left: null
-    index_from_right: null
+    index_from_right: 1
   intersection_state: null
   position_relative_to_intersection:
     front_m: null
@@ -45,7 +45,7 @@ ego:
     right_m: null
     distance_m: null
   heading:
-    relative_to_intersection: null
+    relative_to_intersection: heading towards the intersection
   traffic_controls:
     traffic_light:
       present: null
@@ -56,7 +56,7 @@ ego:
       present: null
       distance_m: null
     speed_bump:
-      present: null
+      present: true
       distance_m: null
   future_action: null
 surrounding_agents: []

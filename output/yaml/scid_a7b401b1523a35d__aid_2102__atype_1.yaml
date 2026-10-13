@@ -30,14 +30,14 @@ environment:
     right_m: 22
 ego:
   id: null
-  speed_mps: null
-  motion: null
-  maneuver: null
+  speed_mps: 6
+  motion: accelerating
+  maneuver: turning left
   lane:
     description: null
     index_from_left: null
     index_from_right: null
-  intersection_state: null
+  intersection_state: exiting the intersection
   position_relative_to_intersection:
     front_m: null
     behind_m: null
@@ -56,7 +56,7 @@ ego:
       present: null
       distance_m: null
     speed_bump:
-      present: null
+      present: true
       distance_m: null
   future_action: null
 surrounding_agents: []

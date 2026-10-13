@@ -30,9 +30,9 @@ environment:
     right_m: null
 ego:
   id: null
-  speed_mps: null
-  motion: null
-  maneuver: null
+  speed_mps: 8
+  motion: decelerating
+  maneuver: going straight
   lane:
     description: null
     index_from_left: null

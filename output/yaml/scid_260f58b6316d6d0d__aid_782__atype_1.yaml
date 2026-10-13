@@ -30,19 +30,19 @@ environment:
     right_m: null
 ego:
   id: null
-  speed_mps: null
-  motion: null
-  maneuver: null
+  speed_mps: 3
+  motion: decelerating
+  maneuver: turning right
   lane:
     description: null
     index_from_left: null
     index_from_right: null
   intersection_state: null
   position_relative_to_intersection:
-    front_m: null
+    front_m: 18.0
     behind_m: null
     left_m: null
-    right_m: null
+    right_m: 4.0
     distance_m: null
   heading:
     relative_to_intersection: null
