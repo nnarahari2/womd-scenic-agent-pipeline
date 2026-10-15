@@ -1,107 +1,177 @@
+import argparse
 import json
-import yaml
+import shutil
 from pathlib import Path
 
+import yaml
+
+from extractions.direct_extraction import extract_metadata
 from agents.agent_1_environment.agent import run_agent_1
 from agents.agent_2_ego.agent import run_agent_2
+from agents.agent_3_surroundings.agent import run_agent_3
 from agents.agent_4_interactions.agent import run_agent_4
 
-# CHANGE this to the folder containing your 50 JSON files
-JSON_DIR = Path("extractions/json")
 
-# Original YAMLs are used only as a source of scenario metadata.
-YAML_DIR = Path("output/yaml")
-
-# Keep test results separate from existing YAMLs.
-OUTPUT_DIR = Path("output/pipeline_test")
-OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+# Define input, output, and template directories.
+JSON_DIR = Path("training")
+OUTPUT_DIR = Path("output/yaml")
+TEMPLATE_PATH = Path("templates/scenario_template.yaml")
 
 
-def test_pipeline(json_path, yaml_path):
+# Define the order in which agents run.
+AGENTS = [
+    ("Agent 1 - Environment", run_agent_1),
+    ("Agent 2 - Ego", run_agent_2),
+    ("Agent 3 - Surroundings", run_agent_3),
+    ("Agent 4 - Interactions and Behaviors", run_agent_4),
+]
+
+
+def initialize_yaml(json_path, yaml_path):
+    # Create a fresh YAML file from the template.
+    yaml_path.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(TEMPLATE_PATH, yaml_path)
+
+    # Extract scenario metadata directly from the JSON.
+    extract_metadata(json_path, yaml_path)
+
+    # Read the original JSON and initialized YAML.
+    with open(json_path, "r", encoding="utf-8") as file:
+        json_data = json.load(file)
+
+    with open(yaml_path, "r", encoding="utf-8") as file:
+        yaml_data = yaml.safe_load(file)
+
+    # Copy the original question-answer pairs into the YAML.
+    source = yaml_data.setdefault("source", {})
+
+    for key in (
+        "env_q", "env_a",
+        "ego_q", "ego_a",
+        "sur_q", "sur_a",
+        "int_q", "int_a",
+    ):
+        source[key] = json_data.get(key, [])
+
+    # Save the initialized YAML.
+    with open(yaml_path, "w", encoding="utf-8") as file:
+        yaml.safe_dump(
+            yaml_data,
+            file,
+            sort_keys=False,
+            allow_unicode=True,
+        )
+
+    return json_data
+
+
+def run_pipeline(json_path):
+    # Define the YAML output file for this JSON.
+    yaml_path = OUTPUT_DIR / f"{json_path.stem}.yaml"
+
     print(f"\nProcessing: {json_path.name}")
 
-    with open(json_path, "r") as f:
-        json_data = json.load(f)
+    # Initialize the YAML and load the JSON.
+    json_data = initialize_yaml(json_path, yaml_path)
 
-    with open(yaml_path, "r") as f:
-        existing_yaml = yaml.safe_load(f)
+    # Run each agent sequentially on the same YAML.
+    for name, agent_function in AGENTS:
+        print(f"  Running {name}...")
 
-    # Start with metadata and the empty YAML structure.
-    # Do not reuse previously extracted agent results.
-    template_path = Path("templates/scenario_template.yaml")
+        # Read the YAML before the agent runs.
+        with open(yaml_path, "r", encoding="utf-8") as file:
+            before = yaml.safe_load(file)
 
-    with open(template_path, "r") as f:
-        fresh_yaml = yaml.safe_load(f)
-
-    fresh_yaml["scenario"] = existing_yaml["scenario"]
-
-    # Preserve source Q&A if present in the original YAML.
-    fresh_yaml["source"] = existing_yaml.get(
-        "source", fresh_yaml["source"]
-    )
-
-    test_yaml_path = OUTPUT_DIR / yaml_path.name
-
-    with open(test_yaml_path, "w") as f:
-        yaml.safe_dump(fresh_yaml, f, sort_keys=False)
-
-    print("Running Agent 1...")
-    run_agent_1(
-        json_data,
-        test_yaml_path,
-        output_path=test_yaml_path,
-    )
-
-    print("Running Agent 2...")
-    run_agent_2(
-        json_data,
-        test_yaml_path,
-        output_path=test_yaml_path,
-    )
-
-    print("Skipping Agent 3 (not merged).")
-
-    with open(test_yaml_path, "r") as f:
-        current_yaml = yaml.safe_load(f)
-
-    if current_yaml.get("surrounding_agents"):
-        print("Running Agent 4...")
-        run_agent_4(
+        # Run the agent and update the YAML.
+        agent_function(
             json_data,
-            test_yaml_path,
-            output_path=test_yaml_path,
-        )
-    else:
-        print(
-            "Skipping Agent 4: surrounding-agent "
-            "data unavailable until Agent 3 is merged."
+            yaml_path,
+            output_path=yaml_path,
         )
 
-    with open(test_yaml_path, "r") as f:
-        final_yaml = yaml.safe_load(f)
+        # Read the YAML after the agent runs.
+        with open(yaml_path, "r", encoding="utf-8") as file:
+            after = yaml.safe_load(file)
 
-    print(f"Completed: {test_yaml_path.name}")
-    return final_yaml
+        # Check that the YAML is valid.
+        if not isinstance(after, dict):
+            raise ValueError(f"{name} produced invalid YAML")
+
+        # Identify which YAML sections the agent may update.
+        allowed_sections = {
+            "Agent 1 - Environment": {"environment"},
+            "Agent 2 - Ego": {"ego"},
+            "Agent 3 - Surroundings": {"surrounding_agents"},
+            "Agent 4 - Interactions and Behaviors": {
+                "interactions", "behaviors"
+            },
+        }[name]
+
+        # Check that all other YAML sections remain unchanged.
+        for key in before:
+            if key not in allowed_sections and before[key] != after.get(key):
+                raise ValueError(
+                    f"{name} unexpectedly modified '{key}'"
+                )
+
+        print(f"  Completed {name}")
+
+    print(f"  SUCCESS: {yaml_path}")
 
 
 def main():
+    # Define command-line options.
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--limit",
+        type=int,
+        default=1,
+        help="Number of JSON scenarios to process (default: 1)",
+    )
+    parser.add_argument(
+        "--all",
+        action="store_true",
+        help="Process every JSON file in training/",
+    )
+    args = parser.parse_args()
+
+    # Find all JSON scenario files.
     json_files = sorted(JSON_DIR.glob("*.json"))
 
-    print(f"Found {len(json_files)} JSON files")
+    if not json_files:
+        raise FileNotFoundError(
+            f"No JSON files found in {JSON_DIR}"
+        )
 
-    # Test one scenario first.
-    for json_path in json_files[:1]:
-        yaml_path = YAML_DIR / f"{json_path.stem}.yaml"
+    # Limit the number of scenarios unless --all is specified.
+    if not args.all:
+        json_files = json_files[:args.limit]
 
-        if not yaml_path.exists():
-            print(f"Missing YAML: {yaml_path.name}")
-            continue
+    successes = 0
+    failures = []
 
+    print(f"Processing {len(json_files)} scenarios")
+
+    # Process each JSON through all four agents.
+    for json_path in json_files:
         try:
-            test_pipeline(json_path, yaml_path)
-        except Exception as e:
-            print(f"FAILED: {json_path.name}: {e}")
+            run_pipeline(json_path)
+            successes += 1
+        except Exception as error:
+            failures.append((json_path.name, str(error)))
+            print(f"  FAILED: {error}")
+
+    # Display the final results.
+    print("\n========== PIPELINE SUMMARY ==========")
+    print(f"Successful: {successes}")
+    print(f"Failed: {len(failures)}")
+
+    for filename, error in failures:
+        print(f"  {filename}: {error}")
+
+    print("======================================")
 
 
 if __name__ == "__main__":
     main()
+

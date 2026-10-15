@@ -1,153 +1,60 @@
-
 # Agent 4 — Interactions and Behaviors
 
-## Identifying Interacting Agents
+## Interaction Identification
 
-1. Which surrounding agent is being discussed in each interaction question-and-answer pair?
-2. Does the question identify a surrounding agent by its agent number?
-3. Which actual agent ID corresponds to that agent number in the existing YAML?
-4. Is the interaction specifically between the ego vehicle and that surrounding agent?
-5. Are multiple surrounding agents involved in the described interaction?
-6. Does the answer provide enough information to identify the interacting agent?
-7. Are different questions describing the same interaction or separate interactions?
+- Which interactions between the ego vehicle and surrounding agents are explicitly described in the interaction Q&A?
+- Which surrounding-agent numbers are referenced?
+- Which actual vehicle IDs correspond to those agent numbers?
+- Does each referenced vehicle exist in the previously extracted surrounding-agent information?
+- Does the interaction Q&A explicitly indicate that no interaction will occur for any agent?
 
 ## Interaction Type
 
-1. What type of interaction is occurring between the ego vehicle and the surrounding agent?
-2. Are the agents approaching the same intersection?
-3. Are their paths crossing or intersecting?
-4. Are the agents traveling in the same direction or opposite directions?
-5. Is one agent following another?
-6. Is one agent merging into another agent's lane?
-7. Is one agent overtaking another?
-8. Is one agent yielding to another?
-9. Does the interaction involve conflicting vehicle movements?
-10. Does the answer explicitly establish an interaction type, or would identifying one require an unsupported assumption?
+- Is the interaction described as yielding, following, crossing, merging, or another relationship?
+- Which vehicle is yielding, if any?
+- Which vehicle has priority, if explicitly stated?
+- Is a leader-follower relationship described?
+- Which agent is the leader and which is the follower?
+- Is collision risk explicitly described?
+- Does the interaction type agree with the described movements of the vehicles?
 
-## Yielding and Right-of-Way
+## Ego and Surrounding Actions
 
-1. Does the interaction describe one agent yielding to another?
-2. Which agent is yielding?
-3. Which agent has priority?
-4. Is the ego vehicle yielding to a surrounding agent?
-5. Is a surrounding agent yielding to the ego vehicle?
-6. Does the interaction describe an actual yielding action or only a requirement to yield?
-7. Does the answer explicitly identify which vehicle has the right-of-way?
-8. Are traffic lights, stop signs, or intersection rules relevant to the described interaction?
-9. Does the evidence establish which agent yielded, or is the relationship unknown?
-10. Can the yielding and priority agents be matched to their actual IDs?
+- What action is the ego vehicle expected to take?
+- What action is each surrounding agent expected to take?
+- Are the actions explicitly described in the interaction Q&A?
+- Are the actions consistent with the ego vehicle's current motion and maneuver?
+- Are the actions consistent with the surrounding agents' positions and motion?
+- How do the intersection layout and road features relate to the anticipated actions?
 
-## Leader and Follower Relationships
+## Ego Behavior
 
-1. Does the interaction describe one vehicle following another?
-2. Which vehicle is leading?
-3. Which vehicle is following?
-4. Are the vehicles traveling in the same lane or along the same path?
-5. Does the answer explicitly establish a leader-follower relationship?
-6. Is one vehicle merely positioned ahead of another without evidence of following?
-7. Can the leader and follower be identified using their actual agent IDs?
+- What future behavior is explicitly described for the ego vehicle?
+- Does the interaction Q&A indicate that the ego will continue, slow down, stop, yield, turn, or follow another vehicle?
+- Which previously extracted environmental and ego attributes support that behavior?
+- Which behavior parameters are explicitly supported by the available information?
 
-## Ego Vehicle Actions
+## Surrounding-Agent Behaviors
 
-1. What action is the ego vehicle performing during the interaction?
-2. Is the ego vehicle accelerating?
-3. Is the ego vehicle decelerating or braking?
-4. Is the ego vehicle stopping?
-5. Is the ego vehicle maintaining its current speed?
-6. Is the ego vehicle turning left or right?
-7. Is the ego vehicle proceeding through the intersection?
-8. Is the ego vehicle yielding to another agent?
-9. Does the answer describe the ego vehicle's current action or a future action?
-10. Is the action explicitly described, or is it merely permitted, required, or recommended?
-11. Is there sufficient evidence to populate `ego_action`?
+- What future behavior is described for each surrounding agent?
+- Is a surrounding agent expected to yield, proceed, stop, follow, or avoid interaction?
+- Does the interaction Q&A provide enough information to identify a behavior?
+- Which behavior parameters are explicitly supported?
+- Is a behavior actually described, or is only the absence of interaction stated?
 
-## Surrounding-Agent Actions
+## Cross-Agent Consistency
 
-1. What action is the surrounding agent performing during the interaction?
-2. Is the surrounding agent accelerating or decelerating?
-3. Is the surrounding agent braking or stopping?
-4. Is the surrounding agent maintaining its speed?
-5. Is the surrounding agent turning left or right?
-6. Is the surrounding agent crossing the ego vehicle's path?
-7. Is the surrounding agent yielding to the ego vehicle?
-8. Is the surrounding agent following or overtaking another vehicle?
-9. Does the answer describe an actual action or only a possible future action?
-10. Can the described action be attributed to the correct surrounding agent?
-11. Is there sufficient evidence to populate `surrounding_action`?
+- How do the environment, ego, and surrounding-agent information explain each interaction?
+- Are the anticipated interactions consistent with the relative positions of the vehicles?
+- Are the anticipated interactions consistent with their speeds, motions, and maneuvers?
+- Does any predicted behavior contradict previously extracted information?
+- Does a stationary vehicle necessarily imply yielding, or is yielding explicitly described?
+- Are any interactions or behaviors being inferred without sufficient evidence?
 
-## Collision Risk
+## Evidence and Missing Information
 
-1. Does the interaction Q&A explicitly describe a collision risk?
-2. Are the vehicles described as traveling along conflicting paths?
-3. Does the answer mention an imminent collision?
-4. Does the answer describe a near-collision?
-5. Is either agent performing an evasive maneuver?
-6. Is either agent braking to avoid another vehicle?
-7. Does the answer explicitly describe the interaction as safe or dangerous?
-8. Does the available evidence support a low, medium, or high collision-risk classification?
-9. Would assigning a collision-risk level require assumptions about missing distances, trajectories, or timing?
-10. Is the collision risk unknown based on the available information?
-
-## Ego Behavior Selection
-
-1. Does the interaction Q&A explicitly describe a behavior performed or planned by the ego vehicle?
-2. Does the described behavior correspond to `FollowTrajectory`?
-3. Does the described behavior correspond to `YieldTo`?
-4. Does the described behavior correspond to `BrakeWhenClose`?
-5. Does the described behavior correspond to `StopAtLocation`?
-6. Does the described behavior correspond to `AccelerateWhenCloseToAgent`?
-7. Does the described behavior correspond to `AccelerateWhenFarFromAgent`?
-8. Does the described behavior correspond to `DriveThenBrake`?
-9. Which behavior most accurately represents the action supported by the Q&A?
-10. Does selecting that behavior require assuming an action that was not described?
-11. Are the target agent and required behavior parameters explicitly available?
-12. Is the information sufficient to select a behavior, or should `behaviors.ego.name` remain unknown?
-
-## Surrounding-Agent Behavior Selection
-
-1. Does the interaction Q&A describe a behavior performed or planned by a surrounding agent?
-2. Which surrounding agent is performing that behavior?
-3. Does the behavior correspond to `FollowTrajectory`?
-4. Does the behavior correspond to `YieldToEgo`?
-5. Does the behavior correspond to `YieldTo`?
-6. Does the behavior correspond to `BrakeWhenClose`?
-7. Does the behavior correspond to `StopAtLocation`?
-8. Does the behavior correspond to `AccelerateWhenCloseToAgent`?
-9. Does the behavior correspond to `AccelerateWhenFarFromAgent`?
-10. Does the behavior correspond to `DriveThenBrake`?
-11. Which behavior is supported by the interaction description?
-12. Does the answer provide the target agent or other necessary parameters?
-13. Would selecting the behavior require inventing a trajectory, distance, speed, or timing?
-14. Is there enough information to assign a behavior to this surrounding agent?
-
-## Behavior Parameters
-
-1. Does the Q&A specify a target agent for the behavior?
-2. Does it provide a numerical distance relevant to the behavior?
-3. Does it specify a speed or acceleration?
-4. Does it specify when the behavior begins?
-5. Does it describe a stopping location?
-6. Does it describe a braking threshold?
-7. Does it provide a trajectory or path?
-8. Can each available parameter be associated with the correct behavior?
-9. Are any required parameters missing?
-10. Would populating any parameter require an unsupported numerical estimate?
-
-## Consistency and Final Decisions
-
-1. Does each extracted interaction refer to the correct surrounding agent?
-2. Are the agent IDs consistent with the existing YAML?
-3. Are the yielding and priority relationships consistent with the interaction Q&A?
-4. Are the leader and follower relationships supported by the evidence?
-5. Are the ego and surrounding-agent actions correctly distinguished?
-6. Have traffic rules or permissions been mistaken for actions that actually occurred?
-7. Have current actions been confused with future actions?
-8. Are any interactions duplicated across multiple Q&A pairs?
-9. Are the selected behaviors supported by the described interactions?
-10. Are any behavior parameters based on assumptions rather than provided information?
-11. Are any extracted values inconsistent with the existing environment, ego, or surrounding-agent information?
-12. Which interaction fields have sufficient evidence to be populated?
-13. Which interaction fields should remain null because the information is unavailable?
-14. Which behavior names can be reliably selected?
-15. Which behavior parameters can be reliably populated?
-16. Are there any unsupported values that should be removed before finalizing the extraction?
+- Which interaction details are directly supported by the interaction Q&A?
+- Which details are supported by previously extracted YAML sections?
+- Which details are not specified?
+- Are any behavior names or parameters unsupported by the available evidence?
+- Are all referenced vehicle IDs consistent with the scenario metadata?

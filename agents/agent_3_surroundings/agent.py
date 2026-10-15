@@ -1,3 +1,4 @@
+
 import copy
 import json
 from pathlib import Path
@@ -11,9 +12,10 @@ load_dotenv()
 client = OpenAI()
 
 
-# Structure of ONE surrounding-agent entry.
-# The YAML template only has `surrounding_agents: []`, so the
-# per-agent structure is defined here and used for validation.
+# Structure of one surrounding-agent entry.
+# The main YAML template contains surrounding_agents: [],
+# so each entry's structure is defined here.
+
 AGENT_ENTRY_TEMPLATE = {
     "agent_number": None,
     "id": None,
@@ -48,40 +50,95 @@ AGENT_ENTRY_TEMPLATE = {
         "relative_to_ego": None,
     },
     "traffic_controls": {
-        "traffic_light": {"present": None, "state": None, "distance_m": None},
-        "stop_sign": {"present": None},
+        "traffic_light": {
+            "present": None,
+            "state": None,
+            "distance_m": None,
+        },
+        "stop_sign": {
+            "present": None,
+        },
     },
     "road_features": {
-        "crosswalk": {"present": None, "distance_m": None},
-        "speed_bump": {"present": None, "distance_m": None},
+        "crosswalk": {
+            "present": None,
+            "distance_m": None,
+        },
+        "speed_bump": {
+            "present": None,
+            "distance_m": None,
+        },
     },
 }
 
-# Allowed categorical values (None is always allowed).
+
+# Allowed categorical values.
+# None is permitted for missing information.
+
 ALLOWED_VALUES = {
-    "type": {"vehicle", "pedestrian", "cyclist"},
-    "motion": {"stationary", "accelerating", "decelerating", "constant_speed"},
-    "maneuver": {"straight", "left_turn", "right_turn", "u_turn"},
-    "lane.relationship_to_ego_lane": {"same", "adjacent", "opposite", "cross"},
-    "intersection_state": {"approaching", "entering", "inside", "exiting", "past"},
-    "position_relative_to_intersection.side": {"same_side_as_ego", "opposite_side"},
-    "heading.relative_to_intersection": {"toward", "away", "parallel"},
+    "type": {
+        "vehicle",
+        "pedestrian",
+        "cyclist",
+    },
+    "motion": {
+        "stationary",
+        "accelerating",
+        "decelerating",
+        "constant_speed",
+    },
+    "maneuver": {
+        "straight",
+        "left_turn",
+        "right_turn",
+        "u_turn",
+    },
+    "lane.relationship_to_ego_lane": {
+        "same",
+        "adjacent",
+        "opposite",
+        "cross",
+    },
+    "intersection_state": {
+        "approaching",
+        "entering",
+        "inside",
+        "exiting",
+        "past",
+    },
+    "position_relative_to_intersection.side": {
+        "same_side_as_ego",
+        "opposite_side",
+    },
+    "heading.relative_to_intersection": {
+        "toward",
+        "away",
+        "parallel",
+    },
     "heading.relative_to_ego": {
         "same_direction",
         "opposite_direction",
         "left",
         "right",
     },
-    "traffic_controls.traffic_light.state": {"red", "yellow", "green"},
+    "traffic_controls.traffic_light.state": {
+        "red",
+        "yellow",
+        "green",
+    },
 }
+
+
+# Current project scope: up to three surrounding agents.
+# Increase only if the dataset and project scope require it.
 
 MAX_SURROUNDING_AGENTS = 3
 
 
 def validate_structure(template, generated, path):
     """
-    Check that a generated dictionary has exactly the template keys.
-    Does not decide what values should be extracted.
+    Verify that a generated entry follows the exact
+    surrounding-agent template structure.
     """
 
     if not isinstance(generated, dict):
@@ -91,10 +148,14 @@ def validate_structure(template, generated, path):
     missing_keys = set(template) - set(generated)
 
     if extra_keys:
-        raise ValueError(f"Unexpected fields in {path}: {sorted(extra_keys)}")
+        raise ValueError(
+            f"Unexpected fields in {path}: {sorted(extra_keys)}"
+        )
 
     if missing_keys:
-        raise ValueError(f"Missing fields in {path}: {sorted(missing_keys)}")
+        raise ValueError(
+            f"Missing fields in {path}: {sorted(missing_keys)}"
+        )
 
     for key, expected in template.items():
         value = generated[key]
@@ -102,28 +163,43 @@ def validate_structure(template, generated, path):
 
         if isinstance(expected, dict):
             validate_structure(expected, value, field_path)
+
         elif isinstance(value, (dict, list)):
-            raise ValueError(f"{field_path} must be a single value or null")
+            raise ValueError(
+                f"{field_path} must be a single value or null"
+            )
 
 
 def get_nested(entry, dotted_key):
+    """
+    Retrieve a nested YAML value using a dotted field path.
+    """
+
     value = entry
+
     for part in dotted_key.split("."):
         value = value[part]
+
     return value
 
 
 def validate_values(entry, path):
-    """Check categorical values, numeric types and booleans."""
+    """
+    Validate categorical values, numerical fields,
+    integer fields, and booleans.
+    """
 
+    # Validate categorical values.
     for dotted_key, allowed in ALLOWED_VALUES.items():
         value = get_nested(entry, dotted_key)
+
         if value is not None and value not in allowed:
             raise ValueError(
-                f"{path}.{dotted_key} has invalid value {value!r}. "
-                f"Allowed: {sorted(allowed)} or null"
+                f"{path}.{dotted_key} has invalid value "
+                f"{value!r}. Allowed: {sorted(allowed)} or null"
             )
 
+    # Validate individual field types.
     def walk(node, node_path):
         for key, value in node.items():
             field_path = f"{node_path}.{key}"
@@ -136,151 +212,305 @@ def validate_values(entry, path):
                 continue
 
             if key.endswith("_m") or key == "speed_mps":
-                if isinstance(value, bool) or not isinstance(value, (int, float)):
-                    raise ValueError(f"{field_path} must be numeric or null")
+                if (
+                    isinstance(value, bool)
+                    or not isinstance(value, (int, float))
+                ):
+                    raise ValueError(
+                        f"{field_path} must be numeric or null"
+                    )
 
-            elif key in ("agent_number", "index_from_left", "index_from_right"):
-                if isinstance(value, bool) or not isinstance(value, int):
-                    raise ValueError(f"{field_path} must be an integer or null")
+            elif key in (
+                "agent_number",
+                "index_from_left",
+                "index_from_right",
+            ):
+                if (
+                    isinstance(value, bool)
+                    or not isinstance(value, int)
+                ):
+                    raise ValueError(
+                        f"{field_path} must be an integer or null"
+                    )
 
             elif key == "present":
                 if not isinstance(value, bool):
-                    raise ValueError(f"{field_path} must be true, false or null")
+                    raise ValueError(
+                        f"{field_path} must be true, false or null"
+                    )
 
     walk(entry, path)
 
 
-def validate_surrounding_agents(generated_list, current_yaml):
-    """Validate the full surrounding_agents list."""
+def validate_surrounding_agents(
+    generated_list,
+    current_yaml,
+):
+    """
+    Validate the surrounding_agents list before
+    inserting it into the scenario YAML.
+    """
 
     if not isinstance(generated_list, list):
-        raise ValueError("surrounding_agents must be a list")
+        raise ValueError(
+            "surrounding_agents must be a list"
+        )
 
     if len(generated_list) > MAX_SURROUNDING_AGENTS:
         raise ValueError(
             f"Found {len(generated_list)} surrounding agents; "
-            f"the current scope allows at most {MAX_SURROUNDING_AGENTS}"
+            f"maximum allowed is {MAX_SURROUNDING_AGENTS}"
         )
 
     ego_id = current_yaml.get("scenario", {}).get("ego_id")
+
     seen_numbers = set()
     seen_ids = set()
 
     for index, entry in enumerate(generated_list):
         path = f"surrounding_agents[{index}]"
 
-        validate_structure(AGENT_ENTRY_TEMPLATE, entry, path)
+        # Check the structure.
+        validate_structure(
+            AGENT_ENTRY_TEMPLATE,
+            entry,
+            path,
+        )
+
+        # Check values and types.
         validate_values(entry, path)
 
-        number = entry["agent_number"]
-        if number is None:
-            raise ValueError(f"{path}.agent_number must not be null")
-        if number in seen_numbers:
-            raise ValueError(f"Duplicate agent_number {number}")
-        seen_numbers.add(number)
+        agent_number = entry["agent_number"]
 
+        if agent_number is None:
+            raise ValueError(
+                f"{path}.agent_number must not be null"
+            )
+
+        if agent_number < 0:
+            raise ValueError(
+                f"{path}.agent_number cannot be negative"
+            )
+
+        if agent_number in seen_numbers:
+            raise ValueError(
+                f"Duplicate agent_number {agent_number}"
+            )
+
+        seen_numbers.add(agent_number)
+
+        # IDs are assigned deterministically by Python.
+        # The LLM must leave them null.
         agent_id = entry["id"]
+
         if agent_id is not None:
-            if agent_id == ego_id:
-                raise ValueError(f"{path}.id is the ego vehicle")
-            if agent_id in seen_ids:
-                raise ValueError(f"Duplicate agent id {agent_id}")
-            seen_ids.add(agent_id)
+            raise ValueError(
+                f"{path}.id must be null before ID mapping"
+            )
 
 
-def fill_agent_ids(surrounding_agents, current_yaml):
+def fill_agent_ids(
+    surrounding_agents,
+    current_yaml,
+):
     """
-    Set each entry's id from scenario.related_agent_ids.
+    Assign actual WOMD agent IDs using
+    scenario.related_agent_ids.
 
-    The Q&A text refers to "surrounding agent #n" and never states the
-    real ID. Agent #n corresponds to related_agent_ids[n] (the ego
-    occupies its own slot in that list).
+    Assumed mapping:
+        agent #0 -> related_agent_ids[0]
+        agent #1 -> related_agent_ids[1]
+
+    This indexing convention must be verified
+    against the dataset before batch processing.
     """
 
     scenario = current_yaml.get("scenario", {})
-    related_ids = scenario.get("related_agent_ids") or []
+
+    related_ids = (
+        scenario.get("related_agent_ids") or []
+    )
+
     ego_id = scenario.get("ego_id")
 
-    if not related_ids:
+    if not isinstance(related_ids, list):
         raise ValueError(
-            "scenario.related_agent_ids is empty; run Agent 1 first"
+            "scenario.related_agent_ids must be a list"
         )
+
+    if surrounding_agents and not related_ids:
+        raise ValueError(
+            "scenario.related_agent_ids is empty"
+        )
+
+    used_ids = set()
 
     for entry in surrounding_agents:
         number = entry["agent_number"]
 
+        if (
+            not isinstance(number, int)
+            or isinstance(number, bool)
+        ):
+            raise ValueError(
+                "agent_number must be an integer"
+            )
+
         if number < 0 or number >= len(related_ids):
             raise ValueError(
-                f"agent_number {number} is outside related_agent_ids "
+                f"agent_number {number} is outside "
+                f"related_agent_ids "
                 f"(length {len(related_ids)})"
             )
 
         mapped_id = related_ids[number]
 
-        if mapped_id == ego_id:
+        if mapped_id is None:
             raise ValueError(
-                f"agent_number {number} maps to the ego vehicle ({ego_id})"
+                f"No ID available for agent_number {number}"
             )
+
+        if str(mapped_id) == str(ego_id):
+            raise ValueError(
+                f"Agent #{number} maps to the ego vehicle"
+            )
+
+        if str(mapped_id) in used_ids:
+            raise ValueError(
+                f"Duplicate surrounding agent ID: {mapped_id}"
+            )
+
+        used_ids.add(str(mapped_id))
 
         entry["id"] = mapped_id
 
 
-def run_agent_3(json_data, yaml_path, output_path=None):
+def run_agent_3(
+    json_data,
+    yaml_path,
+    output_path=None,
+):
     """
-    Use the LLM and SKILL.md to extract surrounding-agent
-    information and update the YAML surrounding_agents section.
+    Extract surrounding-agent information using
+    the question-based SKILL.md and the LLM.
+
+    Update only the surrounding_agents section
+    of the existing scenario YAML.
     """
 
-    # 1. Read SKILL.md
-    skill_path = Path(__file__).with_name("SKILL.md")
+    # 1. Read Agent 3's SKILL.md.
+    skill_path = Path(__file__).with_name(
+        "SKILL.md"
+    )
 
-    with open(skill_path, "r", encoding="utf-8") as file:
+    with open(
+        skill_path,
+        "r",
+        encoding="utf-8",
+    ) as file:
         skill = file.read()
 
-    # 2. Extract surrounding-agent questions and answers
+    # 2. Extract surrounding-agent Q&A.
     sur_q = json_data.get("sur_q", [])
     sur_a = json_data.get("sur_a", [])
 
-    if not isinstance(sur_q, list) or not isinstance(sur_a, list):
-        raise ValueError("sur_q and sur_a must be lists")
+    if (
+        not isinstance(sur_q, list)
+        or not isinstance(sur_a, list)
+    ):
+        raise ValueError(
+            "sur_q and sur_a must be lists"
+        )
 
     if len(sur_q) != len(sur_a):
-        raise ValueError("sur_q and sur_a have different numbers of entries")
+        raise ValueError(
+            "sur_q and sur_a have different "
+            "numbers of entries"
+        )
 
     qa_pairs = [
-        {"question": question, "answer": answer}
+        {
+            "question": question,
+            "answer": answer,
+        }
         for question, answer in zip(sur_q, sur_a)
     ]
 
-    # 3. Read current YAML (already filled in by earlier agents)
+    # 3. Read the existing YAML.
     yaml_path = Path(yaml_path)
 
-    with open(yaml_path, "r", encoding="utf-8") as file:
+    with open(
+        yaml_path,
+        "r",
+        encoding="utf-8",
+    ) as file:
         current_yaml = yaml.safe_load(file)
 
     if not isinstance(current_yaml, dict):
-        raise ValueError("The YAML must be a dictionary")
+        raise ValueError(
+            "The YAML must be a dictionary"
+        )
 
     if "surrounding_agents" not in current_yaml:
-        raise ValueError("YAML has no surrounding_agents section")
+        raise ValueError(
+            "YAML has no surrounding_agents section"
+        )
 
-    # 4. Prepare information for the LLM
+    if "scenario" not in current_yaml:
+        raise ValueError(
+            "YAML has no scenario section"
+        )
+
+    # 4. Prepare the LLM input.
     input_data = {
         "surrounding_question_answer_pairs": qa_pairs,
         "agent_entry_template": AGENT_ENTRY_TEMPLATE,
         "current_yaml": current_yaml,
     }
 
-    # 5. Call the LLM using SKILL.md instructions
+    # Technical requirements belong in Python,
+    # while SKILL.md contains guiding questions.
+    output_instructions = """
+Analyze the surrounding-agent question-answer pairs
+using the guiding questions in SKILL.md.
+
+Return exactly one valid YAML document.
+
+The document must contain only this top-level key:
+surrounding_agents
+
+Requirements:
+- Create one entry per distinct surrounding agent.
+- Use exactly the fields in agent_entry_template.
+- Include every required nested field.
+- Do not introduce additional fields.
+- Use null for missing or unsupported values.
+- Use the allowed categorical values.
+- Keep numeric values numeric.
+- Use true, false, or null for presence fields.
+- Set each agent's id to null.
+- Use the agent_number stated in the Q&A.
+- Sort entries by agent_number.
+- Return surrounding_agents: [] when no agents exist.
+- Do not include Markdown code fences.
+- Do not include explanations or additional text.
+"""
+
+    # 5. Call the LLM.
     response = client.responses.create(
         model="gpt-6-luna",
-        instructions=skill,
-        input=json.dumps(input_data, indent=2),
+        instructions=(
+            skill + "\n\n" + output_instructions
+        ),
+        input=json.dumps(
+            input_data,
+            indent=2,
+        ),
     )
 
     if response.status != "completed":
         raise ValueError(
-            f"LLM response incomplete. "
+            "LLM response incomplete. "
             f"Status: {response.status}. "
             f"Details: {response.incomplete_details}"
         )
@@ -288,51 +518,101 @@ def run_agent_3(json_data, yaml_path, output_path=None):
     result_text = response.output_text.strip()
 
     if not result_text:
-        raise ValueError("LLM returned empty output")
+        raise ValueError(
+            "LLM returned empty output"
+        )
 
-    # 6. Remove Markdown code fences if present
+    # 6. Remove Markdown code fences if present.
     if result_text.startswith("```"):
         lines = result_text.splitlines()
 
-        if len(lines) < 3 or lines[-1].strip() != "```":
-            raise ValueError("Incomplete YAML code block")
+        if (
+            len(lines) < 3
+            or lines[-1].strip() != "```"
+        ):
+            raise ValueError(
+                "Incomplete YAML code block"
+            )
 
-        result_text = "\n".join(lines[1:-1]).strip()
+        result_text = "\n".join(
+            lines[1:-1]
+        ).strip()
 
-    # 7. Convert LLM response into YAML
+    # 7. Parse the generated YAML.
     try:
-        generated_yaml = yaml.safe_load(result_text)
+        generated_yaml = yaml.safe_load(
+            result_text
+        )
+
     except yaml.YAMLError as error:
-        raise ValueError(f"LLM returned invalid YAML: {error}") from error
+        raise ValueError(
+            f"LLM returned invalid YAML: {error}"
+        ) from error
 
     if not isinstance(generated_yaml, dict):
-        raise ValueError("LLM did not return a YAML dictionary")
+        raise ValueError(
+            "LLM did not return a YAML dictionary"
+        )
 
-    if "surrounding_agents" not in generated_yaml:
-        raise ValueError("LLM output has no surrounding_agents section")
+    # The LLM may generate only its assigned section.
+    expected_keys = {"surrounding_agents"}
 
-    # 8. Validate structure and values
+    if set(generated_yaml) != expected_keys:
+        raise ValueError(
+            "Agent 3 must return only "
+            "the surrounding_agents section. "
+            f"Received keys: {list(generated_yaml)}"
+        )
+
+    # 8. Validate the generated entries.
+    surrounding_agents = generated_yaml[
+        "surrounding_agents"
+    ]
+
     validate_surrounding_agents(
-        generated_yaml["surrounding_agents"], current_yaml
+        surrounding_agents,
+        current_yaml,
     )
 
-    # 9. Fill agent IDs deterministically from scenario.related_agent_ids
-    #    (surrounding agent #n corresponds to related_agent_ids[n])
-    surrounding_agents = generated_yaml["surrounding_agents"]
-    fill_agent_ids(surrounding_agents, current_yaml)
+    # 9. Assign actual agent IDs.
+    fill_agent_ids(
+        surrounding_agents,
+        current_yaml,
+    )
 
-    # 10. Update only the surrounding_agents section
-    updated_yaml = copy.deepcopy(current_yaml)
-    updated_yaml["surrounding_agents"] = surrounding_agents
+    # Sort entries by agent_number.
+    surrounding_agents.sort(
+        key=lambda agent: agent["agent_number"]
+    )
 
-    # 11. Save updated YAML
+    # 10. Preserve every other YAML section.
+    updated_yaml = copy.deepcopy(
+        current_yaml
+    )
+
+    updated_yaml[
+        "surrounding_agents"
+    ] = surrounding_agents
+
+    # 11. Save the updated YAML.
     if output_path is not None:
         output_path = Path(output_path)
-        output_path.parent.mkdir(parents=True, exist_ok=True)
 
-        with open(output_path, "w", encoding="utf-8") as file:
+        output_path.parent.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
+
+        with open(
+            output_path,
+            "w",
+            encoding="utf-8",
+        ) as file:
             yaml.safe_dump(
-                updated_yaml, file, sort_keys=False, allow_unicode=True
+                updated_yaml,
+                file,
+                sort_keys=False,
+                allow_unicode=True,
             )
 
     return updated_yaml
