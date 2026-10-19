@@ -12,7 +12,7 @@ scenario:
   - 1
   - 2
 environment:
-  intersection_type: 4-way
+  intersection_type: 4 way intersection
   lane_count: 2
   road_lane_description: null
   traffic_controls:
@@ -45,10 +45,10 @@ ego:
     index_from_right: null
   intersection_state: approaching
   position_relative_to_intersection:
-    front_m: 12.0
+    front_m: 12
     behind_m: null
     left_m: null
-    right_m: 2.0
+    right_m: 2
     distance_m: null
   heading:
     relative_to_intersection: towards the intersection
@@ -92,7 +92,7 @@ surrounding_agents:
     distance_m: null
     side: opposite_side
   heading:
-    relative_to_intersection: null
+    relative_to_intersection: away
     relative_to_ego: left
   traffic_controls:
     traffic_light:
@@ -157,10 +157,8 @@ interactions:
   priority_agent: 403
   leader_agent: null
   follower_agent: null
-  ego_action: Proceed through the intersection, continue accelerating, and depart
-    without yielding.
-  surrounding_action: Yield to the ego agent; the Q&A describes the vehicle as not
-    moving.
+  ego_action: proceed through the intersection and continue accelerating
+  surrounding_action: yield to the ego agent; not moving
   collision_risk: null
 - surrounding_agent_id: 302
   type: following
@@ -168,27 +166,29 @@ interactions:
   priority_agent: null
   leader_agent: 403
   follower_agent: 302
-  ego_action: Continue accelerating through the intersection.
-  surrounding_action: Follow the ego agent while decelerating.
+  ego_action: proceed through the intersection and continue accelerating
+  surrounding_action: follow the ego agent while decelerating
   collision_risk: null
 behaviors:
   ego:
     name: proceed through the intersection
     parameters:
       motion: accelerating
-      next_move: continue through the intersection and depart
       traffic_light: green arrow
+      yielding: false
   surrounding_agents:
   - agent_id: 313
     name: yield
     parameters:
-      motion_as_described_in_qa: not moving
-      position: opposite side of the intersection
+      motion: decelerating
+      speed_mps: 0
+      position_relative_to_intersection: opposite_side
   - agent_id: 302
-    name: follow
+    name: follow the ego agent
     parameters:
       motion: decelerating
-      position: behind the ego agent in the same lane
+      lane_relationship_to_ego: same
+      position_relative_to_ego: behind
 source:
   env_q:
   - Can you describe the type of intersection present in the current driving scenario?

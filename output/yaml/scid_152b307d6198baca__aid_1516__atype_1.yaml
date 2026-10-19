@@ -155,10 +155,10 @@ interactions:
   type: following
   yielding_agent: null
   priority_agent: null
-  leader_agent: ego
+  leader_agent: 1516
   follower_agent: 1181
-  ego_action: heading toward the intersection
-  surrounding_action: follow the ego vehicle toward the intersection
+  ego_action: null
+  surrounding_action: follows the ego toward the intersection
   collision_risk: null
 - surrounding_agent_id: 1196
   type: yielding
@@ -166,29 +166,27 @@ interactions:
   priority_agent: null
   leader_agent: null
   follower_agent: null
-  ego_action: decelerate, complete the left turn, and yield to surrounding agent 1196
-  surrounding_action: stated to yield to the ego, but this conflicts with the stated
-    ego action to yield to surrounding agent 1196
+  ego_action: decelerates and yields to surrounding agent
+  surrounding_action: stated to yield to the ego, but the Q&A also says the ego yields
+    to this agent
   collision_risk: null
 behaviors:
   ego:
-    name: complete left turn while decelerating and yielding
+    name: complete a left turn
     parameters:
-      maneuver: turning left
-      motion: decelerating
-      yielding_to_agent_id: 1196
-      stop_sign_present: true
+      deceleration: true
+      yield_to_agent_id: 1196
+      stop_sign: present
   surrounding_agents:
   - agent_id: 1181
-    name: follow the ego vehicle
+    name: follow the ego
     parameters:
-      leader_agent_id: ego
-      direction: same direction toward the intersection
+      direction: same as ego toward the intersection
   - agent_id: 1196
-    name: yielding, with contradictory descriptions
+    name: yielding (stated inconsistently)
     parameters:
-      stated_to_yield_to: ego
-      ego_stated_to_yield_to: 1196
+      conflicting_yield_statements: the Q&A says both that this agent yields to the
+        ego and that the ego yields to this agent
 source:
   env_q:
   - Can you describe the type of intersection present in the current driving scenario?

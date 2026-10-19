@@ -14,7 +14,7 @@ scenario:
   - 2
   - 3
 environment:
-  intersection_type: 4 way intersection
+  intersection_type: 4 way
   lane_count: null
   road_lane_description: null
   traffic_controls:
@@ -47,10 +47,10 @@ ego:
     index_from_right: null
   intersection_state: exiting
   position_relative_to_intersection:
-    front_m: 18.0
-    behind_m: null
-    left_m: null
-    right_m: 4.0
+    front_m: null
+    behind_m: 18.0
+    left_m: 4.0
+    right_m: null
     distance_m: null
   heading:
     relative_to_intersection: null
@@ -196,52 +196,56 @@ surrounding_agents:
       distance_m: null
 interactions:
 - surrounding_agent_id: 203
-  type: no_interaction
+  type: no interaction
   yielding_agent: null
   priority_agent: null
   leader_agent: null
   follower_agent: null
-  ego_action: complete right turn and exit the intersection without responding to
-    agent 0
-  surrounding_action: on a different path after the ego completes its right turn
+  ego_action: complete right turn and exit the intersection while continuing to decelerate
+  surrounding_action: will be on a different path after the ego completes its right
+    turn
   collision_risk: null
 - surrounding_agent_id: 188
-  type: no_interaction
+  type: no interaction
   yielding_agent: null
   priority_agent: null
   leader_agent: null
   follower_agent: null
-  ego_action: depart from the intersection
-  surrounding_action: not moving
+  ego_action: depart from the intersection while continuing to decelerate and complete
+    the right turn
+  surrounding_action: stationary
   collision_risk: null
 - surrounding_agent_id: 202
-  type: no_interaction
+  type: no interaction
   yielding_agent: null
   priority_agent: null
   leader_agent: null
   follower_agent: null
-  ego_action: depart from the intersection
-  surrounding_action: not moving
+  ego_action: depart from the intersection while continuing to decelerate and complete
+    the right turn
+  surrounding_action: stationary
   collision_risk: null
 behaviors:
   ego:
-    name: continue_decelerating_and_complete_right_turn
+    name: continue decelerating and complete the right turn to exit the intersection
     parameters:
-      maneuver: right turn
-      destination: exit the intersection
       motion: decelerating
+      maneuver: turning right
+      speed_mps: 3
   surrounding_agents:
   - agent_id: 203
-    name: no_interaction
+    name: no interaction with the ego
     parameters:
-      path_relation: different path after the ego completes its right turn
+      reason: different paths after the ego completes its right turn
+      motion: constant_speed
+      speed_mps: 3
   - agent_id: 188
-    name: no_interaction
+    name: no interaction with the ego
     parameters:
       motion: stationary
       position: behind the ego
   - agent_id: 202
-    name: no_interaction
+    name: no interaction with the ego
     parameters:
       motion: stationary
       position: behind the ego

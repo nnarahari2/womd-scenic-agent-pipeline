@@ -1,0 +1,164 @@
+scenario:
+  sid: f8d5b2d42bcb5619
+  ego_id: 857
+  current_time: 1.0
+  future_time: 3.0
+  related_agent_ids:
+  - 26
+  - 857
+  related_qa_ids:
+  - 0
+  - 1
+environment:
+  intersection_type: 4 way intersection
+  lane_count: null
+  road_lane_description: null
+  traffic_controls:
+    traffic_light:
+      present: null
+      state: null
+      distance_m: null
+    stop_sign:
+      present: true
+  road_features:
+    crosswalk:
+      present: null
+      distance_m: null
+    speed_bump:
+      present: null
+      distance_m: null
+  intersection_center:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+ego:
+  id: 857
+  speed_mps: 3
+  motion: decelerating
+  maneuver: turning left
+  lane:
+    description: null
+    index_from_left: null
+    index_from_right: null
+  intersection_state: exiting
+  position_relative_to_intersection:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+    distance_m: null
+  heading:
+    relative_to_intersection: null
+  traffic_controls:
+    traffic_light:
+      present: null
+      state: null
+    stop_sign:
+      present: null
+    crosswalk:
+      present: null
+      distance_m: null
+    speed_bump:
+      present: null
+      distance_m: null
+  future_action: null
+surrounding_agents:
+- agent_number: 0
+  id: 26
+  type: vehicle
+  speed_mps: null
+  motion: stationary
+  maneuver: null
+  lane:
+    description: null
+    index_from_left: null
+    index_from_right: null
+    relationship_to_ego_lane: null
+  intersection_state: exiting
+  position_relative_to_ego:
+    front_m: 38
+    behind_m: null
+    left_m: 11
+    right_m: null
+    distance_m: null
+  position_relative_to_intersection:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+    distance_m: 47
+    side: null
+  heading:
+    relative_to_intersection: null
+    relative_to_ego: opposite_direction
+  traffic_controls:
+    traffic_light:
+      present: null
+      state: null
+      distance_m: null
+    stop_sign:
+      present: null
+  road_features:
+    crosswalk:
+      present: null
+      distance_m: null
+    speed_bump:
+      present: null
+      distance_m: null
+interactions: []
+behaviors:
+  ego:
+    name: complete_left_turn_and_exit_intersection
+    parameters:
+      action: proceed
+      maneuver: left turn
+      goal: exit the intersection
+  surrounding_agents:
+  - agent_id: 26
+    name: null
+    parameters: {}
+source:
+  env_q:
+  - Can you describe the layout of the intersection where the ego agent is currently
+    located?
+  - How many stop signs are present at the intersection?
+  - Is there a stop sign on the side of the ego agent within the intersection?
+  env_a:
+  - The intersection is a 4 way intersection.
+  - There is one stop sign at the intersection.
+  - No, there is no stop sign on the ego agent's side.
+  ego_q:
+  - What is the ego agent's current activity within the intersection?
+  - What is the ego agent's current speed?
+  - Is the ego agent accelerating or decelerating at the moment?
+  ego_a:
+  - The ego agent is turning left and exiting the intersection.
+  - The ego agent's current speed is 3 meters per second.
+  - The ego agent is decelerating.
+  sur_q:
+  - 'What type of agent is surrounding agent #0?'
+  - 'What is the current position of surrounding agent #0 relative to the ego agent?'
+  - 'What is the motion status of surrounding agent #0?'
+  - 'In which direction is surrounding agent #0 heading compared to the ego agent?'
+  - 'Where is surrounding agent #0 in relation to the intersection?'
+  - 'How far is surrounding agent #0 from the intersection center?'
+  sur_a:
+  - 'Surrounding agent #0 is a vehicle.'
+  - 'Surrounding agent #0 is 38 meters in front of the ego agent and 11 meters to
+    the left.'
+  - 'Surrounding agent #0 is not moving.'
+  - 'Surrounding agent #0 is heading the opposite direction as the ego agent.'
+  - 'Surrounding agent #0 is departing from the intersection and is on the right of
+    the intersection.'
+  - 'Surrounding agent #0 is 47 meters away from the intersection center.'
+  int_q:
+  - 'What will be the nature of the interaction between the ego agent and surrounding
+    agent #0?'
+  - What is the ego agent's plan for the immediate future?
+  int_a:
+  - 'The ego agent will have no interaction with surrounding agent #0 as they are
+    moving in opposite directions and there is a considerable distance between them.'
+  - 'The ego agent intends to complete its left turn and exit the intersection. Since
+    there is no stop sign on its side and no interaction with surrounding agent #0,
+    it will proceed with its maneuver.'

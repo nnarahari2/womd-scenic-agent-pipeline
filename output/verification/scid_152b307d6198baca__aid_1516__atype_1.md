@@ -164,26 +164,22 @@
 |---|---|
 | `interactions[0].surrounding_agent_id` | 1181 |
 | `interactions[0].type` | following |
-| `interactions[0].leader_agent` | ego |
+| `interactions[0].leader_agent` | 1516 |
 | `interactions[0].follower_agent` | 1181 |
-| `interactions[0].ego_action` | heading toward the intersection |
-| `interactions[0].surrounding_action` | follow the ego vehicle toward the intersection |
+| `interactions[0].surrounding_action` | follows the ego toward the intersection |
 | `interactions[1].surrounding_agent_id` | 1196 |
 | `interactions[1].type` | yielding |
-| `interactions[1].ego_action` | decelerate, complete the left turn, and yield to surrounding agent 1196 |
-| `interactions[1].surrounding_action` | stated to yield to the ego, but this conflicts with the stated ego action to yield to surrounding agent 1196 |
-| `behaviors.ego.name` | complete left turn while decelerating and yielding |
-| `behaviors.ego.parameters.maneuver` | turning left |
-| `behaviors.ego.parameters.motion` | decelerating |
-| `behaviors.ego.parameters.yielding_to_agent_id` | 1196 |
-| `behaviors.ego.parameters.stop_sign_present` | true |
+| `interactions[1].ego_action` | decelerates and yields to surrounding agent |
+| `interactions[1].surrounding_action` | stated to yield to the ego, but the Q&A also says the ego yields to this agent |
+| `behaviors.ego.name` | complete a left turn |
+| `behaviors.ego.parameters.deceleration` | true |
+| `behaviors.ego.parameters.yield_to_agent_id` | 1196 |
+| `behaviors.ego.parameters.stop_sign` | present |
 | `behaviors.surrounding_agents[0].agent_id` | 1181 |
-| `behaviors.surrounding_agents[0].name` | follow the ego vehicle |
-| `behaviors.surrounding_agents[0].parameters.leader_agent_id` | ego |
-| `behaviors.surrounding_agents[0].parameters.direction` | same direction toward the intersection |
+| `behaviors.surrounding_agents[0].name` | follow the ego |
+| `behaviors.surrounding_agents[0].parameters.direction` | same as ego toward the intersection |
 | `behaviors.surrounding_agents[1].agent_id` | 1196 |
-| `behaviors.surrounding_agents[1].name` | yielding, with contradictory descriptions |
-| `behaviors.surrounding_agents[1].parameters.stated_to_yield_to` | ego |
-| `behaviors.surrounding_agents[1].parameters.ego_stated_to_yield_to` | 1196 |
+| `behaviors.surrounding_agents[1].name` | yielding (stated inconsistently) |
+| `behaviors.surrounding_agents[1].parameters.conflicting_yield_statements` | the Q&A says both that this agent yields to the ego and that the ego yields to this agent |
 
-**Not specified (null), 8 fields:** `interactions[0].yielding_agent`, `interactions[0].priority_agent`, `interactions[0].collision_risk`, `interactions[1].yielding_agent`, `interactions[1].priority_agent`, `interactions[1].leader_agent`, `interactions[1].follower_agent`, `interactions[1].collision_risk`
+**Not specified (null), 9 fields:** `interactions[0].yielding_agent`, `interactions[0].priority_agent`, `interactions[0].ego_action`, `interactions[0].collision_risk`, `interactions[1].yielding_agent`, `interactions[1].priority_agent`, `interactions[1].leader_agent`, `interactions[1].follower_agent`, `interactions[1].collision_risk`

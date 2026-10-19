@@ -1,0 +1,196 @@
+scenario:
+  sid: 86a7a6d0de40fc78
+  ego_id: 1185
+  current_time: 1.0
+  future_time: 3.0
+  related_agent_ids:
+  - 272
+  - 1185
+  related_qa_ids:
+  - 0
+  - 1
+environment:
+  intersection_type: 4 way intersection
+  lane_count: 2
+  road_lane_description: null
+  traffic_controls:
+    traffic_light:
+      present: true
+      state: null
+      distance_m: 3.7
+    stop_sign:
+      present: null
+  road_features:
+    crosswalk:
+      present: true
+      distance_m: 2
+    speed_bump:
+      present: null
+      distance_m: null
+  intersection_center:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+ego:
+  id: 1185
+  speed_mps: 6
+  motion: accelerating
+  maneuver: null
+  lane:
+    description: 1 lane from the left
+    index_from_left: 1
+    index_from_right: null
+  intersection_state: null
+  position_relative_to_intersection:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+    distance_m: null
+  heading:
+    relative_to_intersection: null
+  traffic_controls:
+    traffic_light:
+      present: true
+      state: red
+    stop_sign:
+      present: false
+    crosswalk:
+      present: null
+      distance_m: null
+    speed_bump:
+      present: false
+      distance_m: null
+  future_action: null
+surrounding_agents:
+- agent_number: 0
+  id: 272
+  type: vehicle
+  speed_mps: 9
+  motion: constant_speed
+  maneuver: null
+  lane:
+    description: null
+    index_from_left: null
+    index_from_right: null
+    relationship_to_ego_lane: null
+  intersection_state: null
+  position_relative_to_ego:
+    front_m: 16
+    behind_m: null
+    left_m: 29
+    right_m: null
+    distance_m: null
+  position_relative_to_intersection:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+    distance_m: 31
+    side: null
+  heading:
+    relative_to_intersection: null
+    relative_to_ego: right
+  traffic_controls:
+    traffic_light:
+      present: null
+      state: null
+      distance_m: null
+    stop_sign:
+      present: false
+  road_features:
+    crosswalk:
+      present: true
+      distance_m: 4
+    speed_bump:
+      present: false
+      distance_m: null
+interactions:
+- surrounding_agent_id: 272
+  type: yielding
+  yielding_agent: ego
+  priority_agent: 272
+  leader_agent: null
+  follower_agent: null
+  ego_action: stop at the red light and wait until it turns green and agent 272 passes
+    before entering the intersection
+  surrounding_action: pass before the ego enters the intersection
+  collision_risk: null
+behaviors:
+  ego:
+    name: stop and yield
+    parameters:
+      traffic_light: red
+      wait_for: green light and agent 272 to pass
+      then: enter the intersection
+  surrounding_agents:
+  - agent_id: 272
+    name: pass through the intersection
+    parameters: {}
+source:
+  env_q:
+  - Can you describe the type of intersection present in the current driving scenario?
+  - How many lanes are there on the side of the road the ego agent is currently on?
+  - Is there a traffic control device present at the intersection for the ego agent?
+  - Where is the traffic light located in relation to the ego agent?
+  - Does the current scene include any pedestrian crosswalks?
+  - Where is the crosswalk situated in relation to the ego agent?
+  env_a:
+  - The intersection is a 4 way intersection.
+  - There are 2 lanes on the ego agent's side.
+  - Yes, there is a traffic light.
+  - The traffic light is 3.7 meters ahead of the ego agent.
+  - Yes, there is a crosswalk.
+  - The crosswalk is 2 meters ahead of the ego agent.
+  ego_q:
+  - What is the ego agent's current speed?
+  - What is the ego agent's current motion status?
+  - Can you specify the ego agent's current position in terms of lanes?
+  - What is the status of the traffic light affecting the ego agent?
+  - How does the traffic light influence the ego agent's behavior at this moment?
+  - Is there a stop sign that the ego agent needs to be aware of?
+  - Is the ego agent approaching any speed bumps?
+  ego_a:
+  - The ego agent's current speed is 6 m/s.
+  - The ego agent is accelerating.
+  - The ego agent is on the 1 lane from the left.
+  - The traffic light for the ego agent is red.
+  - The red traffic light requires the ego agent to stop.
+  - No.
+  - No.
+  sur_q:
+  - 'What type of agent is surrounding agent #0?'
+  - 'What is the current speed of surrounding agent #0?'
+  - 'What is the motion status of surrounding agent #0?'
+  - 'Where is surrounding agent #0 positioned in relation to the ego agent?'
+  - 'How far is surrounding agent #0 from the intersection center?'
+  - 'What is the direction of surrounding agent #0 in relation to the ego agent?'
+  - 'Is surrounding agent #0 approaching any traffic control devices?'
+  - 'Where is the crosswalk in relation to surrounding agent #0?'
+  - 'Is surrounding agent #0 approaching any stop signs?'
+  - 'Is surrounding agent #0 approaching any speed bumps?'
+  sur_a:
+  - 'Surrounding agent #0 is a vehicle.'
+  - 'The current speed of surrounding agent #0 is 9 m/s.'
+  - 'Surrounding agent #0 is moving at a constant speed.'
+  - 'Surrounding agent #0 is 29 meters on the left and 16 meters in front of the ego
+    agent.'
+  - 'Surrounding agent #0 is 31 meters away from the intersection center.'
+  - 'Surrounding agent #0 is heading right of the ego agent.'
+  - 'Yes, surrounding agent #0 is approaching a crosswalk.'
+  - 'The crosswalk is 4 meters ahead of surrounding agent #0.'
+  - No.
+  - No.
+  int_q:
+  - 'What interactions will occur between the ego agent and surrounding agent #0?'
+  - What is the ego agent's plan in the immediate future?
+  int_a:
+  - 'The ego agent will yield to surrounding agent #0 because they are both approaching
+    the intersection and the traffic light is red for the ego agent, indicating that
+    the ego agent must stop.'
+  - 'The ego agent intends to stop at the red traffic light and wait for it to change
+    to green before proceeding through the intersection. It will also yield to surrounding
+    agent #0 who is already in the intersection. Therefore, the ego agent will wait
+    until the lights turn green and the surrounding agent #0 passes before entering
+    the intersection.'
