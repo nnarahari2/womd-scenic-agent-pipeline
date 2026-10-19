@@ -1,4 +1,3 @@
-
 import copy
 import json
 from pathlib import Path
@@ -184,9 +183,37 @@ def run_agent_4(json_data, yaml_path, output_path=None):
         },
     }
 
+    # Technical output requirements belong in Python,
+    # while SKILL.md contains the guiding questions.
+    output_instructions = """
+Analyze the interaction question-answer pairs using the
+guiding questions above.
+
+Return exactly one valid YAML document.
+
+The document must contain only these two top-level keys:
+interactions
+behaviors
+
+Requirements:
+- Use exactly the structure given in required_output_structure.
+- interactions is a list with one entry per interaction.
+  Return interactions: [] if no interaction is described.
+- behaviors.ego has the fields name and parameters.
+- behaviors.surrounding_agents is a list with one entry per
+  surrounding agent, each with agent_id, name and parameters.
+- Set surrounding_agent_id and agent_id only to IDs that exist
+  in the surrounding_agents list of the input.
+- parameters must always be a dictionary (use {} if none).
+- Use null for anything not stated in the Q&A.
+- Do not add or remove fields.
+- Do not include Markdown formatting, code fences,
+  bullet points, explanations, or any other text.
+"""
+
     response = client.responses.create(
         model="gpt-6-luna",
-        instructions=skill,
+        instructions=skill + "\n\n" + output_instructions,
         input=json.dumps(input_data, indent=2),
     )
 
@@ -210,7 +237,8 @@ def run_agent_4(json_data, yaml_path, output_path=None):
         generated = yaml.safe_load(result_text)
     except yaml.YAMLError as error:
         raise ValueError(
-            f"Invalid YAML returned by LLM: {error}"
+            f"Invalid YAML returned by LLM: {error}\n"
+            f"First 300 characters of output:\n{result_text[:300]}"
         ) from error
 
     validate_output(generated, current_yaml)

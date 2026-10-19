@@ -13,7 +13,7 @@ from agents.agent_4_interactions.agent import run_agent_4
 
 
 # Define input, output, and template directories.
-JSON_DIR = Path("training")
+JSON_DIR = Path("selected_50")
 OUTPUT_DIR = Path("output/yaml")
 TEMPLATE_PATH = Path("templates/scenario_template.yaml")
 
@@ -131,7 +131,7 @@ def main():
     parser.add_argument(
         "--all",
         action="store_true",
-        help="Process every JSON file in training/",
+        help="Process every JSON file in selected_50/",
     )
     args = parser.parse_args()
 
@@ -174,4 +174,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

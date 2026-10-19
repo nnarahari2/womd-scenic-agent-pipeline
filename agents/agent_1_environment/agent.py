@@ -1,4 +1,3 @@
-
 import json
 from pathlib import Path
 
@@ -107,10 +106,32 @@ def run_agent_1(json_data, yaml_path, output_path=None):
         "current_yaml": current_yaml
     }
 
+    # Technical output requirements belong in Python,
+    # while SKILL.md contains the guiding questions.
+    output_instructions = """
+Analyze the environment question-answer pairs using the
+guiding questions above.
+
+Return exactly one valid YAML document.
+
+The document must contain only this top-level key:
+environment
+
+Requirements:
+- Use exactly the same fields and nesting as the environment
+  section in current_yaml.
+- Do not add or remove fields.
+- Use null for anything not stated in the Q&A.
+- Keep numeric values numeric (no units in the value).
+- Use true, false, or null for presence fields.
+- Do not include Markdown formatting, code fences,
+  bullet points, explanations, or any other text.
+"""
+
     # 5. Call the LLM using SKILL.md instructions
     response = client.responses.create(
         model="gpt-6-luna",
-        instructions=skill,
+        instructions=skill + "\n\n" + output_instructions,
         input=json.dumps(input_data, indent=2)
     )
 
@@ -140,7 +161,8 @@ def run_agent_1(json_data, yaml_path, output_path=None):
         generated_yaml = yaml.safe_load(result_text)
     except yaml.YAMLError as error:
         raise ValueError(
-            f"LLM returned invalid YAML: {error}"
+            f"LLM returned invalid YAML: {error}\n"
+            f"First 300 characters of output:\n{result_text[:300]}"
         ) from error
 
     if not isinstance(generated_yaml, dict):
@@ -180,4 +202,3 @@ def run_agent_1(json_data, yaml_path, output_path=None):
             )
 
     return current_yaml
-
