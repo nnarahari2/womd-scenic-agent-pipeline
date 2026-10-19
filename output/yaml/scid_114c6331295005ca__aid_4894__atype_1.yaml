@@ -49,7 +49,7 @@ ego:
     right_m: null
     distance_m: null
   heading:
-    relative_to_intersection: towards
+    relative_to_intersection: towards the intersection
   traffic_controls:
     traffic_light:
       present: true
@@ -90,7 +90,7 @@ surrounding_agents:
     distance_m: null
     side: null
   heading:
-    relative_to_intersection: away
+    relative_to_intersection: null
     relative_to_ego: opposite_direction
   traffic_controls:
     traffic_light:
@@ -98,37 +98,38 @@ surrounding_agents:
       state: null
       distance_m: null
     stop_sign:
-      present: null
+      present: false
   road_features:
     crosswalk:
       present: true
       distance_m: null
     speed_bump:
-      present: null
+      present: false
       distance_m: null
 interactions:
 - surrounding_agent_id: 1285
   type: yielding
   yielding_agent: ego
   priority_agent: null
-  leader_agent: ego
-  follower_agent: 1285
-  ego_action: The first answer says the ego yields; the second says no yield is needed
-    and the ego proceeds with its right turn and exits the intersection.
+  leader_agent: null
+  follower_agent: null
+  ego_action: 'Q&A 0 says yield to agent #0; Q&A 1 contradicts this, saying to proceed
+    with the right turn without yielding and exit the intersection.'
   surrounding_action: null
   collision_risk: null
 behaviors:
   ego:
-    name: proceed through the intersection and exit via a right turn
+    name: proceed
     parameters:
-      stopping: The Q&A says the ego can proceed without stopping.
-      yielding: 'The Q&A is contradictory: it first says the ego yields to agent #0,
-        then says no yield is needed.'
+      maneuver: right turn
+      destination: exit the intersection
+      stopping: Q&A says proceed without stopping
+      yielding: 'Q&A statements conflict: yield to agent #0 in Q&A 0; no need to yield
+        in Q&A 1'
   surrounding_agents:
   - agent_id: 1285
     name: null
-    parameters:
-      future_position: The Q&A says the agent will be behind the ego.
+    parameters: {}
 source:
   env_q:
   - Can you describe the type of intersection present in the current driving scenario?

@@ -10,7 +10,7 @@ scenario:
   - 0
   - 1
 environment:
-  intersection_type: 4-way
+  intersection_type: 4 way intersection
   lane_count: null
   road_lane_description: null
   traffic_controls:
@@ -113,17 +113,18 @@ interactions:
   priority_agent: 2027
   leader_agent: null
   follower_agent: null
-  ego_action: continue left turn and exit the intersection
-  surrounding_action: yield while stationary at a stop sign
+  ego_action: continue its left turn and exit the intersection
+  surrounding_action: yield to the ego agent
   collision_risk: null
 behaviors:
   ego:
-    name: continue left turn and exit the intersection
+    name: continue_left_turn_and_exit_intersection
     parameters: {}
   surrounding_agents:
   - agent_id: 881
-    name: yield
-    parameters: {}
+    name: yield_to_ego
+    parameters:
+      reason: at a stop sign and not moving
 source:
   env_q:
   - Can you describe the type of intersection present in the current driving scenario?

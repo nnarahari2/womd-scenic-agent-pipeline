@@ -1,0 +1,57 @@
+title: Cross traffic yields to ego, trailing car follows
+description: >
+ Ego goes straight from the south. Adversary1 (from the east) and adversary2
+ (from the west) are cross traffic and both yield to the ego; adversary2 also
+ waits for adversary1. Adversary3 follows the ego in the same lane.
+location:
+ map: Town05
+ site: PRIMARY_4WAY
+agents:
+ - id: ego
+   spawn:
+     approach: south
+     lane: inside
+     distance_from_intersection: 10
+   initial_speed: 8
+   target_speed: 8
+   intent: straight
+   vehicle_model: vehicle.lincoln.mkz_2017
+ - id: adversary1
+   spawn:
+     approach: east
+     lane: inside
+     distance_from_intersection: 18
+   initial_speed: 8
+   target_speed: 8
+   intent: straight
+   vehicle_model: vehicle.lincoln.mkz_2017
+ - id: adversary2
+   spawn:
+     approach: west
+     lane: inside
+     distance_from_intersection: 20
+   initial_speed: 8
+   target_speed: 8
+   intent: straight
+   vehicle_model: vehicle.lincoln.mkz_2017
+ - id: adversary3
+   spawn:
+     approach: south
+     lane: inside
+     distance_from_intersection: 22
+   initial_speed: 8
+   target_speed: 8
+   intent: straight
+   vehicle_model: vehicle.lincoln.mkz_2017
+interaction:
+ - agent: ego
+   behavior: follow_trajectory
+ - agent: adversary1
+   behavior: yield_to ego
+ - agent: adversary2
+   behavior: yield_to ego, adversary1
+ - agent: adversary3
+   behavior: follow_trajectory
+termination:
+ - distance_traveled: 30
+ - time_elapsed: 30

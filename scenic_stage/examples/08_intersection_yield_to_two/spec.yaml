@@ -1,0 +1,46 @@
+title: Ego yields to two crossing vehicles
+description: >
+ Ego is 10 m south of a 4-way intersection heading straight. Adversary1
+ approaches from the east and adversary2 from the west, both going straight.
+ Ego yields to both.
+location:
+ map: Town05
+ site: PRIMARY_4WAY
+agents:
+ - id: ego
+   spawn:
+     approach: south
+     lane: inside
+     distance_from_intersection: 10
+   initial_speed: 8
+   target_speed: 8
+   intent: straight
+   vehicle_model: vehicle.lincoln.mkz_2017
+ - id: adversary1
+   spawn:
+     approach: east
+     lane: inside
+     distance_from_intersection: 15
+   initial_speed: 8
+   target_speed: 8
+   intent: straight
+   vehicle_model: vehicle.lincoln.mkz_2017
+ - id: adversary2
+   spawn:
+     approach: west
+     lane: inside
+     distance_from_intersection: 20
+   initial_speed: 8
+   target_speed: 8
+   intent: straight
+   vehicle_model: vehicle.lincoln.mkz_2017
+interaction:
+ - agent: ego
+   behavior: yield_to adversary1, adversary2
+ - agent: adversary1
+   behavior: follow_trajectory
+ - agent: adversary2
+   behavior: follow_trajectory
+termination:
+ - distance_traveled: 30
+ - time_elapsed: 30

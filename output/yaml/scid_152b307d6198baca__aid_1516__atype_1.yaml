@@ -150,43 +150,12 @@ surrounding_agents:
     speed_bump:
       present: null
       distance_m: null
-interactions:
-- surrounding_agent_id: 1181
-  type: following
-  yielding_agent: null
-  priority_agent: null
-  leader_agent: 1516
-  follower_agent: 1181
-  ego_action: null
-  surrounding_action: follows the ego toward the intersection
-  collision_risk: null
-- surrounding_agent_id: 1196
-  type: yielding
-  yielding_agent: null
-  priority_agent: null
-  leader_agent: null
-  follower_agent: null
-  ego_action: decelerates and yields to surrounding agent
-  surrounding_action: stated to yield to the ego, but the Q&A also says the ego yields
-    to this agent
-  collision_risk: null
+interactions: []
 behaviors:
   ego:
-    name: complete a left turn
-    parameters:
-      deceleration: true
-      yield_to_agent_id: 1196
-      stop_sign: present
-  surrounding_agents:
-  - agent_id: 1181
-    name: follow the ego
-    parameters:
-      direction: same as ego toward the intersection
-  - agent_id: 1196
-    name: yielding (stated inconsistently)
-    parameters:
-      conflicting_yield_statements: the Q&A says both that this agent yields to the
-        ego and that the ego yields to this agent
+    name: null
+    parameters: {}
+  surrounding_agents: []
 source:
   env_q:
   - Can you describe the type of intersection present in the current driving scenario?

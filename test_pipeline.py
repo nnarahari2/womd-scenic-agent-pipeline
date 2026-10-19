@@ -1,6 +1,7 @@
 import argparse
 import json
 import shutil
+import sys
 from pathlib import Path
 
 import yaml
@@ -11,11 +12,19 @@ from agents.agent_2_ego.agent import run_agent_2
 from agents.agent_3_surroundings.agent import run_agent_3
 from agents.agent_4_interactions.agent import run_agent_4
 from verify_output import write_report
+from to_spec import convert_file
 
 
 # Define input, output, and template directories.
 JSON_DIR = Path("selected_50")
 OUTPUT_DIR = Path("output/yaml")
+SPEC_DIR = Path("output/spec")
+
+# Scenic stage (the old Waymo-to-CARLA pipeline) lives in this folder.
+# Scenic files are written inside it so `from scenic_lib.behaviors import *`
+# resolves the same way it did in the verified runs.
+SCENIC_STAGE_DIR = Path("scenic_stage")
+SCENIC_OUT_DIR = SCENIC_STAGE_DIR / "test_outputs"
 TEMPLATE_PATH = Path("templates/scenario_template.yaml")
 
 
@@ -66,7 +75,47 @@ def initialize_yaml(json_path, yaml_path):
     return json_data
 
 
-def run_pipeline(json_path):
+def run_scenic_stage(yaml_path, make_scenic):
+    """
+    YAML -> spec -> Scenic. Problems here never fail the scenario itself
+    (the YAML is already saved). Returns (spec_status, scenic_status) where
+    each is "ok", "skipped" or "failed", or None if that step did not run.
+    """
+    # Step 1: spec (no LLM call).
+    try:
+        spec_path, notes = convert_file(yaml_path, SPEC_DIR)
+    except Exception as error:
+        print(f"  (spec failed: {error})")
+        return "failed", None
+
+    if spec_path is None:
+        print(f"  Spec: {notes[0]}")
+        return "skipped", None
+
+    print(f"  Spec: {spec_path}")
+    for note in notes:
+        print(f"    - {note}")
+
+    if not make_scenic:
+        return "ok", None
+
+    # Step 2: Scenic (one LLM call).
+    try:
+        sys.path.insert(0, str(SCENIC_STAGE_DIR / "pipeline"))
+        from translate import translate_file
+
+        scenic_path = translate_file(
+            spec_path,
+            SCENIC_OUT_DIR / f"{yaml_path.stem}.scenic",
+        )
+        print(f"  Scenic: {scenic_path}")
+        return "ok", "ok"
+    except Exception as error:
+        print(f"  (scenic not written: {error})")
+        return "ok", "failed"
+
+
+def run_pipeline(json_path, make_scenic=True):
     # Define the YAML output file for this JSON.
     yaml_path = OUTPUT_DIR / f"{json_path.stem}.yaml"
 
@@ -127,6 +176,9 @@ def run_pipeline(json_path):
     except Exception as error:
         print(f"  (report not written: {error})")
 
+    # Convert the YAML to a spec and (optionally) Scenic code.
+    return run_scenic_stage(yaml_path, make_scenic)
+
 
 def main():
     # Define command-line options.
@@ -141,6 +193,11 @@ def main():
         "--all",
         action="store_true",
         help="Process every JSON file in selected_50/",
+    )
+    parser.add_argument(
+        "--no-scenic",
+        action="store_true",
+        help="Stop after the spec step (no Scenic translation, no extra LLM call)",
     )
     args = parser.parse_args()
 
@@ -158,14 +215,22 @@ def main():
 
     successes = 0
     failures = []
+    spec_counts = {"ok": 0, "skipped": 0, "failed": 0}
+    scenic_counts = {"ok": 0, "failed": 0}
 
     print(f"Processing {len(json_files)} scenarios")
 
     # Process each JSON through all four agents.
     for json_path in json_files:
         try:
-            run_pipeline(json_path)
+            spec_status, scenic_status = run_pipeline(
+                json_path, make_scenic=not args.no_scenic
+            )
             successes += 1
+            if spec_status:
+                spec_counts[spec_status] += 1
+            if scenic_status:
+                scenic_counts[scenic_status] += 1
         except Exception as error:
             failures.append((json_path.name, str(error)))
             print(f"  FAILED: {error}")
@@ -174,6 +239,15 @@ def main():
     print("\n========== PIPELINE SUMMARY ==========")
     print(f"Successful: {successes}")
     print(f"Failed: {len(failures)}")
+    print(
+        f"Specs: {spec_counts['ok']} written, "
+        f"{spec_counts['skipped']} skipped, {spec_counts['failed']} failed"
+    )
+    if not args.no_scenic:
+        print(
+            f"Scenic: {scenic_counts['ok']} written, "
+            f"{scenic_counts['failed']} failed"
+        )
 
     for filename, error in failures:
         print(f"  {filename}: {error}")
