@@ -1,4 +1,3 @@
-
 import copy
 import json
 from pathlib import Path
@@ -465,6 +464,10 @@ def run_agent_3(
     input_data = {
         "surrounding_question_answer_pairs": qa_pairs,
         "agent_entry_template": AGENT_ENTRY_TEMPLATE,
+        "allowed_values": {
+            field: sorted(values)
+            for field, values in ALLOWED_VALUES.items()
+        },
         "current_yaml": current_yaml,
     }
 
@@ -485,7 +488,13 @@ Requirements:
 - Include every required nested field.
 - Do not introduce additional fields.
 - Use null for missing or unsupported values.
-- Use the allowed categorical values.
+- For every field listed in allowed_values, use exactly one of the
+  listed strings, spelled exactly as shown (with underscores), or null.
+- If the Q&A wording does not clearly match one of the listed values,
+  use null. Do not invent, paraphrase or combine values.
+- maneuver describes only the turn type (straight, left_turn,
+  right_turn, u_turn). Whether the vehicle is leaving or entering
+  the intersection belongs in intersection_state, not maneuver.
 - Keep numeric values numeric.
 - Use true, false, or null for presence fields.
 - Set each agent's id to null.

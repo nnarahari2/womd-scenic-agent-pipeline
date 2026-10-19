@@ -10,6 +10,7 @@ from agents.agent_1_environment.agent import run_agent_1
 from agents.agent_2_ego.agent import run_agent_2
 from agents.agent_3_surroundings.agent import run_agent_3
 from agents.agent_4_interactions.agent import run_agent_4
+from verify_output import write_report
 
 
 # Define input, output, and template directories.
@@ -117,6 +118,14 @@ def run_pipeline(json_path):
         print(f"  Completed {name}")
 
     print(f"  SUCCESS: {yaml_path}")
+
+    # Write a side-by-side report of source Q&A and extracted values.
+    # A report problem should never fail the scenario itself.
+    try:
+        report_path = write_report(yaml_path)
+        print(f"  Report: {report_path}")
+    except Exception as error:
+        print(f"  (report not written: {error})")
 
 
 def main():
