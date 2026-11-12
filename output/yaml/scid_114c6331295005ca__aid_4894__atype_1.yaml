@@ -49,7 +49,7 @@ ego:
     right_m: null
     distance_m: null
   heading:
-    relative_to_intersection: towards the intersection
+    relative_to_intersection: towards
   traffic_controls:
     traffic_light:
       present: true
@@ -113,23 +113,23 @@ interactions:
   priority_agent: null
   leader_agent: null
   follower_agent: null
-  ego_action: 'Q&A 0 says yield to agent #0; Q&A 1 contradicts this, saying to proceed
-    with the right turn without yielding and exit the intersection.'
+  ego_action: Proceed with a right turn and exit the intersection; the Q&A also says
+    the ego will yield, but later says yielding is not needed.
   surrounding_action: null
   collision_risk: null
 behaviors:
   ego:
-    name: proceed
+    name: proceed through the intersection and exit
     parameters:
       maneuver: right turn
-      destination: exit the intersection
-      stopping: Q&A says proceed without stopping
-      yielding: 'Q&A statements conflict: yield to agent #0 in Q&A 0; no need to yield
-        in Q&A 1'
+      traffic_light: green
+      yielding: 'Q&A statements conflict: one says the ego will yield to agent 0;
+        the other says yielding is not needed.'
   surrounding_agents:
   - agent_id: 1285
-    name: null
-    parameters: {}
+    name: no interaction anticipated
+    parameters:
+      future_relative_position: behind the ego
 source:
   env_q:
   - Can you describe the type of intersection present in the current driving scenario?

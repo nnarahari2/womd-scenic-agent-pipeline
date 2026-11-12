@@ -19,6 +19,7 @@ from to_spec import convert_file
 JSON_DIR = Path("selected_50")
 OUTPUT_DIR = Path("output/yaml")
 SPEC_DIR = Path("output/spec")
+REPORT_DIR = Path("output/verification")
 
 # Scenic stage (the old Waymo-to-CARLA pipeline) lives in this folder.
 # Scenic files are written inside it so `from scenic_lib.behaviors import *`
@@ -115,11 +116,21 @@ def run_scenic_stage(yaml_path, make_scenic):
         return "ok", "failed"
 
 
-def run_pipeline(json_path, make_scenic=True):
+def run_pipeline(json_path, make_scenic=True, skip_done=False):
     # Define the YAML output file for this JSON.
     yaml_path = OUTPUT_DIR / f"{json_path.stem}.yaml"
 
     print(f"\nProcessing: {json_path.name}")
+
+    # With --skip-done: the verification report is only written after all four
+    # agents succeed, so its existence means the agents already finished.
+    if skip_done and (REPORT_DIR / f"{json_path.stem}.md").exists():
+        scenic_path = SCENIC_OUT_DIR / f"{yaml_path.stem}.scenic"
+        if scenic_path.exists() or not make_scenic:
+            print("  Already done, skipping")
+            return None, None
+        print("  Agents already done, retrying spec and Scenic only")
+        return run_scenic_stage(yaml_path, make_scenic)
 
     # Initialize the YAML and load the JSON.
     json_data = initialize_yaml(json_path, yaml_path)
@@ -199,6 +210,11 @@ def main():
         action="store_true",
         help="Stop after the spec step (no Scenic translation, no extra LLM call)",
     )
+    parser.add_argument(
+        "--skip-done",
+        action="store_true",
+        help="Skip scenarios whose agents already finished; only retry missing spec/Scenic steps",
+    )
     args = parser.parse_args()
 
     # Find all JSON scenario files.
@@ -224,7 +240,9 @@ def main():
     for json_path in json_files:
         try:
             spec_status, scenic_status = run_pipeline(
-                json_path, make_scenic=not args.no_scenic
+                json_path,
+                make_scenic=not args.no_scenic,
+                skip_done=args.skip_done,
             )
             successes += 1
             if spec_status:

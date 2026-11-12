@@ -1,12 +1,12 @@
 """
 WOMD scenario 114c6331295005ca
 Auto-generated from pipeline YAML (scenario 114c6331295005ca). Assumptions:
-ego distance missing: used default 15 m; ego maneuver missing: assumed straight; car 1285
-distance missing: used default 15 m; car 1285 maneuver missing: assumed straight.
+  ego distance missing: used default 15 m; ego maneuver missing: assumed straight; car 1285
+  distance missing: used default 15 m; car 1285 maneuver missing: assumed straight.
 """
 
 ## MAP AND MODEL
-param map = localPath('/home/ai-systems/Research/ChatScene/Scenic/tests/formats/opendrive/maps/CARLA/Town05.xodr')
+param map = localPath('C:/Users/ctsd-lab-ug/Downloads/Scenic-2.1.0b4/Scenic-2.1.0b4/tests/formats/opendrive/maps/CARLA/Town05.xodr')
 param carla_map = 'Town05'
 model scenic.simulators.carla.model
 

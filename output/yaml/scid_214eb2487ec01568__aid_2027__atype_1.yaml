@@ -35,7 +35,7 @@ environment:
 ego:
   id: 2027
   speed_mps: 4
-  motion: constant speed
+  motion: moving at a constant speed
   maneuver: turning left
   lane:
     description: null
@@ -62,7 +62,7 @@ ego:
     speed_bump:
       present: null
       distance_m: null
-  future_action: null
+  future_action: continue the left turn and exit the intersection
 surrounding_agents:
 - agent_number: 0
   id: 881
@@ -113,18 +113,23 @@ interactions:
   priority_agent: 2027
   leader_agent: null
   follower_agent: null
-  ego_action: continue its left turn and exit the intersection
+  ego_action: continue the left turn and exit the intersection
   surrounding_action: yield to the ego agent
   collision_risk: null
 behaviors:
   ego:
-    name: continue_left_turn_and_exit_intersection
-    parameters: {}
+    name: continue the left turn and exit the intersection
+    parameters:
+      maneuver: turning left
+      intersection_state: exiting
+      speed_mps: 4
+      motion: moving at a constant speed
   surrounding_agents:
   - agent_id: 881
-    name: yield_to_ego
+    name: yield to the ego agent
     parameters:
-      reason: at a stop sign and not moving
+      motion: stationary
+      stop_sign: present
 source:
   env_q:
   - Can you describe the type of intersection present in the current driving scenario?

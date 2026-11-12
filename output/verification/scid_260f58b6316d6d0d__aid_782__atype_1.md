@@ -65,11 +65,10 @@
 | `ego.speed_mps` | 3 |
 | `ego.motion` | decelerating |
 | `ego.maneuver` | turning right |
-| `ego.intersection_state` | exiting |
 | `ego.position_relative_to_intersection.front_m` | 18 |
 | `ego.position_relative_to_intersection.right_m` | 4 |
 
-**Not specified (null), 15 fields:** `ego.lane.description`, `ego.lane.index_from_left`, `ego.lane.index_from_right`, `ego.position_relative_to_intersection.behind_m`, `ego.position_relative_to_intersection.left_m`, `ego.position_relative_to_intersection.distance_m`, `ego.heading.relative_to_intersection`, `ego.traffic_controls.traffic_light.present`, `ego.traffic_controls.traffic_light.state`, `ego.traffic_controls.stop_sign.present`, `ego.traffic_controls.crosswalk.present`, `ego.traffic_controls.crosswalk.distance_m`, `ego.traffic_controls.speed_bump.present`, `ego.traffic_controls.speed_bump.distance_m`, `ego.future_action`
+**Not specified (null), 16 fields:** `ego.lane.description`, `ego.lane.index_from_left`, `ego.lane.index_from_right`, `ego.intersection_state`, `ego.position_relative_to_intersection.behind_m`, `ego.position_relative_to_intersection.left_m`, `ego.position_relative_to_intersection.distance_m`, `ego.heading.relative_to_intersection`, `ego.traffic_controls.traffic_light.present`, `ego.traffic_controls.traffic_light.state`, `ego.traffic_controls.stop_sign.present`, `ego.traffic_controls.crosswalk.present`, `ego.traffic_controls.crosswalk.distance_m`, `ego.traffic_controls.speed_bump.present`, `ego.traffic_controls.speed_bump.distance_m`, `ego.future_action`
 
 ## Agent 3 - Surrounding agents
 
@@ -180,30 +179,19 @@
 
 | Field | Value |
 |---|---|
-| `interactions[0].surrounding_agent_id` | 203 |
-| `interactions[0].type` | no interaction |
-| `interactions[0].ego_action` | continue decelerating and complete the right turn to exit the intersection |
-| `interactions[1].surrounding_agent_id` | 188 |
-| `interactions[1].type` | no interaction |
-| `interactions[1].ego_action` | continue decelerating and complete the right turn to exit the intersection |
-| `interactions[1].surrounding_action` | not moving |
-| `interactions[2].surrounding_agent_id` | 202 |
-| `interactions[2].type` | no interaction |
-| `interactions[2].ego_action` | continue decelerating and complete the right turn to exit the intersection |
-| `interactions[2].surrounding_action` | not moving |
-| `behaviors.ego.name` | complete right turn and exit the intersection while decelerating |
+| `interactions` | [] |
+| `behaviors.ego.name` | continue_decelerating_and_complete_right_turn |
 | `behaviors.ego.parameters.motion` | decelerating |
-| `behaviors.ego.parameters.maneuver` | turning right |
+| `behaviors.ego.parameters.maneuver` | right turn |
+| `behaviors.ego.parameters.destination` | exit the intersection |
 | `behaviors.surrounding_agents[0].agent_id` | 203 |
-| `behaviors.surrounding_agents[0].name` | no interaction with ego |
-| `behaviors.surrounding_agents[0].parameters.path_relationship` | different paths after ego completes its right turn |
+| `behaviors.surrounding_agents[0].name` | no_interaction |
+| `behaviors.surrounding_agents[0].parameters.reason` | different paths after the ego completes its right turn |
 | `behaviors.surrounding_agents[1].agent_id` | 188 |
-| `behaviors.surrounding_agents[1].name` | no interaction with ego |
+| `behaviors.surrounding_agents[1].name` | no_interaction |
 | `behaviors.surrounding_agents[1].parameters.motion` | stationary |
-| `behaviors.surrounding_agents[1].parameters.position_relative_to_ego` | behind |
+| `behaviors.surrounding_agents[1].parameters.reason` | behind the ego while it departs the intersection |
 | `behaviors.surrounding_agents[2].agent_id` | 202 |
-| `behaviors.surrounding_agents[2].name` | no interaction with ego |
+| `behaviors.surrounding_agents[2].name` | no_interaction |
 | `behaviors.surrounding_agents[2].parameters.motion` | stationary |
-| `behaviors.surrounding_agents[2].parameters.position_relative_to_ego` | behind |
-
-**Not specified (null), 16 fields:** `interactions[0].yielding_agent`, `interactions[0].priority_agent`, `interactions[0].leader_agent`, `interactions[0].follower_agent`, `interactions[0].surrounding_action`, `interactions[0].collision_risk`, `interactions[1].yielding_agent`, `interactions[1].priority_agent`, `interactions[1].leader_agent`, `interactions[1].follower_agent`, `interactions[1].collision_risk`, `interactions[2].yielding_agent`, `interactions[2].priority_agent`, `interactions[2].leader_agent`, `interactions[2].follower_agent`, `interactions[2].collision_risk`
+| `behaviors.surrounding_agents[2].parameters.reason` | behind the ego while it departs the intersection |

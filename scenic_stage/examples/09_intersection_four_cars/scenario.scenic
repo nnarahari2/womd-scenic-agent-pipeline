@@ -6,7 +6,7 @@ waits for adversary1. Adversary3 follows the ego in the same lane.
 """
 
 ## MAP AND MODEL
-param map = localPath('/home/ai-systems/Research/ChatScene/Scenic/tests/formats/opendrive/maps/CARLA/Town05.xodr')
+param map = localPath('C:/Users/ctsd-lab-ug/Downloads/Scenic-2.1.0b4/Scenic-2.1.0b4/tests/formats/opendrive/maps/CARLA/Town05.xodr')
 param carla_map = 'Town05'
 model scenic.simulators.carla.model
 

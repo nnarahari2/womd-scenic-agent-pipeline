@@ -24,6 +24,8 @@ Mapping (see the notes the script writes for what it actually did):
     (more than 3) are skipped and logged.
   - Behaviors come from interactions (yielding_agent / priority_agent).
     Everything that is not a yield becomes follow_trajectory.
+  - Maneuver text written by the agents ("turning right", "left turn", ...) is
+    mapped to straight / left_turn / right_turn / u_turn by normalize_maneuver.
 """
 
 import argparse
@@ -71,6 +73,23 @@ def clean(x):
     """Whole numbers print as ints in the spec."""
     x = round(float(x), 1)
     return int(x) if x == int(x) else x
+
+
+def normalize_maneuver(value):
+    """Map the agents' free text to straight / left_turn / right_turn / u_turn.
+    Returns None if the text does not say (or is null)."""
+    if value is None:
+        return None
+    text = str(value).lower().replace("-", " ").replace("_", " ")
+    if "u turn" in text or "uturn" in text:
+        return "u_turn"
+    if "left" in text:
+        return "left_turn"
+    if "right" in text:
+        return "right_turn"
+    if "straight" in text:
+        return "straight"
+    return None
 
 
 def offset_in_ego_frame(pos):
@@ -135,7 +154,7 @@ def ego_spawn(data, notes):
         lane = "outside"
         notes.append("ego lane missing: assumed outside")
 
-    maneuver = ego.get("maneuver")
+    maneuver = normalize_maneuver(ego.get("maneuver"))
     if maneuver == "u_turn":
         raise Unsupported("ego makes a u-turn")
     if maneuver in ("straight", "left_turn", "right_turn"):
@@ -233,7 +252,8 @@ def build_agents(data, ego, notes):
         if agent.get("intersection_state") in ("exiting", "past"):
             notes.append(f"skipped {label}: already {agent['intersection_state']} the intersection")
             continue
-        if agent.get("maneuver") == "u_turn":
+        maneuver = normalize_maneuver(agent.get("maneuver"))
+        if maneuver == "u_turn":
             notes.append(f"skipped {label}: u-turn is not supported")
             continue
         placement = choose_approach(agent, ego["lane"])
@@ -252,7 +272,6 @@ def build_agents(data, ego, notes):
         if speed is None:
             speed = DEFAULT_SPEED
             notes.append(f"{label} speed missing: used default {clean(DEFAULT_SPEED)} m/s")
-        maneuver = agent.get("maneuver")
         if maneuver in ("straight", "left_turn", "right_turn"):
             intent = maneuver
         else:

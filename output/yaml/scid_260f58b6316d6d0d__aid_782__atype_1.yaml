@@ -45,7 +45,7 @@ ego:
     description: null
     index_from_left: null
     index_from_right: null
-  intersection_state: exiting
+  intersection_state: null
   position_relative_to_intersection:
     front_m: 18
     behind_m: null
@@ -194,55 +194,29 @@ surrounding_agents:
     speed_bump:
       present: null
       distance_m: null
-interactions:
-- surrounding_agent_id: 203
-  type: no interaction
-  yielding_agent: null
-  priority_agent: null
-  leader_agent: null
-  follower_agent: null
-  ego_action: continue decelerating and complete the right turn to exit the intersection
-  surrounding_action: null
-  collision_risk: null
-- surrounding_agent_id: 188
-  type: no interaction
-  yielding_agent: null
-  priority_agent: null
-  leader_agent: null
-  follower_agent: null
-  ego_action: continue decelerating and complete the right turn to exit the intersection
-  surrounding_action: not moving
-  collision_risk: null
-- surrounding_agent_id: 202
-  type: no interaction
-  yielding_agent: null
-  priority_agent: null
-  leader_agent: null
-  follower_agent: null
-  ego_action: continue decelerating and complete the right turn to exit the intersection
-  surrounding_action: not moving
-  collision_risk: null
+interactions: []
 behaviors:
   ego:
-    name: complete right turn and exit the intersection while decelerating
+    name: continue_decelerating_and_complete_right_turn
     parameters:
       motion: decelerating
-      maneuver: turning right
+      maneuver: right turn
+      destination: exit the intersection
   surrounding_agents:
   - agent_id: 203
-    name: no interaction with ego
+    name: no_interaction
     parameters:
-      path_relationship: different paths after ego completes its right turn
+      reason: different paths after the ego completes its right turn
   - agent_id: 188
-    name: no interaction with ego
+    name: no_interaction
     parameters:
       motion: stationary
-      position_relative_to_ego: behind
+      reason: behind the ego while it departs the intersection
   - agent_id: 202
-    name: no interaction with ego
+    name: no_interaction
     parameters:
       motion: stationary
-      position_relative_to_ego: behind
+      reason: behind the ego while it departs the intersection
 source:
   env_q:
   - Can you describe the type of intersection present in the current driving scenario?

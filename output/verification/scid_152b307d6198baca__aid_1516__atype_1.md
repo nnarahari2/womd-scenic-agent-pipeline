@@ -31,7 +31,7 @@
 
 | Field | Value |
 |---|---|
-| `environment.intersection_type` | 4 way |
+| `environment.intersection_type` | 4 way intersection |
 | `environment.traffic_controls.stop_sign.present` | true |
 
 **Not specified (null), 13 fields:** `environment.lane_count`, `environment.road_lane_description`, `environment.traffic_controls.traffic_light.present`, `environment.traffic_controls.traffic_light.state`, `environment.traffic_controls.traffic_light.distance_m`, `environment.road_features.crosswalk.present`, `environment.road_features.crosswalk.distance_m`, `environment.road_features.speed_bump.present`, `environment.road_features.speed_bump.distance_m`, `environment.intersection_center.front_m`, `environment.intersection_center.behind_m`, `environment.intersection_center.left_m`, `environment.intersection_center.right_m`
@@ -166,20 +166,20 @@
 | `interactions[0].type` | following |
 | `interactions[0].leader_agent` | 1516 |
 | `interactions[0].follower_agent` | 1181 |
-| `interactions[0].surrounding_action` | follows the ego toward the intersection |
+| `interactions[0].surrounding_action` | follow the ego agent |
 | `interactions[1].surrounding_agent_id` | 1196 |
 | `interactions[1].type` | yielding |
-| `interactions[1].ego_action` | decelerates and yields to surrounding agent |
-| `interactions[1].surrounding_action` | stated to yield to the ego, but the Q&A also says the ego yields to this agent |
-| `behaviors.ego.name` | complete a left turn |
-| `behaviors.ego.parameters.deceleration` | true |
+| `interactions[1].yielding_agent` | 1196 |
+| `interactions[1].ego_action` | decelerate, yield to surrounding agent 1196, and complete the left turn |
+| `interactions[1].surrounding_action` | yield to the ego agent; the answer also says the ego must give way |
+| `behaviors.ego.name` | complete left turn |
+| `behaviors.ego.parameters.motion` | decelerate |
 | `behaviors.ego.parameters.yield_to_agent_id` | 1196 |
-| `behaviors.ego.parameters.stop_sign` | present |
 | `behaviors.surrounding_agents[0].agent_id` | 1181 |
-| `behaviors.surrounding_agents[0].name` | follow the ego |
-| `behaviors.surrounding_agents[0].parameters.direction` | same as ego toward the intersection |
+| `behaviors.surrounding_agents[0].name` | follow the ego agent |
+| `behaviors.surrounding_agents[0].parameters.leader_agent_id` | 1516 |
 | `behaviors.surrounding_agents[1].agent_id` | 1196 |
-| `behaviors.surrounding_agents[1].name` | yielding (stated inconsistently) |
-| `behaviors.surrounding_agents[1].parameters.conflicting_yield_statements` | the Q&A says both that this agent yields to the ego and that the ego yields to this agent |
+| `behaviors.surrounding_agents[1].name` | yield to the ego agent |
+| `behaviors.surrounding_agents[1].parameters.right_of_way_description_conflict` | the answer also says the ego must give way |
 
-**Not specified (null), 9 fields:** `interactions[0].yielding_agent`, `interactions[0].priority_agent`, `interactions[0].ego_action`, `interactions[0].collision_risk`, `interactions[1].yielding_agent`, `interactions[1].priority_agent`, `interactions[1].leader_agent`, `interactions[1].follower_agent`, `interactions[1].collision_risk`
+**Not specified (null), 8 fields:** `interactions[0].yielding_agent`, `interactions[0].priority_agent`, `interactions[0].ego_action`, `interactions[0].collision_risk`, `interactions[1].priority_agent`, `interactions[1].leader_agent`, `interactions[1].follower_agent`, `interactions[1].collision_risk`

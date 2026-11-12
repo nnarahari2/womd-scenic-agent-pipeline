@@ -12,7 +12,7 @@ scenario:
   - 1
   - 2
 environment:
-  intersection_type: 4 way
+  intersection_type: 4 way intersection
   lane_count: null
   road_lane_description: null
   traffic_controls:
@@ -150,12 +150,41 @@ surrounding_agents:
     speed_bump:
       present: null
       distance_m: null
-interactions: []
+interactions:
+- surrounding_agent_id: 1181
+  type: following
+  yielding_agent: null
+  priority_agent: null
+  leader_agent: 1516
+  follower_agent: 1181
+  ego_action: null
+  surrounding_action: follow the ego agent
+  collision_risk: null
+- surrounding_agent_id: 1196
+  type: yielding
+  yielding_agent: 1196
+  priority_agent: null
+  leader_agent: null
+  follower_agent: null
+  ego_action: decelerate, yield to surrounding agent 1196, and complete the left turn
+  surrounding_action: yield to the ego agent; the answer also says the ego must give
+    way
+  collision_risk: null
 behaviors:
   ego:
-    name: null
-    parameters: {}
-  surrounding_agents: []
+    name: complete left turn
+    parameters:
+      motion: decelerate
+      yield_to_agent_id: 1196
+  surrounding_agents:
+  - agent_id: 1181
+    name: follow the ego agent
+    parameters:
+      leader_agent_id: 1516
+  - agent_id: 1196
+    name: yield to the ego agent
+    parameters:
+      right_of_way_description_conflict: the answer also says the ego must give way
 source:
   env_q:
   - Can you describe the type of intersection present in the current driving scenario?

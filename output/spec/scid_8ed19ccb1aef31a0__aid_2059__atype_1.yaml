@@ -1,0 +1,23 @@
+title: WOMD scenario 8ed19ccb1aef31a0
+description: 'Auto-generated from pipeline YAML (scenario 8ed19ccb1aef31a0). Assumptions:
+  ego distance 13.5 m from the intersection (from front/side numbers); ego lane missing: assumed
+  outside; ego maneuver missing: assumed straight; skipped car 1999: already exiting the intersection.'
+location:
+  map: Town05
+  site: PRIMARY_4WAY
+agents:
+- id: ego
+  spawn:
+    approach: south
+    lane: outside
+    distance_from_intersection: 13.5
+  initial_speed: 13
+  target_speed: 13
+  intent: straight
+  vehicle_model: vehicle.lincoln.mkz_2017
+interaction:
+- agent: ego
+  behavior: follow_trajectory
+termination:
+- distance_traveled: 30
+- time_elapsed: 30

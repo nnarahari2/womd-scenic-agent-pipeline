@@ -21,7 +21,7 @@ You do not explain your reasoning. You do not add commentary. You output Scenic 
 6. NEVER invent new blueprints. Use the `vehicle_model` from the YAML, defaulting to `vehicle.lincoln.mkz_2017`.
 7. The top of the file MUST contain, in this order:
   ```
-  param map = localPath('/home/ai-systems/Research/ChatScene/Scenic/tests/formats/opendrive/maps/CARLA/Town05.xodr')
+  param map = localPath('C:/Users/ctsd-lab-ug/Downloads/Scenic-2.1.0b4/Scenic-2.1.0b4/tests/formats/opendrive/maps/CARLA/Town05.xodr')
   param carla_map = 'Town05'
   model scenic.simulators.carla.model
   from scenic_lib.behaviors import *
@@ -140,7 +140,7 @@ Every output file MUST follow this structure in this order. Fill in each section
 """
 
 ## MAP AND MODEL
-param map = localPath('/home/ai-systems/Research/ChatScene/Scenic/tests/formats/opendrive/maps/CARLA/Town05.xodr')
+param map = localPath('C:/Users/ctsd-lab-ug/Downloads/Scenic-2.1.0b4/Scenic-2.1.0b4/tests/formats/opendrive/maps/CARLA/Town05.xodr')
 param carla_map = 'Town05'
 model scenic.simulators.carla.model
 
@@ -240,7 +240,7 @@ Ego drives straight through 4-way intersection (solo)
 """
 
 ## MAP AND MODEL
-param map = localPath('/home/ai-systems/Research/ChatScene/Scenic/tests/formats/opendrive/maps/CARLA/Town05.xodr')
+param map = localPath('C:/Users/ctsd-lab-ug/Downloads/Scenic-2.1.0b4/Scenic-2.1.0b4/tests/formats/opendrive/maps/CARLA/Town05.xodr')
 param carla_map = 'Town05'
 model scenic.simulators.carla.model
 
@@ -314,7 +314,7 @@ Yield to vehicle approaching from right
 """
 
 ## MAP AND MODEL
-param map = localPath('/home/ai-systems/Research/ChatScene/Scenic/tests/formats/opendrive/maps/CARLA/Town05.xodr')
+param map = localPath('C:/Users/ctsd-lab-ug/Downloads/Scenic-2.1.0b4/Scenic-2.1.0b4/tests/formats/opendrive/maps/CARLA/Town05.xodr')
 param carla_map = 'Town05'
 model scenic.simulators.carla.model
 
@@ -399,7 +399,7 @@ Oncoming vehicle turns left across path (ego avoids collision)
 """
 
 ## MAP AND MODEL
-param map = localPath('/home/ai-systems/Research/ChatScene/Scenic/tests/formats/opendrive/maps/CARLA/Town05.xodr')
+param map = localPath('C:/Users/ctsd-lab-ug/Downloads/Scenic-2.1.0b4/Scenic-2.1.0b4/tests/formats/opendrive/maps/CARLA/Town05.xodr')
 param carla_map = 'Town05'
 model scenic.simulators.carla.model
 
@@ -485,7 +485,7 @@ Oncoming vehicle turns left across path (collision occurs)
 """
 
 ## MAP AND MODEL
-param map = localPath('/home/ai-systems/Research/ChatScene/Scenic/tests/formats/opendrive/maps/CARLA/Town05.xodr')
+param map = localPath('C:/Users/ctsd-lab-ug/Downloads/Scenic-2.1.0b4/Scenic-2.1.0b4/tests/formats/opendrive/maps/CARLA/Town05.xodr')
 param carla_map = 'Town05'
 model scenic.simulators.carla.model
 
@@ -566,7 +566,7 @@ Rear-end approach to stopped lead vehicle
 """
 
 ## MAP AND MODEL
-param map = localPath('/home/ai-systems/Research/ChatScene/Scenic/tests/formats/opendrive/maps/CARLA/Town05.xodr')
+param map = localPath('C:/Users/ctsd-lab-ug/Downloads/Scenic-2.1.0b4/Scenic-2.1.0b4/tests/formats/opendrive/maps/CARLA/Town05.xodr')
 param carla_map = 'Town05'
 model scenic.simulators.carla.model
 
@@ -644,7 +644,7 @@ Ego stops at stop line while oncoming traffic passes
 """
 
 ## MAP AND MODEL
-param map = localPath('/home/ai-systems/Research/ChatScene/Scenic/tests/formats/opendrive/maps/CARLA/Town05.xodr')
+param map = localPath('C:/Users/ctsd-lab-ug/Downloads/Scenic-2.1.0b4/Scenic-2.1.0b4/tests/formats/opendrive/maps/CARLA/Town05.xodr')
 param carla_map = 'Town05'
 model scenic.simulators.carla.model
 
@@ -728,7 +728,7 @@ Lead vehicle brakes suddenly, ego stops in time
 """
 
 ## MAP AND MODEL
-param map = localPath('/home/ai-systems/Research/ChatScene/Scenic/tests/formats/opendrive/maps/CARLA/Town05.xodr')
+param map = localPath('C:/Users/ctsd-lab-ug/Downloads/Scenic-2.1.0b4/Scenic-2.1.0b4/tests/formats/opendrive/maps/CARLA/Town05.xodr')
 param carla_map = 'Town05'
 model scenic.simulators.carla.model
 
@@ -807,7 +807,7 @@ Lead vehicle brakes suddenly, ego collides
 """
 
 ## MAP AND MODEL
-param map = localPath('/home/ai-systems/Research/ChatScene/Scenic/tests/formats/opendrive/maps/CARLA/Town05.xodr')
+param map = localPath('C:/Users/ctsd-lab-ug/Downloads/Scenic-2.1.0b4/Scenic-2.1.0b4/tests/formats/opendrive/maps/CARLA/Town05.xodr')
 param carla_map = 'Town05'
 model scenic.simulators.carla.model
 
@@ -905,7 +905,7 @@ Ego yields to both.
 """
 
 ## MAP AND MODEL
-param map = localPath('/home/ai-systems/Research/ChatScene/Scenic/tests/formats/opendrive/maps/CARLA/Town05.xodr')
+param map = localPath('C:/Users/ctsd-lab-ug/Downloads/Scenic-2.1.0b4/Scenic-2.1.0b4/tests/formats/opendrive/maps/CARLA/Town05.xodr')
 param carla_map = 'Town05'
 model scenic.simulators.carla.model
 
@@ -1030,7 +1030,7 @@ waits for adversary1. Adversary3 follows the ego in the same lane.
 """
 
 ## MAP AND MODEL
-param map = localPath('/home/ai-systems/Research/ChatScene/Scenic/tests/formats/opendrive/maps/CARLA/Town05.xodr')
+param map = localPath('C:/Users/ctsd-lab-ug/Downloads/Scenic-2.1.0b4/Scenic-2.1.0b4/tests/formats/opendrive/maps/CARLA/Town05.xodr')
 param carla_map = 'Town05'
 model scenic.simulators.carla.model
 

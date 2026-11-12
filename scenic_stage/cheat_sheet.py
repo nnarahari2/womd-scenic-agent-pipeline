@@ -28,7 +28,7 @@ Conventions:
 
 TOWN = "Town05"
 MAP_XODR_PATH = (
-    "/home/ai-systems/Research/ChatScene/Scenic/"
+    "C:/Users/ctsd-lab-ug/Downloads/Scenic-2.1.0b4/Scenic-2.1.0b4/"
     "tests/formats/opendrive/maps/CARLA/Town05.xodr"
 )
 
@@ -175,7 +175,7 @@ Example usage in a Scenic file (Scenic 2.x syntax):
     ## Import the location data by hand — Scenic doesn't import .py files
     ## directly, so copy the relevant IDs into your scenario as constants.
 
-    param map = '/home/ai-systems/Research/ChatScene/Scenic/tests/formats/opendrive/maps/CARLA/Town05.xodr'
+    param map = 'C:/Users/ctsd-lab-ug/Downloads/Scenic-2.1.0b4/Scenic-2.1.0b4/tests/formats/opendrive/maps/CARLA/Town05.xodr'
     param carla_map = 'Town05'
     model scenic.simulators.carla.model
 

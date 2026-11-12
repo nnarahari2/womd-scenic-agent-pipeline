@@ -7,7 +7,7 @@ assumed straight; ignored yield 313 -> 403: one of the cars is not in the scenar
 """
 
 ## MAP AND MODEL
-param map = localPath('/home/ai-systems/Research/ChatScene/Scenic/tests/formats/opendrive/maps/CARLA/Town05.xodr')
+param map = localPath('C:/Users/ctsd-lab-ug/Downloads/Scenic-2.1.0b4/Scenic-2.1.0b4/tests/formats/opendrive/maps/CARLA/Town05.xodr')
 param carla_map = 'Town05'
 model scenic.simulators.carla.model
 
