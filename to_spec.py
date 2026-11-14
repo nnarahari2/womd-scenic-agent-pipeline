@@ -246,6 +246,9 @@ def build_agents(data, ego, notes):
     for agent in data.get("surrounding_agents") or []:
         aid = agent.get("id")
         label = f"car {aid}"
+        if aid is None:
+            notes.append(f"skipped agent #{agent.get('agent_number')}: no car id (pedestrian or other, not supported)")
+            continue
         if agent.get("type") not in (None, "vehicle"):
             notes.append(f"skipped {label}: type {agent.get('type')} is not a vehicle")
             continue
@@ -322,6 +325,8 @@ def yield_relations(data, ego_id, kept_ids, notes):
     for item in data.get("interactions") or []:
         yielding, priority = item.get("yielding_agent"), item.get("priority_agent")
         if yielding is None or priority is None:
+            if item.get("type") == "yielding":
+                notes.append(f"ignored yield {yielding} -> {priority}: yielding or priority agent is empty in the YAML")
             continue
         y, p = str(yielding), str(priority)
         if y not in valid or p not in valid or y == p:

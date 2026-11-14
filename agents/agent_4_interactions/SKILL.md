@@ -12,7 +12,8 @@
 
 - Is the interaction described as yielding, following, crossing, merging, or another relationship?
 - Which vehicle is yielding, if any?
-- Which vehicle has priority, if explicitly stated?
+- Which vehicle has priority? If one vehicle yields to another, the vehicle it yields to has priority.
+- Which actual vehicle IDs fill yielding_agent and priority_agent? Both must be filled for a yield (the ego's ID is scenario.ego_id), with IDs and never text such as "surrounding_agent_0".
 - Is a leader-follower relationship described?
 - Which agent is the leader and which is the follower?
 - Is collision risk explicitly described?

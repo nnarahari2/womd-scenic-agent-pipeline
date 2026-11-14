@@ -356,11 +356,9 @@ def fill_agent_ids(
             )
 
         if number < 0 or number >= len(related_ids):
-            raise ValueError(
-                f"agent_number {number} is outside "
-                f"related_agent_ids "
-                f"(length {len(related_ids)})"
-            )
+            entry["id"] = None
+            print(f"  kept surrounding agent #{number} with id null: not in related_agent_ids")
+            continue
 
         mapped_id = related_ids[number]
 

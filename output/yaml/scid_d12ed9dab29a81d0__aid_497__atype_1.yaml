@@ -1,0 +1,301 @@
+scenario:
+  sid: d12ed9dab29a81d0
+  ego_id: 497
+  current_time: 1.0
+  future_time: 3.0
+  related_agent_ids:
+  - 358
+  - 497
+  - 377
+  - 379
+  related_qa_ids:
+  - 0
+  - 1
+  - 2
+  - 3
+environment:
+  intersection_type: 4 way
+  lane_count: null
+  road_lane_description: null
+  traffic_controls:
+    traffic_light:
+      present: null
+      state: null
+      distance_m: null
+    stop_sign:
+      present: true
+  road_features:
+    crosswalk:
+      present: null
+      distance_m: null
+    speed_bump:
+      present: null
+      distance_m: null
+  intersection_center:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+ego:
+  id: 497
+  speed_mps: 18
+  motion: moving at a constant speed
+  maneuver: going straight
+  lane:
+    description: null
+    index_from_left: null
+    index_from_right: null
+  intersection_state: inside
+  position_relative_to_intersection:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+    distance_m: null
+  heading:
+    relative_to_intersection: straight
+  traffic_controls:
+    traffic_light:
+      present: null
+      state: null
+    stop_sign:
+      present: false
+    crosswalk:
+      present: null
+      distance_m: null
+    speed_bump:
+      present: null
+      distance_m: null
+  future_action: continue exiting the intersection at a constant speed
+surrounding_agents:
+- agent_number: 0
+  id: 358
+  type: vehicle
+  speed_mps: 18
+  motion: constant_speed
+  maneuver: null
+  lane:
+    description: null
+    index_from_left: null
+    index_from_right: null
+    relationship_to_ego_lane: same
+  intersection_state: exiting
+  position_relative_to_ego:
+    front_m: null
+    behind_m: 20
+    left_m: null
+    right_m: null
+    distance_m: null
+  position_relative_to_intersection:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+    distance_m: null
+    side: null
+  heading:
+    relative_to_intersection: toward
+    relative_to_ego: same_direction
+  traffic_controls:
+    traffic_light:
+      present: null
+      state: null
+      distance_m: null
+    stop_sign:
+      present: null
+  road_features:
+    crosswalk:
+      present: null
+      distance_m: null
+    speed_bump:
+      present: null
+      distance_m: null
+- agent_number: 2
+  id: 377
+  type: vehicle
+  speed_mps: 13
+  motion: constant_speed
+  maneuver: null
+  lane:
+    description: null
+    index_from_left: null
+    index_from_right: null
+    relationship_to_ego_lane: null
+  intersection_state: approaching
+  position_relative_to_ego:
+    front_m: 29
+    behind_m: null
+    left_m: null
+    right_m: null
+    distance_m: null
+  position_relative_to_intersection:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+    distance_m: null
+    side: null
+  heading:
+    relative_to_intersection: toward
+    relative_to_ego: opposite_direction
+  traffic_controls:
+    traffic_light:
+      present: null
+      state: null
+      distance_m: null
+    stop_sign:
+      present: null
+  road_features:
+    crosswalk:
+      present: null
+      distance_m: null
+    speed_bump:
+      present: null
+      distance_m: null
+- agent_number: 3
+  id: 379
+  type: vehicle
+  speed_mps: 14
+  motion: accelerating
+  maneuver: null
+  lane:
+    description: null
+    index_from_left: null
+    index_from_right: null
+    relationship_to_ego_lane: null
+  intersection_state: approaching
+  position_relative_to_ego:
+    front_m: 41
+    behind_m: null
+    left_m: null
+    right_m: null
+    distance_m: null
+  position_relative_to_intersection:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+    distance_m: null
+    side: null
+  heading:
+    relative_to_intersection: toward
+    relative_to_ego: opposite_direction
+  traffic_controls:
+    traffic_light:
+      present: null
+      state: null
+      distance_m: null
+    stop_sign:
+      present: null
+  road_features:
+    crosswalk:
+      present: null
+      distance_m: null
+    speed_bump:
+      present: null
+      distance_m: null
+interactions:
+- surrounding_agent_id: 358
+  type: following
+  yielding_agent: null
+  priority_agent: null
+  leader_agent: 497
+  follower_agent: 358
+  ego_action: continue exiting the intersection at a constant speed
+  surrounding_action: follow the ego at a constant speed
+  collision_risk: null
+behaviors:
+  ego:
+    name: continue exiting the intersection
+    parameters:
+      motion: constant_speed
+      speed_mps: 18
+  surrounding_agents:
+  - agent_id: 358
+    name: follow the ego
+    parameters:
+      motion: constant_speed
+      speed_mps: 18
+  - agent_id: 377
+    name: no interaction
+    parameters: {}
+  - agent_id: 379
+    name: no interaction
+    parameters: {}
+source:
+  env_q:
+  - Can you describe the type of intersection present in the current driving scenario?
+  - How many stop signs are there at the intersection?
+  env_a:
+  - The intersection is a 4 way intersection.
+  - There is 1 stop sign at the intersection.
+  ego_q:
+  - What is the ego agent's current speed?
+  - What is the ego agent's current motion status?
+  - Where is the ego agent currently positioned in relation to the intersection?
+  - What is the ego agent's current direction of travel?
+  - Is there a stop sign affecting the ego agent's movement?
+  ego_a:
+  - The ego agent's current speed is 18 m/s.
+  - The ego agent is moving at a constant speed.
+  - The ego agent is in the intersection.
+  - The ego agent is going straight.
+  - No, there is no stop sign on the ego agent's side.
+  sur_q:
+  - 'What type of agent is surrounding agent #0?'
+  - 'What is the speed of surrounding agent #0?'
+  - 'What is the motion status of surrounding agent #0?'
+  - 'Where is surrounding agent #0 in relation to the ego agent?'
+  - 'What is the position of surrounding agent #0 in relation to the intersection?'
+  - 'What is the facing direction of surrounding agent #0 relative to the intersection?'
+  - 'What type of agent is surrounding agent #2?'
+  - 'What is the speed of surrounding agent #2?'
+  - 'What is the motion status of surrounding agent #2?'
+  - 'Where is surrounding agent #2 in relation to the ego agent?'
+  - 'What is the position of surrounding agent #2 in relation to the intersection?'
+  - 'What is the facing direction of surrounding agent #2 relative to the intersection?'
+  - 'What type of agent is surrounding agent #3?'
+  - 'What is the speed of surrounding agent #3?'
+  - 'What is the motion status of surrounding agent #3?'
+  - 'Where is surrounding agent #3 in relation to the ego agent?'
+  - 'What is the position of surrounding agent #3 in relation to the intersection?'
+  - 'What is the facing direction of surrounding agent #3 relative to the intersection?'
+  sur_a:
+  - 'Surrounding agent #0 is a vehicle.'
+  - 'Surrounding agent #0''s current speed is 18 m/s.'
+  - 'Surrounding agent #0 is moving at a constant speed.'
+  - 'Surrounding agent #0 is 20 meters behind the ego agent.'
+  - 'Surrounding agent #0 is on the left of the intersection.'
+  - 'Surrounding agent #0 is heading towards the intersection.'
+  - 'Surrounding agent #2 is a vehicle.'
+  - 'Surrounding agent #2''s current speed is 13 m/s.'
+  - 'Surrounding agent #2 is moving at a constant speed.'
+  - 'Surrounding agent #2 is 29 meters in front of the ego agent.'
+  - 'Surrounding agent #2 is on the right of the intersection.'
+  - 'Surrounding agent #2 is heading towards the intersection.'
+  - 'Surrounding agent #3 is a vehicle.'
+  - 'Surrounding agent #3''s current speed is 14 m/s.'
+  - 'Surrounding agent #3 is accelerating.'
+  - 'Surrounding agent #3 is 41 meters in front of the ego agent.'
+  - 'Surrounding agent #3 is on the right of the intersection.'
+  - 'Surrounding agent #3 is heading towards the intersection.'
+  int_q:
+  - 'What interactions are anticipated between the ego agent and surrounding agent
+    #0 as they both exit the intersection?'
+  - 'Considering their trajectories and positions, what interactions will occur between
+    the ego agent and surrounding agent #2?'
+  - 'How will the ego agent and surrounding agent #3 interact given their current
+    and future positions?'
+  - What is the ego agent's plan of action for the immediate future?
+  int_a:
+  - 'Surrounding agent #0 will follow the ego agent as they are both on the same lane
+    and heading in the same direction at a constant speed.'
+  - 'There will be no interaction between the ego agent and surrounding agent #2 as
+    they are heading in opposite directions and the ego agent is exiting the intersection
+    while surrounding agent #2 is approaching it.'
+  - 'Surrounding agent #3 will have no interaction with the ego agent as they are
+    heading in opposite directions and the ego agent is exiting the intersection while
+    surrounding agent #3 is approaching it.'
+  - The ego agent intends to continue exiting the intersection at a constant speed
+    since there are no stop signs affecting its movement and no interactions requiring
+    it to yield or change its course.

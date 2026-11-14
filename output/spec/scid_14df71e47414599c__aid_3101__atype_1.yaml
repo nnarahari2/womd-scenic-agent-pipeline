@@ -1,0 +1,60 @@
+title: WOMD scenario 14df71e47414599c
+description: 'Auto-generated from pipeline YAML (scenario 14df71e47414599c). Assumptions:
+  ego distance 13.6 m from the intersection (from front/side numbers); ego lane missing: assumed
+  outside; car 90 maneuver missing: assumed straight; car 100 maneuver missing: assumed straight;
+  car 85 maneuver missing: assumed straight; car 100 moved to 21.6 m to keep 8 m from other
+  cars in its lane; ignored yield surrounding_agent -> ego: one of the cars is not in the
+  scenario; ignored yield surrounding_agent -> ego: one of the cars is not in the scenario;
+  ignored yield surrounding_agent -> ego: one of the cars is not in the scenario.'
+location:
+  map: Town05
+  site: PRIMARY_4WAY
+agents:
+- id: ego
+  spawn:
+    approach: south
+    lane: outside
+    distance_from_intersection: 13.6
+  initial_speed: 7
+  target_speed: 7
+  intent: straight
+  vehicle_model: vehicle.lincoln.mkz_2017
+- id: adversary1
+  spawn:
+    approach: north
+    lane: inside
+    distance_from_intersection: 12.1
+  initial_speed: 2
+  target_speed: 2
+  intent: straight
+  vehicle_model: vehicle.lincoln.mkz_2017
+- id: adversary2
+  spawn:
+    approach: south
+    lane: inside
+    distance_from_intersection: 19.8
+  initial_speed: 1
+  target_speed: 1
+  intent: straight
+  vehicle_model: vehicle.lincoln.mkz_2017
+- id: adversary3
+  spawn:
+    approach: south
+    lane: outside
+    distance_from_intersection: 21.6
+  initial_speed: 1
+  target_speed: 1
+  intent: straight
+  vehicle_model: vehicle.lincoln.mkz_2017
+interaction:
+- agent: ego
+  behavior: follow_trajectory
+- agent: adversary1
+  behavior: follow_trajectory
+- agent: adversary2
+  behavior: follow_trajectory
+- agent: adversary3
+  behavior: follow_trajectory
+termination:
+- distance_traveled: 30
+- time_elapsed: 30

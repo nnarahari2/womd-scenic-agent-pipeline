@@ -1,0 +1,258 @@
+scenario:
+  sid: 4d25197ac7f908d8
+  ego_id: 1357
+  current_time: 1.0
+  future_time: 3.0
+  related_agent_ids:
+  - 1087
+  - 1090
+  - 1357
+  related_qa_ids:
+  - 0
+  - 1
+  - 2
+environment:
+  intersection_type: 4 way intersection
+  lane_count: null
+  road_lane_description: null
+  traffic_controls:
+    traffic_light:
+      present: true
+      state: red arrow
+      distance_m: null
+    stop_sign:
+      present: null
+  road_features:
+    crosswalk:
+      present: true
+      distance_m: 4
+    speed_bump:
+      present: null
+      distance_m: null
+  intersection_center:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+ego:
+  id: 1357
+  speed_mps: 10
+  motion: accelerating
+  maneuver: turning left
+  lane:
+    description: null
+    index_from_left: null
+    index_from_right: null
+  intersection_state: inside
+  position_relative_to_intersection:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+    distance_m: null
+  heading:
+    relative_to_intersection: null
+  traffic_controls:
+    traffic_light:
+      present: true
+      state: red arrow
+    stop_sign:
+      present: null
+    crosswalk:
+      present: null
+      distance_m: null
+    speed_bump:
+      present: null
+      distance_m: null
+  future_action: should not proceed with the left turn
+surrounding_agents:
+- agent_number: 0
+  id: 1087
+  type: vehicle
+  speed_mps: 9
+  motion: accelerating
+  maneuver: null
+  lane:
+    description: null
+    index_from_left: null
+    index_from_right: null
+    relationship_to_ego_lane: null
+  intersection_state: inside
+  position_relative_to_ego:
+    front_m: 8
+    behind_m: null
+    left_m: null
+    right_m: 7
+    distance_m: null
+  position_relative_to_intersection:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+    distance_m: null
+    side: null
+  heading:
+    relative_to_intersection: null
+    relative_to_ego: same_direction
+  traffic_controls:
+    traffic_light:
+      present: null
+      state: null
+      distance_m: null
+    stop_sign:
+      present: null
+  road_features:
+    crosswalk:
+      present: true
+      distance_m: 3
+    speed_bump:
+      present: null
+      distance_m: null
+- agent_number: 1
+  id: 1090
+  type: vehicle
+  speed_mps: 0
+  motion: stationary
+  maneuver: null
+  lane:
+    description: same lane as the ego
+    index_from_left: null
+    index_from_right: null
+    relationship_to_ego_lane: same
+  intersection_state: exiting
+  position_relative_to_ego:
+    front_m: 22
+    behind_m: null
+    left_m: null
+    right_m: null
+    distance_m: null
+  position_relative_to_intersection:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+    distance_m: null
+    side: opposite_side
+  heading:
+    relative_to_intersection: null
+    relative_to_ego: opposite_direction
+  traffic_controls:
+    traffic_light:
+      present: null
+      state: null
+      distance_m: null
+    stop_sign:
+      present: null
+  road_features:
+    crosswalk:
+      present: true
+      distance_m: 0
+    speed_bump:
+      present: null
+      distance_m: null
+interactions:
+- surrounding_agent_id: 1087
+  type: no interaction
+  yielding_agent: null
+  priority_agent: null
+  leader_agent: null
+  follower_agent: null
+  ego_action: depart the intersection
+  surrounding_action: depart the intersection without conflict
+  collision_risk: null
+- surrounding_agent_id: 1090
+  type: yielding
+  yielding_agent: 1090
+  priority_agent: 1357
+  leader_agent: null
+  follower_agent: null
+  ego_action: complete the left turn and exit the intersection after the red arrow
+    turns green
+  surrounding_action: yield to the ego while stationary
+  collision_risk: null
+behaviors:
+  ego:
+    name: wait for the red arrow to turn green, then complete the left turn and exit
+      the intersection
+    parameters:
+      condition: red arrow turns green
+  surrounding_agents:
+  - agent_id: 1087
+    name: depart the intersection without interacting with the ego
+    parameters: {}
+  - agent_id: 1090
+    name: yield to the ego
+    parameters:
+      motion: stationary
+source:
+  env_q:
+  - Can you describe the type of intersection present in the current driving scenario?
+  - Is there a crosswalk in the vicinity of the ego agent?
+  - What is the status of the traffic light for the ego agent at this moment?
+  env_a:
+  - The intersection is a 4 way intersection.
+  - Yes, the ego agent is approaching a crosswalk 4 meters ahead.
+  - The traffic light for the ego agent is a red arrow.
+  ego_q:
+  - What is the ego agent's current speed?
+  - What is the ego agent's current motion status?
+  - Where is the ego agent currently positioned in relation to the intersection?
+  - What is the ego agent's current direction of travel?
+  - How does the traffic light currently affect the ego agent?
+  ego_a:
+  - The ego agent's current speed is 10 m/s.
+  - The ego agent is accelerating.
+  - The ego agent is in the intersection.
+  - The ego agent is turning left.
+  - The traffic light is a red arrow, which means the ego agent should not proceed
+    with the left turn.
+  sur_q:
+  - 'What type of agent is surrounding agent #0?'
+  - 'How fast is surrounding agent #0 currently moving?'
+  - 'What is the motion status of surrounding agent #0?'
+  - 'Where is surrounding agent #0 in relation to the ego agent?'
+  - 'What is the position of surrounding agent #0 with respect to the intersection?'
+  - 'What is the direction of travel for surrounding agent #0 relative to the ego
+    agent?'
+  - 'Is surrounding agent #0 approaching any traffic control devices or road features?'
+  - 'What type of agent is surrounding agent #1?'
+  - 'What is the current speed of surrounding agent #1?'
+  - 'What is the motion status of surrounding agent #1?'
+  - 'Can you describe the position of surrounding agent #1 in relation to the ego
+    agent?'
+  - 'Where is surrounding agent #1 with respect to the intersection?'
+  - 'What is the facing direction of surrounding agent #1 with respect to the ego
+    agent?'
+  - 'Is surrounding agent #1 near any traffic control devices or road features?'
+  sur_a:
+  - 'Surrounding agent #0 is a vehicle.'
+  - 'Surrounding agent #0''s current speed is 9 m/s.'
+  - 'Surrounding agent #0 is accelerating.'
+  - 'Surrounding agent #0 is 8 meters in front of the ego agent and 7 meters on the
+    right.'
+  - 'Surrounding agent #0 is in the intersection.'
+  - 'Surrounding agent #0 is heading in the same direction as the ego agent.'
+  - 'Surrounding agent #0 is approaching a crosswalk 3 meters ahead.'
+  - 'Surrounding agent #1 is a vehicle.'
+  - 'Surrounding agent #1 is not moving.'
+  - 'Surrounding agent #1 is stationary.'
+  - 'Surrounding agent #1 is 22 meters in front of the ego agent and on the same lane.'
+  - 'Surrounding agent #1 is departing from the intersection and is at the opposite
+    side of the intersection.'
+  - 'Surrounding agent #1 is heading the opposite direction as the ego agent.'
+  - 'Surrounding agent #1 is approaching a crosswalk 0 meters ahead.'
+  int_q:
+  - 'What interactions will occur between the ego agent and surrounding agent #0?'
+  - 'How will the ego agent and surrounding agent #1 interact in the current traffic
+    situation?'
+  - What is the anticipated course of action for the ego agent in the near future?
+  int_a:
+  - 'Surrounding agent #0 will have no interaction with the ego agent as they are
+    both in the intersection but will be departing from it without any conflict.'
+  - 'Surrounding agent #1 will yield to the ego agent because the ego agent is already
+    in the intersection and has the right of way while surrounding agent #1 is not
+    moving and is at the opposite side of the intersection.'
+  - 'The ego agent intends to complete its left turn and exit the intersection. It
+    will do so after the red arrow traffic light turns green, allowing it to proceed.
+    Surrounding agent #0 will not interact with the ego agent, and surrounding agent
+    #1 will yield as it is stationary and the ego agent has the right of way.'
