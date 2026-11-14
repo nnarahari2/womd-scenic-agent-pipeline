@@ -61,6 +61,12 @@ def num(value):
     return float(value)
 
 
+def is_stationary(agent):
+    """True when the YAML says the car is not moving (stationary, stopped, not moving)."""
+    motion = str(agent.get("motion") or "").strip().lower().replace("_", " ")
+    return motion in ("stationary", "not moving", "stopped", "standing still")
+
+
 def get(d, *keys):
     for key in keys:
         if not isinstance(d, dict):
@@ -272,7 +278,10 @@ def build_agents(data, ego, notes):
         if clamped:
             notes.append(f"{label} distance clamped to {clean(distance)} m")
         speed = num(agent.get("speed_mps"))
-        if speed is None:
+        if is_stationary(agent):
+            speed = 0.0
+            notes.append(f"{label} is stationary in the YAML: speed set to 0 m/s")
+        elif speed is None:
             speed = DEFAULT_SPEED
             notes.append(f"{label} speed missing: used default {clean(DEFAULT_SPEED)} m/s")
         if maneuver in ("straight", "left_turn", "right_turn"):
