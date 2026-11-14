@@ -68,6 +68,16 @@ def validate_output(generated, current_yaml):
         if isinstance(agent, dict) and agent.get("id") is not None
     }
 
+    # Agents kept with id null (e.g. a pedestrian "#200") may be referred to
+    # by the dataset's own number.
+    known_ids |= {
+        str(agent["agent_number"])
+        for agent in current_yaml.get("surrounding_agents", [])
+        if isinstance(agent, dict)
+        and agent.get("id") is None
+        and agent.get("agent_number") is not None
+    }
+
     for index, interaction in enumerate(interactions):
         validate_keys(
             INTERACTION_TEMPLATE,

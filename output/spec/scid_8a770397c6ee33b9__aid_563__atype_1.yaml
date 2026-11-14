@@ -1,0 +1,49 @@
+title: WOMD scenario 8a770397c6ee33b9
+description: 'Auto-generated from pipeline YAML (scenario 8a770397c6ee33b9). Assumptions:
+  ego distance 25 m from the intersection (from front/side numbers); ego lane missing: assumed
+  outside; car 430 maneuver missing: assumed straight; car 437 maneuver missing: assumed straight;
+  skipped car 440: cannot tell which approach it is on; ignored yield surrounding_agent ->
+  ego: one of the cars is not in the scenario; ignored yield surrounding_agent -> ego: one
+  of the cars is not in the scenario; ignored yield surrounding_agent -> ego: one of the cars
+  is not in the scenario.'
+location:
+  map: Town05
+  site: PRIMARY_4WAY
+agents:
+- id: ego
+  spawn:
+    approach: south
+    lane: outside
+    distance_from_intersection: 25
+  initial_speed: 11
+  target_speed: 11
+  intent: straight
+  vehicle_model: vehicle.lincoln.mkz_2017
+- id: adversary1
+  spawn:
+    approach: north
+    lane: inside
+    distance_from_intersection: 8.2
+  initial_speed: 1
+  target_speed: 1
+  intent: straight
+  vehicle_model: vehicle.lincoln.mkz_2017
+- id: adversary2
+  spawn:
+    approach: south
+    lane: inside
+    distance_from_intersection: 37.4
+  initial_speed: 12
+  target_speed: 12
+  intent: straight
+  vehicle_model: vehicle.lincoln.mkz_2017
+interaction:
+- agent: ego
+  behavior: follow_trajectory
+- agent: adversary1
+  behavior: follow_trajectory
+- agent: adversary2
+  behavior: follow_trajectory
+termination:
+- distance_traveled: 30
+- time_elapsed: 30

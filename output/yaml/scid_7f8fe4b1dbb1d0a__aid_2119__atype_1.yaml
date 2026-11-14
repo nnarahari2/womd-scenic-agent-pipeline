@@ -1,0 +1,260 @@
+scenario:
+  sid: 7f8fe4b1dbb1d0a
+  ego_id: 2119
+  current_time: 1.0
+  future_time: 3.0
+  related_agent_ids:
+  - 28
+  - 2119
+  - 29
+  related_qa_ids:
+  - 0
+  - 1
+  - 2
+environment:
+  intersection_type: 4 way intersection
+  lane_count: null
+  road_lane_description: null
+  traffic_controls:
+    traffic_light:
+      present: true
+      state: red
+      distance_m: null
+    stop_sign:
+      present: null
+  road_features:
+    crosswalk:
+      present: true
+      distance_m: 4
+    speed_bump:
+      present: null
+      distance_m: null
+  intersection_center:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+ego:
+  id: 2119
+  speed_mps: 14
+  motion: accelerating
+  maneuver: turning left
+  lane:
+    description: null
+    index_from_left: null
+    index_from_right: null
+  intersection_state: inside
+  position_relative_to_intersection:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+    distance_m: null
+  heading:
+    relative_to_intersection: turning left
+  traffic_controls:
+    traffic_light:
+      present: true
+      state: red
+    stop_sign:
+      present: null
+    crosswalk:
+      present: null
+      distance_m: null
+    speed_bump:
+      present: null
+      distance_m: null
+  future_action: null
+surrounding_agents:
+- agent_number: 0
+  id: 28
+  type: vehicle
+  speed_mps: 3
+  motion: accelerating
+  maneuver: null
+  lane:
+    description: same lane as ego
+    index_from_left: null
+    index_from_right: null
+    relationship_to_ego_lane: same
+  intersection_state: null
+  position_relative_to_ego:
+    front_m: null
+    behind_m: 12
+    left_m: null
+    right_m: null
+    distance_m: null
+  position_relative_to_intersection:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+    distance_m: null
+    side: same_side_as_ego
+  heading:
+    relative_to_intersection: null
+    relative_to_ego: null
+  traffic_controls:
+    traffic_light:
+      present: true
+      state: red
+      distance_m: null
+    stop_sign:
+      present: null
+  road_features:
+    crosswalk:
+      present: true
+      distance_m: 3
+    speed_bump:
+      present: null
+      distance_m: null
+- agent_number: 2
+  id: 29
+  type: vehicle
+  speed_mps: 2
+  motion: decelerating
+  maneuver: null
+  lane:
+    description: null
+    index_from_left: null
+    index_from_right: null
+    relationship_to_ego_lane: null
+  intersection_state: null
+  position_relative_to_ego:
+    front_m: 10
+    behind_m: null
+    left_m: 17
+    right_m: null
+    distance_m: null
+  position_relative_to_intersection:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+    distance_m: null
+    side: null
+  heading:
+    relative_to_intersection: null
+    relative_to_ego: null
+  traffic_controls:
+    traffic_light:
+      present: null
+      state: null
+      distance_m: null
+    stop_sign:
+      present: null
+  road_features:
+    crosswalk:
+      present: true
+      distance_m: 3
+    speed_bump:
+      present: null
+      distance_m: null
+interactions:
+- surrounding_agent_id: 28
+  type: yielding
+  yielding_agent: 28
+  priority_agent: 2119
+  leader_agent: null
+  follower_agent: null
+  ego_action: continue exiting the intersection cautiously
+  surrounding_action: yield to the ego agent
+  collision_risk: null
+- surrounding_agent_id: 29
+  type: yielding
+  yielding_agent: 29
+  priority_agent: 2119
+  leader_agent: null
+  follower_agent: null
+  ego_action: continue exiting the intersection cautiously
+  surrounding_action: yield to the ego agent
+  collision_risk: null
+behaviors:
+  ego:
+    name: continue exiting the intersection cautiously
+    parameters:
+      traffic_light: red
+      stop_line_status: suggested to have already passed the stop line
+  surrounding_agents:
+  - agent_id: 28
+    name: yield to the ego agent
+    parameters:
+      stated_reason: both agents are approaching the intersection and the traffic
+        light is red for both
+  - agent_id: 29
+    name: yield to the ego agent
+    parameters:
+      stated_reason: ego is exiting the intersection; agent is decelerating and described
+        as not moving
+source:
+  env_q:
+  - Can you describe the type of intersection present in the current driving scenario?
+  - What is the current status of the traffic light for the ego agent?
+  - Is there a crosswalk in the vicinity of the ego agent?
+  env_a:
+  - The intersection is a 4 way intersection.
+  - The traffic light for the ego agent is red.
+  - Yes, the ego agent is approaching a crosswalk 4 meters ahead.
+  ego_q:
+  - What is the ego agent's current speed?
+  - What is the ego agent's current motion status?
+  - Where is the ego agent currently positioned in relation to the intersection?
+  - Which direction is the ego agent currently facing?
+  - How is the traffic light influencing the ego agent's behavior at the moment?
+  ego_a:
+  - The ego agent's current speed is 14 m/s.
+  - The ego agent is accelerating.
+  - The ego agent is in the intersection.
+  - The ego agent is turning left.
+  - The traffic light is red for the ego agent.
+  sur_q:
+  - 'What type of agent is surrounding agent #0?'
+  - 'How fast is surrounding agent #0 currently moving?'
+  - 'What is the motion status of surrounding agent #0?'
+  - 'Where is surrounding agent #0 in relation to the ego agent?'
+  - 'What is the position of surrounding agent #0 with respect to the intersection?'
+  - 'Which lane is surrounding agent #0 on?'
+  - 'What is the current status of the traffic light for surrounding agent #0?'
+  - 'Is surrounding agent #0 approaching any traffic control devices?'
+  - 'What type of agent is surrounding agent #2?'
+  - 'How fast is surrounding agent #2 currently moving?'
+  - 'What is the motion status of surrounding agent #2?'
+  - 'Where is surrounding agent #2 in relation to the ego agent?'
+  - 'What is the position of surrounding agent #2 with respect to the intersection?'
+  - 'Which lane is surrounding agent #2 on?'
+  - 'What is the current status of the traffic light for surrounding agent #2?'
+  - 'Is surrounding agent #2 approaching any traffic control devices?'
+  sur_a:
+  - 'Surrounding agent #0 is a vehicle.'
+  - 'Surrounding agent #0''s current speed is 3 m/s.'
+  - 'Surrounding agent #0 is accelerating.'
+  - 'Surrounding agent #0 is 12 meters behind the ego agent.'
+  - 'Surrounding agent #0 is on the same side of the intersection as the ego agent.'
+  - 'Surrounding agent #0 is on the same lane as the ego agent.'
+  - 'The traffic light for surrounding agent #0 is red.'
+  - 'Yes, surrounding agent #0 is approaching a crosswalk 3 meters ahead.'
+  - 'Surrounding agent #2 is a vehicle.'
+  - 'Surrounding agent #2''s current speed is 2 m/s.'
+  - 'Surrounding agent #2 is decelerating.'
+  - 'Surrounding agent #2 is 17 meters on the left and 10 meters in front of the ego
+    agent.'
+  - 'Surrounding agent #2 is on the left of the intersection.'
+  - This information is not provided.
+  - This information is not provided.
+  - 'Yes, surrounding agent #2 is approaching a crosswalk 3 meters ahead.'
+  int_q:
+  - 'What interactions will occur between the ego agent and surrounding agent #0?'
+  - 'What will be the nature of the interaction between the ego agent and surrounding
+    agent #2?'
+  - What is the ego agent's plan in the immediate future?
+  int_a:
+  - 'Surrounding agent #0 will yield to the ego agent because they are both approaching
+    the intersection and the traffic light is red for both agents.'
+  - 'Surrounding agent #2 will yield to the ego agent as they are both in the intersection
+    and the ego agent is exiting while surrounding agent #2 is decelerating and not
+    moving.'
+  - 'The ego agent intends to continue exiting the intersection despite the red traffic
+    light, which suggests it has already passed the stop line when the light turned
+    red. It will proceed with caution, especially considering the presence of surrounding
+    agent #2 who is not moving and surrounding agent #0 who will yield due to the
+    red light.'
