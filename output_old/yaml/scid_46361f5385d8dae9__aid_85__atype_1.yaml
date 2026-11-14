@@ -1,0 +1,258 @@
+scenario:
+  sid: 46361f5385d8dae9
+  ego_id: 85
+  current_time: 1.0
+  future_time: 3.0
+  related_agent_ids:
+  - 29
+  - 85
+  - 28
+  related_qa_ids:
+  - 0
+  - 1
+  - 2
+environment:
+  intersection_type: 4 way
+  lane_count: null
+  road_lane_description: null
+  traffic_controls:
+    traffic_light:
+      present: null
+      state: null
+      distance_m: null
+    stop_sign:
+      present: null
+  road_features:
+    crosswalk:
+      present: true
+      distance_m: null
+    speed_bump:
+      present: null
+      distance_m: null
+  intersection_center:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+ego:
+  id: 85
+  speed_mps: 2
+  motion: decelerating
+  maneuver: turning right
+  lane:
+    description: null
+    index_from_left: null
+    index_from_right: null
+  intersection_state: exiting
+  position_relative_to_intersection:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+    distance_m: null
+  heading:
+    relative_to_intersection: null
+  traffic_controls:
+    traffic_light:
+      present: null
+      state: null
+    stop_sign:
+      present: null
+    crosswalk:
+      present: null
+      distance_m: null
+    speed_bump:
+      present: null
+      distance_m: null
+  future_action: null
+surrounding_agents:
+- agent_number: 0
+  id: 29
+  type: vehicle
+  speed_mps: 3
+  motion: constant_speed
+  maneuver: null
+  lane:
+    description: null
+    index_from_left: null
+    index_from_right: null
+    relationship_to_ego_lane: null
+  intersection_state: inside
+  position_relative_to_ego:
+    front_m: 8
+    behind_m: null
+    left_m: 20
+    right_m: null
+    distance_m: null
+  position_relative_to_intersection:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+    distance_m: 17
+    side: null
+  heading:
+    relative_to_intersection: null
+    relative_to_ego: right
+  traffic_controls:
+    traffic_light:
+      present: null
+      state: null
+      distance_m: null
+    stop_sign:
+      present: null
+  road_features:
+    crosswalk:
+      present: true
+      distance_m: 3
+    speed_bump:
+      present: null
+      distance_m: null
+- agent_number: 2
+  id: 28
+  type: vehicle
+  speed_mps: 0
+  motion: stationary
+  maneuver: null
+  lane:
+    description: null
+    index_from_left: null
+    index_from_right: null
+    relationship_to_ego_lane: null
+  intersection_state: null
+  position_relative_to_ego:
+    front_m: 2
+    behind_m: null
+    left_m: 22
+    right_m: null
+    distance_m: null
+  position_relative_to_intersection:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+    distance_m: 19
+    side: null
+  heading:
+    relative_to_intersection: null
+    relative_to_ego: opposite_direction
+  traffic_controls:
+    traffic_light:
+      present: null
+      state: null
+      distance_m: null
+    stop_sign:
+      present: null
+  road_features:
+    crosswalk:
+      present: null
+      distance_m: null
+    speed_bump:
+      present: null
+      distance_m: null
+interactions:
+- surrounding_agent_id: 29
+  type: yielding
+  yielding_agent: 29
+  priority_agent: null
+  leader_agent: null
+  follower_agent: null
+  ego_action: Complete the right turn and exit the intersection while decelerating;
+    no need to yield to agent 29 is indicated.
+  surrounding_action: Yield to the ego; may slow down or stop for pedestrians near
+    the crosswalk.
+  collision_risk: null
+- surrounding_agent_id: 28
+  type: no interaction
+  yielding_agent: null
+  priority_agent: null
+  leader_agent: null
+  follower_agent: null
+  ego_action: null
+  surrounding_action: Not moving; not on a collision course with the ego.
+  collision_risk: false
+behaviors:
+  ego:
+    name: Complete the right turn and exit the intersection
+    parameters:
+      motion: decelerating
+      maneuver: turning right
+      intersection_state: exiting
+  surrounding_agents:
+  - agent_id: 29
+    name: yield
+    parameters:
+      yielding_to: ego
+      possible_pedestrian_response: may slow down or stop
+      crosswalk_distance_m: 3
+  - agent_id: 28
+    name: stationary
+    parameters: {}
+source:
+  env_q:
+  - Can you describe the type of intersection present in the current driving scenario?
+  - 'What is the location of the crosswalk in relation to surrounding agent #0?'
+  env_a:
+  - The intersection is a 4 way intersection.
+  - 'There is a crosswalk 3 meters ahead of surrounding agent #0.'
+  ego_q:
+  - What is the ego agent's current speed?
+  - What is the ego agent's current motion status?
+  - Where is the ego agent currently positioned in the intersection?
+  - Which direction is the ego agent currently turning?
+  - Is the ego agent entering or exiting the intersection?
+  ego_a:
+  - The ego agent's current speed is 2 m/s.
+  - The ego agent is decelerating.
+  - The ego agent is in the intersection.
+  - The ego agent is turning right.
+  - The ego agent is exiting the intersection.
+  sur_q:
+  - 'What type of agent is surrounding agent #0?'
+  - 'How fast is surrounding agent #0 currently moving?'
+  - 'What is the motion status of surrounding agent #0?'
+  - 'Where is surrounding agent #0 in relation to the ego agent?'
+  - 'What is the position of surrounding agent #0 in relation to the intersection?'
+  - 'How far is surrounding agent #0 from the intersection center?'
+  - 'What is the facing direction of surrounding agent #0 in relation to the ego agent?'
+  - 'What type of agent is surrounding agent #2?'
+  - 'What is the current speed of surrounding agent #2?'
+  - 'What is the motion status of surrounding agent #2?'
+  - 'Where is surrounding agent #2 located in relation to the ego agent?'
+  - 'What is the position of surrounding agent #2 in relation to the intersection?'
+  - 'How far is surrounding agent #2 from the intersection center?'
+  - 'What is the facing direction of surrounding agent #2 in relation to the ego agent?'
+  sur_a:
+  - 'Surrounding agent #0 is a vehicle.'
+  - 'Surrounding agent #0''s current speed is 3 m/s.'
+  - 'Surrounding agent #0 is moving at a constant speed.'
+  - 'Surrounding agent #0 is 20 meters on the left and 8 meters in front of the ego
+    agent.'
+  - 'Surrounding agent #0 is on the left of the intersection.'
+  - 'Surrounding agent #0 is 17 meters away from the intersection center.'
+  - 'Surrounding agent #0 is heading right of the ego agent.'
+  - 'Surrounding agent #2 is a vehicle.'
+  - 'Surrounding agent #2 is not moving.'
+  - 'Surrounding agent #2 is not moving.'
+  - 'Surrounding agent #2 is 22 meters on the left and 2 meters in front of the ego
+    agent.'
+  - 'Surrounding agent #2 is on the left of the intersection.'
+  - 'Surrounding agent #2 is 19 meters away from the intersection center.'
+  - 'Surrounding agent #2 is heading the opposite direction as the ego agent.'
+  int_q:
+  - 'What interactions are anticipated between the ego agent and surrounding agent
+    #0 as they navigate the intersection?'
+  - 'Considering their respective positions and movements, how will the ego agent
+    and surrounding agent #2 interact?'
+  - What is the ego agent's next move in this driving scenario?
+  int_a:
+  - 'Surrounding agent #0 will yield to the ego agent because they are both in the
+    intersection and surrounding agent #0 is approaching a crosswalk, indicating it
+    may slow down or stop for pedestrians, while the ego agent is already in the process
+    of exiting the intersection.'
+  - 'There will be no interaction between the ego agent and surrounding agent #2 as
+    surrounding agent #2 is not moving and they are not on a collision course.'
+  - 'The ego agent intends to complete its right turn and exit the intersection. It
+    will continue to decelerate as it is already in the process of exiting the intersection
+    and there is no indication of a need to yield to surrounding agent #0 or #2 based
+    on their current positions and movements.'
