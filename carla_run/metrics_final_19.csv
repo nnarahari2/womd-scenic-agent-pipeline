@@ -1,0 +1,20 @@
+scenario,run,status,error,sim_seconds,ego_distance_m,collision,collision_with,min_gap_m,car_car_overlap,ego_intent_spec,ego_heading_change_deg,maneuver_ok,ego_yield,adversaries,yields_in_spec,yields_seen
+ed76bc16,1,ok,,17.7,91.6,False,,1.8,,LEFT_TURN,90.0,True,no yield peak=5.4 low=5.1 kept going,adversary1[yield peak=6.0 low=0.0 slowed],1,1
+9fa03268,1,ok,,17.3,76.3,False,,8.0,,LEFT_TURN,90.0,True,no yield peak=5.3 low=4.4 kept going,adversary1[yield peak=4.4 low=0.0 slowed],1,1
+5b9daa6f,1,ok,,15.6,76.6,False,,3.6,,RIGHT_TURN,-90.0,True,no yield peak=5.4 low=5.1 kept going,adversary1[yield peak=5.1 low=0.0 slowed],1,1
+6cc89654,1,ok,,16.4,76.7,False,,3.6,,RIGHT_TURN,-90.0,True,no yield peak=5.3 low=4.8 kept going,adversary1[yield peak=4.4 low=0.0 slowed],1,1
+37ef64cb,1,ok,,16.2,60.1,False,,13.2,,STRAIGHT,-2.0,True,no yield peak=5.4 low=3.4 kept going,adversary1[yield peak=4.4 low=0.0 slowed],1,1
+4b6efbc0,1,ok,,14.2,60.0,False,,23.4,,STRAIGHT,-2.0,True,no yield peak=5.4 low=4.9 kept going,adversary1[yield peak=0.0 low=0.0 stationary],0,0
+3feee611,1,ok,,16.7,76.3,False,,16.4,,LEFT_TURN,90.0,True,no yield peak=5.4 low=4.9 kept going,adversary1[yield peak=1.5 low=0.0 slowed] adversary2[yield peak=1.5 low=0.0 slowed],2,2
+ef36a770,1,ok,,17.9,76.3,False,,10.1,,LEFT_TURN,90.0,True,no yield peak=5.3 low=3.9 kept going,adversary1[yield peak=5.8 low=0.0 slowed],1,1
+35ff8c73,1,ok,,15.2,74.9,False,,1.5,,LEFT_TURN,90.0,True,no yield peak=5.3 low=5.0 kept going,adversary1[yield peak=0.0 low=0.0 stationary] adversary2[yield peak=3.4 low=0.0 slowed],1,1
+cdcf19e4,1,ok,,30.0,58.6,False,,1.6,,RIGHT_TURN,-87.0,True,no yield peak=2.4 low=1.0 slowed,adversary1[follow peak=4.2 low=3.9 kept going] adversary2[yield peak=0.7 low=0.7 stationary] adversary3[yield peak=6.3 low=0.0 slowed],1,1
+74fbdcf9,1,ok,,17.2,76.7,False,,4.1,,RIGHT_TURN,-90.0,True,no yield peak=5.4 low=3.4 kept going,adversary1[yield peak=6.3 low=0.0 slowed],1,1
+5d3195c8,1,ok,,16.1,76.8,False,,4.7,,RIGHT_TURN,-90.0,True,no yield peak=5.3 low=5.0 kept going,adversary1[yield peak=0.0 low=0.0 stationary] adversary2[yield peak=0.7 low=0.7 stationary],0,0
+6a996c80,1,ok,,27.3,60.1,False,,0.9,,STRAIGHT,-2.0,True,no yield peak=3.4 low=1.5 slowed,adversary1[yield peak=0.0 low=0.0 stationary] adversary2[yield peak=0.0 low=0.0 stationary] adversary3[yield peak=5.7 low=0.0 slowed],1,1
+acb03d5c,1,ok,,13.0,60.1,False,,2.0,,STRAIGHT,-2.0,True,no yield peak=5.3 low=5.0 kept going,adversary1[follow peak=5.4 low=3.9 kept going] adversary2[yield peak=0.0 low=0.0 stationary] adversary3[yield peak=0.0 low=0.0 stationary],0,0
+407dfb59,1,ok,,15.4,60.1,False,,7.5,,STRAIGHT,-2.0,True,no yield peak=5.3 low=3.9 kept going,adversary1[yield peak=0.0 low=0.0 stationary] adversary2[yield peak=5.5 low=0.0 slowed],1,1
+a3ad5e18,1,ok,,15.8,60.2,False,,3.7,,STRAIGHT,-2.0,True,no yield peak=5.4 low=3.9 kept going,adversary1[yield peak=5.7 low=0.0 slowed],1,1
+73eeff15,1,ok,,14.3,60.1,False,,3.1,,STRAIGHT,-2.0,True,no yield peak=5.3 low=4.9 kept going,adversary1[follow peak=1.5 low=1.4 kept going] adversary2[yield peak=5.4 low=0.0 slowed],1,1
+1e066d1c,1,ok,,30.0,63.5,False,,1.3,,LEFT_TURN,90.0,True,yield peak=2.1 low=0.0 slowed,adversary1[follow peak=5.1 low=2.4 slowed],1,1
+75c63f5f,1,ok,,30.0,14.1,False,,12.4,,RIGHT_TURN,-0.0,False,yield peak=5.2 low=0.0 slowed,adversary1[follow peak=1.6 low=0.5 slowed],1,1
