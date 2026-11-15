@@ -1,0 +1,175 @@
+scenario:
+  sid: c80566c7b3662802
+  ego_id: 2697
+  current_time: 1.0
+  future_time: 3.0
+  related_agent_ids:
+  - 1378
+  - 1935
+  - 2697
+  - 1384
+  related_qa_ids:
+  - 0
+  - 200
+  - 1
+  - 2
+environment:
+  intersection_type: 4 way intersection
+  lane_count: null
+  road_lane_description: null
+  traffic_controls:
+    traffic_light:
+      present: null
+      state: null
+      distance_m: null
+    stop_sign:
+      present: false
+  road_features:
+    crosswalk:
+      present: true
+      distance_m: 2
+    speed_bump:
+      present: null
+      distance_m: null
+  intersection_center:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+ego:
+  id: 2697
+  speed_mps: 7
+  motion: decelerating
+  maneuver: going straight
+  lane:
+    description: null
+    index_from_left: null
+    index_from_right: null
+  intersection_state: inside
+  position_relative_to_intersection:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+    distance_m: null
+  heading:
+    relative_to_intersection: going straight
+  traffic_controls:
+    traffic_light:
+      present: null
+      state: null
+    stop_sign:
+      present: false
+    crosswalk:
+      present: true
+      distance_m: 2
+    speed_bump:
+      present: null
+      distance_m: null
+  future_action: null
+surrounding_agents: []
+interactions: []
+behaviors:
+  ego:
+    name: null
+    parameters: {}
+  surrounding_agents: []
+source:
+  env_q:
+  - Can you describe the type of intersection present in the current driving scenario?
+  - How many lanes are there on the side of the road the ego agent is currently on?
+  - Is there a stop sign affecting the ego agent's movement?
+  - Where is the crosswalk located in relation to the ego agent?
+  env_a:
+  - The intersection is a 4 way intersection.
+  - The input does not specify the number of lanes on the side of the road the ego
+    agent is currently on.
+  - No, there is no stop sign on the ego agent's side.
+  - The ego agent is approaching a crosswalk 2 meters ahead.
+  ego_q:
+  - What is the ego agent's current speed?
+  - What is the ego agent's current motion status?
+  - Can you tell me the ego agent's current position in the intersection?
+  - What is the ego agent's current lane?
+  - Which direction is the ego agent facing?
+  - Is the ego agent turning?
+  - What is the status of the traffic light for the ego agent?
+  - Is there a stop sign for the ego agent?
+  - Where is the crosswalk in relation to the ego agent?
+  ego_a:
+  - The ego agent's current speed is 7 m/s.
+  - The ego agent is decelerating.
+  - The ego agent is in the intersection.
+  - The input does not specify the ego agent's current lane.
+  - The ego agent is going straight.
+  - No, the ego agent is not turning.
+  - The input does not mention a traffic light for the ego agent.
+  - No, there is no stop sign on the ego agent's side.
+  - The ego agent is approaching a crosswalk 2 meters ahead.
+  sur_q:
+  - 'What type of agent is surrounding agent #0?'
+  - 'What is the speed of surrounding agent #0?'
+  - 'What is the motion status of surrounding agent #0?'
+  - 'Where is surrounding agent #0 in relation to the ego agent?'
+  - 'How far is surrounding agent #0 from the intersection center?'
+  - 'What is the direction of surrounding agent #0 in relation to the intersection?'
+  - 'Is there a stop sign for surrounding agent #0?'
+  - 'Where is the crosswalk in relation to surrounding agent #0?'
+  - 'What type of agent is surrounding agent #200?'
+  - 'What is the speed of surrounding agent #200?'
+  - 'What is the motion status of surrounding agent #200?'
+  - 'Where is surrounding agent #200 in relation to the ego agent?'
+  - 'How far is surrounding agent #200 from the intersection center?'
+  - 'What is the direction of surrounding agent #200 in relation to the intersection?'
+  - 'Is there a crosswalk for surrounding agent #200?'
+  - 'What type of agent is surrounding agent #2?'
+  - 'What is the speed of surrounding agent #2?'
+  - 'What is the motion status of surrounding agent #2?'
+  - 'Where is surrounding agent #2 in relation to the ego agent?'
+  - 'How far is surrounding agent #2 from the intersection center?'
+  - 'What is the direction of surrounding agent #2 in relation to the intersection?'
+  sur_a:
+  - 'Surrounding agent #0 is a vehicle.'
+  - 'The speed of surrounding agent #0 is 1 m/s.'
+  - 'Surrounding agent #0 is decelerating.'
+  - 'Surrounding agent #0 is 26 meters in front of the ego agent and 11 meters on
+    the right.'
+  - 'Surrounding agent #0 is 14 meters away from the intersection center.'
+  - 'Surrounding agent #0 is heading towards the intersection.'
+  - 'Yes, surrounding agent #0 is approaching a stop sign 2 meters ahead.'
+  - 'Surrounding agent #0 is approaching a crosswalk 2 meters ahead.'
+  - 'Surrounding agent #200 is a pedestrian.'
+  - 'The speed of surrounding agent #200 is 2 m/s.'
+  - 'Surrounding agent #200 is moving at a constant speed.'
+  - 'Surrounding agent #200 is 5 meters on the right of the ego agent and 5 meters
+    behind.'
+  - 'Surrounding agent #200 is 26 meters away from the intersection center.'
+  - 'Surrounding agent #200 is heading towards the intersection.'
+  - 'Yes, surrounding agent #200 is approaching a crosswalk 3 meters ahead.'
+  - 'Surrounding agent #2 is a vehicle.'
+  - 'Surrounding agent #2 is not moving.'
+  - 'Surrounding agent #2 is stationary.'
+  - 'Surrounding agent #2 is 19 meters on the left of the ego agent and 1 meter in
+    front.'
+  - 'Surrounding agent #2 is 25 meters away from the intersection center.'
+  - 'Surrounding agent #2 is on the left of the intersection.'
+  int_q:
+  - 'What interactions will occur between the ego agent and surrounding agent #0?'
+  - 'Can you describe the expected interaction between the ego agent and surrounding
+    agent #200?'
+  - 'What kind of interaction will take place between the ego agent and surrounding
+    agent #2?'
+  - What is the ego agent's next move in this driving scenario?
+  int_a:
+  - 'Surrounding agent #0 will yield to the ego agent because it is approaching a
+    stop sign and the ego agent is already in the intersection.'
+  - 'There will be no interaction between the ego agent and surrounding agent #200
+    as they are moving in the same direction and there is no indication of a conflict
+    in their paths.'
+  - 'Surrounding agent #2 will have no interaction with the ego agent as it is stationary
+    and not in the path of the ego agent.'
+  - 'The ego agent intends to continue exiting the intersection. It will not need
+    to yield to surrounding agent #200 as there is no interaction, and surrounding
+    agent #0 will yield to the ego agent due to the stop sign. Surrounding agent #2
+    is stationary and not in the ego agent''s path, so no response is needed. Therefore,
+    the ego agent will proceed straight through the intersection.'

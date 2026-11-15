@@ -31,14 +31,15 @@ adversary1_spawn = OrientedPoint following roadDirection from adversary1_approac
 ## SCENARIO
 EGO_TARGET_SPEED = 8
 ADVERSARY1_TARGET_SPEED = 17
+EGO_DISTANCE = 15
 
 adversary1 = Car at adversary1_spawn,
-    with blueprint 'vehicle.lincoln.mkz_2017',
-    with behavior YieldToAny(adversary1_trajectory, ADVERSARY1_TARGET_SPEED, [], intersection, yield_to_ego=True)
+   with blueprint 'vehicle.lincoln.mkz_2017',
+   with behavior YieldToEgo(adversary1_trajectory, ADVERSARY1_TARGET_SPEED, ego_spawn, EGO_DISTANCE, intersection)
 
 ego = Car at ego_spawn,
-    with blueprint 'vehicle.lincoln.mkz_2017',
-    with behavior FollowTrajectory(ego_trajectory, EGO_TARGET_SPEED)
+   with blueprint 'vehicle.lincoln.mkz_2017',
+   with behavior FollowTrajectory(ego_trajectory, EGO_TARGET_SPEED)
 
 ## TERMINATION
 terminate when (distance from ego to ego_spawn) > 30

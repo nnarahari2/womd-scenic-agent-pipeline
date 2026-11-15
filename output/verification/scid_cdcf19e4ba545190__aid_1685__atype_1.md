@@ -37,7 +37,7 @@
 
 | Field | Value |
 |---|---|
-| `environment.intersection_type` | 4-way |
+| `environment.intersection_type` | 4 way intersection |
 | `environment.traffic_controls.stop_sign.present` | true |
 
 **Not specified (null), 13 fields:** `environment.lane_count`, `environment.road_lane_description`, `environment.traffic_controls.traffic_light.present`, `environment.traffic_controls.traffic_light.state`, `environment.traffic_controls.traffic_light.distance_m`, `environment.road_features.crosswalk.present`, `environment.road_features.crosswalk.distance_m`, `environment.road_features.speed_bump.present`, `environment.road_features.speed_bump.distance_m`, `environment.intersection_center.front_m`, `environment.intersection_center.behind_m`, `environment.intersection_center.left_m`, `environment.intersection_center.right_m`
@@ -79,11 +79,11 @@
 | `ego.motion` | accelerating |
 | `ego.maneuver` | turning right |
 | `ego.intersection_state` | entering |
-| `ego.position_relative_to_intersection.behind_m` | 7 |
-| `ego.position_relative_to_intersection.right_m` | 22 |
+| `ego.position_relative_to_intersection.front_m` | 7 |
+| `ego.position_relative_to_intersection.left_m` | 22 |
 | `ego.traffic_controls.stop_sign.present` | true |
 
-**Not specified (null), 14 fields:** `ego.lane.description`, `ego.lane.index_from_left`, `ego.lane.index_from_right`, `ego.position_relative_to_intersection.front_m`, `ego.position_relative_to_intersection.left_m`, `ego.position_relative_to_intersection.distance_m`, `ego.heading.relative_to_intersection`, `ego.traffic_controls.traffic_light.present`, `ego.traffic_controls.traffic_light.state`, `ego.traffic_controls.crosswalk.present`, `ego.traffic_controls.crosswalk.distance_m`, `ego.traffic_controls.speed_bump.present`, `ego.traffic_controls.speed_bump.distance_m`, `ego.future_action`
+**Not specified (null), 14 fields:** `ego.lane.description`, `ego.lane.index_from_left`, `ego.lane.index_from_right`, `ego.position_relative_to_intersection.behind_m`, `ego.position_relative_to_intersection.right_m`, `ego.position_relative_to_intersection.distance_m`, `ego.heading.relative_to_intersection`, `ego.traffic_controls.traffic_light.present`, `ego.traffic_controls.traffic_light.state`, `ego.traffic_controls.crosswalk.present`, `ego.traffic_controls.crosswalk.distance_m`, `ego.traffic_controls.speed_bump.present`, `ego.traffic_controls.speed_bump.distance_m`, `ego.future_action`
 
 ## Agent 3 - Surrounding agents
 
@@ -228,34 +228,33 @@
 | Field | Value |
 |---|---|
 | `interactions[0].surrounding_agent_id` | 300 |
-| `interactions[0].type` | yielding (conflicting directions stated) |
-| `interactions[0].ego_action` | yield to agent 300, then proceed with the right turn |
-| `interactions[0].surrounding_action` | yield to the ego |
+| `interactions[0].type` | yielding |
+| `interactions[0].ego_action` | Complete the right turn after yielding to agent 300 |
+| `interactions[0].surrounding_action` | Yield to the ego agent |
 | `interactions[1].surrounding_agent_id` | 308 |
 | `interactions[1].type` | yielding |
 | `interactions[1].yielding_agent` | 308 |
 | `interactions[1].priority_agent` | 1685 |
-| `interactions[1].ego_action` | does not need to yield |
-| `interactions[1].surrounding_action` | yield to the ego and stop at the stop sign |
+| `interactions[1].ego_action` | Proceed without yielding to agent 308 |
+| `interactions[1].surrounding_action` | Yield to the ego agent and stop at the stop sign |
 | `interactions[2].surrounding_agent_id` | 332 |
 | `interactions[2].type` | yielding |
 | `interactions[2].yielding_agent` | 332 |
 | `interactions[2].priority_agent` | 1685 |
-| `interactions[2].ego_action` | proceed with the right turn after yielding to agent 300 |
-| `interactions[2].surrounding_action` | yield to the ego |
+| `interactions[2].ego_action` | Proceed with the right turn |
+| `interactions[2].surrounding_action` | Yield to the ego agent |
 | `behaviors.ego.name` | complete right turn |
-| `behaviors.ego.parameters.yield_to_agent_id` | 300 |
-| `behaviors.ego.parameters.then_proceed` | true |
+| `behaviors.ego.parameters.maneuver` | right turn |
+| `behaviors.ego.parameters.sequence` | proceed after yielding to agent 300 |
+| `behaviors.ego.parameters.does_not_yield_to_agent` | 308 |
 | `behaviors.surrounding_agents[0].agent_id` | 300 |
-| `behaviors.surrounding_agents[0].name` | yield (conflicting statements) |
-| `behaviors.surrounding_agents[0].parameters.stated_to_yield_to_ego` | true |
-| `behaviors.surrounding_agents[0].parameters.ego_also_stated_to_yield_to_agent` | true |
+| `behaviors.surrounding_agents[0].name` | yield to ego |
+| `behaviors.surrounding_agents[0].parameters.conflicting_statement` | The Q&A also says the ego yields to this agent, which has the right of way |
 | `behaviors.surrounding_agents[1].agent_id` | 308 |
 | `behaviors.surrounding_agents[1].name` | yield and stop |
-| `behaviors.surrounding_agents[1].parameters.yield_to_ego` | true |
 | `behaviors.surrounding_agents[1].parameters.stop_at_stop_sign` | true |
 | `behaviors.surrounding_agents[2].agent_id` | 332 |
-| `behaviors.surrounding_agents[2].name` | yield |
-| `behaviors.surrounding_agents[2].parameters.yield_to_ego` | true |
+| `behaviors.surrounding_agents[2].name` | yield to ego |
+| `behaviors.surrounding_agents[2].parameters` | {} |
 
 **Not specified (null), 11 fields:** `interactions[0].yielding_agent`, `interactions[0].priority_agent`, `interactions[0].leader_agent`, `interactions[0].follower_agent`, `interactions[0].collision_risk`, `interactions[1].leader_agent`, `interactions[1].follower_agent`, `interactions[1].collision_risk`, `interactions[2].leader_agent`, `interactions[2].follower_agent`, `interactions[2].collision_risk`

@@ -14,7 +14,7 @@ scenario:
   - 2
   - 3
 environment:
-  intersection_type: 4-way
+  intersection_type: 4 way intersection
   lane_count: null
   road_lane_description: null
   traffic_controls:
@@ -47,10 +47,10 @@ ego:
     index_from_right: null
   intersection_state: entering
   position_relative_to_intersection:
-    front_m: null
-    behind_m: 7
-    left_m: null
-    right_m: 22
+    front_m: 7
+    behind_m: null
+    left_m: 22
+    right_m: null
     distance_m: null
   heading:
     relative_to_intersection: null
@@ -196,13 +196,13 @@ surrounding_agents:
       distance_m: null
 interactions:
 - surrounding_agent_id: 300
-  type: yielding (conflicting directions stated)
+  type: yielding
   yielding_agent: null
   priority_agent: null
   leader_agent: null
   follower_agent: null
-  ego_action: yield to agent 300, then proceed with the right turn
-  surrounding_action: yield to the ego
+  ego_action: Complete the right turn after yielding to agent 300
+  surrounding_action: Yield to the ego agent
   collision_risk: null
 - surrounding_agent_id: 308
   type: yielding
@@ -210,8 +210,8 @@ interactions:
   priority_agent: 1685
   leader_agent: null
   follower_agent: null
-  ego_action: does not need to yield
-  surrounding_action: yield to the ego and stop at the stop sign
+  ego_action: Proceed without yielding to agent 308
+  surrounding_action: Yield to the ego agent and stop at the stop sign
   collision_risk: null
 - surrounding_agent_id: 332
   type: yielding
@@ -219,30 +219,29 @@ interactions:
   priority_agent: 1685
   leader_agent: null
   follower_agent: null
-  ego_action: proceed with the right turn after yielding to agent 300
-  surrounding_action: yield to the ego
+  ego_action: Proceed with the right turn
+  surrounding_action: Yield to the ego agent
   collision_risk: null
 behaviors:
   ego:
     name: complete right turn
     parameters:
-      yield_to_agent_id: 300
-      then_proceed: true
+      maneuver: right turn
+      sequence: proceed after yielding to agent 300
+      does_not_yield_to_agent: 308
   surrounding_agents:
   - agent_id: 300
-    name: yield (conflicting statements)
+    name: yield to ego
     parameters:
-      stated_to_yield_to_ego: true
-      ego_also_stated_to_yield_to_agent: true
+      conflicting_statement: The Q&A also says the ego yields to this agent, which
+        has the right of way
   - agent_id: 308
     name: yield and stop
     parameters:
-      yield_to_ego: true
       stop_at_stop_sign: true
   - agent_id: 332
-    name: yield
-    parameters:
-      yield_to_ego: true
+    name: yield to ego
+    parameters: {}
 source:
   env_q:
   - Can you describe the type of intersection present in the current driving scenario?

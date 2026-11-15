@@ -2,8 +2,9 @@
 WOMD scenario cdcf19e4ba545190
 Auto-generated from pipeline YAML (scenario cdcf19e4ba545190). Assumptions:
 ego distance 23.1 m from the intersection (from front/side numbers); ego lane missing: assumed
-outside; car 300 distance clamped to 45 m; car 300 maneuver missing: assumed straight; car
-308 maneuver missing: assumed straight; car 332 maneuver missing: assumed straight.
+outside; car 300 maneuver missing: assumed straight; car 308 maneuver missing: assumed straight;
+car 332 distance clamped to 45 m; car 332 maneuver missing: assumed straight; ignored yield
+None -> None: yielding or priority agent is empty in the YAML.
 """
 
 ## MAP AND MODEL
@@ -16,8 +17,8 @@ from scenic_lib.behaviors import *
 ## LOCATION
 intersection = list(filter(lambda i: i.is4Way, network.intersections))[10]
 ego_approach_lane = intersection.incomingLanes[1]
-adversary1_approach_lane = intersection.incomingLanes[0]
-adversary2_approach_lane = intersection.incomingLanes[2]
+adversary1_approach_lane = intersection.incomingLanes[2]
+adversary2_approach_lane = intersection.incomingLanes[0]
 adversary3_approach_lane = intersection.incomingLanes[2]
 
 ## TRAJECTORIES
@@ -39,27 +40,28 @@ adversary3_trajectory = [adversary3_approach_lane, adversary3_maneuver.connectin
 
 ## SPAWN POINTS
 ego_spawn = OrientedPoint following roadDirection from ego_approach_lane.centerline[-1] for -23.1
-adversary1_spawn = OrientedPoint following roadDirection from adversary1_approach_lane.centerline[-1] for -22.2
-adversary2_spawn = OrientedPoint following roadDirection from adversary2_approach_lane.centerline[-1] for -25.1
+adversary1_spawn = OrientedPoint following roadDirection from adversary1_approach_lane.centerline[-1] for -5.1
+adversary2_spawn = OrientedPoint following roadDirection from adversary2_approach_lane.centerline[-1] for -27.8
 adversary3_spawn = OrientedPoint following roadDirection from adversary3_approach_lane.centerline[-1] for -45
 
 ## SCENARIO
 EGO_TARGET_SPEED = 3
-ADVERSARY1_TARGET_SPEED = 1
-ADVERSARY2_TARGET_SPEED = 12
-ADVERSARY3_TARGET_SPEED = 9
+ADVERSARY1_TARGET_SPEED = 9
+ADVERSARY2_TARGET_SPEED = 1
+ADVERSARY3_TARGET_SPEED = 12
+EGO_DISTANCE = 23.1
 
 adversary1 = Car at adversary1_spawn,
     with blueprint 'vehicle.lincoln.mkz_2017',
-    with behavior YieldToAny(adversary1_trajectory, ADVERSARY1_TARGET_SPEED, [], intersection, yield_to_ego=True)
+    with behavior FollowTrajectory(adversary1_trajectory, ADVERSARY1_TARGET_SPEED)
 
 adversary2 = Car at adversary2_spawn,
     with blueprint 'vehicle.lincoln.mkz_2017',
-    with behavior YieldToAny(adversary2_trajectory, ADVERSARY2_TARGET_SPEED, [], intersection, yield_to_ego=True)
+    with behavior YieldToEgo(adversary2_trajectory, ADVERSARY2_TARGET_SPEED, ego_spawn, EGO_DISTANCE, intersection)
 
 adversary3 = Car at adversary3_spawn,
     with blueprint 'vehicle.lincoln.mkz_2017',
-    with behavior FollowTrajectory(adversary3_trajectory, ADVERSARY3_TARGET_SPEED)
+    with behavior YieldToEgo(adversary3_trajectory, ADVERSARY3_TARGET_SPEED, ego_spawn, EGO_DISTANCE, intersection)
 
 ego = Car at ego_spawn,
     with blueprint 'vehicle.lincoln.mkz_2017',

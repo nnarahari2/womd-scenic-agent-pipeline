@@ -1,0 +1,290 @@
+scenario:
+  sid: 260f58b6316d6d0d
+  ego_id: 782
+  current_time: 1.0
+  future_time: 3.0
+  related_agent_ids:
+  - 203
+  - 782
+  - 188
+  - 202
+  related_qa_ids:
+  - 0
+  - 1
+  - 2
+  - 3
+environment:
+  intersection_type: 4 way intersection
+  lane_count: null
+  road_lane_description: null
+  traffic_controls:
+    traffic_light:
+      present: null
+      state: null
+      distance_m: null
+    stop_sign:
+      present: null
+  road_features:
+    crosswalk:
+      present: null
+      distance_m: null
+    speed_bump:
+      present: null
+      distance_m: null
+  intersection_center:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+ego:
+  id: 782
+  speed_mps: 3
+  motion: decelerating
+  maneuver: turning right
+  lane:
+    description: null
+    index_from_left: null
+    index_from_right: null
+  intersection_state: null
+  position_relative_to_intersection:
+    front_m: 18
+    behind_m: null
+    left_m: null
+    right_m: 4
+    distance_m: null
+  heading:
+    relative_to_intersection: null
+  traffic_controls:
+    traffic_light:
+      present: null
+      state: null
+    stop_sign:
+      present: null
+    crosswalk:
+      present: null
+      distance_m: null
+    speed_bump:
+      present: null
+      distance_m: null
+  future_action: null
+surrounding_agents:
+- agent_number: 0
+  id: 203
+  type: vehicle
+  speed_mps: 3
+  motion: constant_speed
+  maneuver: null
+  lane:
+    description: null
+    index_from_left: null
+    index_from_right: null
+    relationship_to_ego_lane: null
+  intersection_state: inside
+  position_relative_to_ego:
+    front_m: null
+    behind_m: 2
+    left_m: null
+    right_m: 10
+    distance_m: null
+  position_relative_to_intersection:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+    distance_m: null
+    side: null
+  heading:
+    relative_to_intersection: null
+    relative_to_ego: null
+  traffic_controls:
+    traffic_light:
+      present: null
+      state: null
+      distance_m: null
+    stop_sign:
+      present: null
+  road_features:
+    crosswalk:
+      present: null
+      distance_m: null
+    speed_bump:
+      present: null
+      distance_m: null
+- agent_number: 2
+  id: 188
+  type: vehicle
+  speed_mps: null
+  motion: stationary
+  maneuver: null
+  lane:
+    description: null
+    index_from_left: null
+    index_from_right: null
+    relationship_to_ego_lane: null
+  intersection_state: inside
+  position_relative_to_ego:
+    front_m: null
+    behind_m: 14
+    left_m: null
+    right_m: 15
+    distance_m: null
+  position_relative_to_intersection:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+    distance_m: null
+    side: null
+  heading:
+    relative_to_intersection: null
+    relative_to_ego: null
+  traffic_controls:
+    traffic_light:
+      present: null
+      state: null
+      distance_m: null
+    stop_sign:
+      present: null
+  road_features:
+    crosswalk:
+      present: null
+      distance_m: null
+    speed_bump:
+      present: null
+      distance_m: null
+- agent_number: 3
+  id: 202
+  type: vehicle
+  speed_mps: null
+  motion: stationary
+  maneuver: null
+  lane:
+    description: null
+    index_from_left: null
+    index_from_right: null
+    relationship_to_ego_lane: null
+  intersection_state: inside
+  position_relative_to_ego:
+    front_m: null
+    behind_m: 13
+    left_m: null
+    right_m: 18
+    distance_m: null
+  position_relative_to_intersection:
+    front_m: null
+    behind_m: null
+    left_m: null
+    right_m: null
+    distance_m: null
+    side: null
+  heading:
+    relative_to_intersection: null
+    relative_to_ego: null
+  traffic_controls:
+    traffic_light:
+      present: null
+      state: null
+      distance_m: null
+    stop_sign:
+      present: null
+  road_features:
+    crosswalk:
+      present: null
+      distance_m: null
+    speed_bump:
+      present: null
+      distance_m: null
+interactions: []
+behaviors:
+  ego:
+    name: continue_decelerating_and_complete_right_turn
+    parameters:
+      motion: decelerating
+      maneuver: right turn
+      destination: exit the intersection
+  surrounding_agents:
+  - agent_id: 203
+    name: no_interaction
+    parameters:
+      reason: different paths after the ego completes its right turn
+  - agent_id: 188
+    name: no_interaction
+    parameters:
+      motion: stationary
+      reason: behind the ego while it departs the intersection
+  - agent_id: 202
+    name: no_interaction
+    parameters:
+      motion: stationary
+      reason: behind the ego while it departs the intersection
+source:
+  env_q:
+  - Can you describe the type of intersection present in the current driving scenario?
+  - In what manner is the ego agent interacting with the intersection?
+  env_a:
+  - The intersection is a 4 way intersection.
+  - It is exiting the intersection.
+  ego_q:
+  - What is the ego agent's current speed?
+  - What is the ego agent's current motion status?
+  - What maneuver is the ego agent currently executing?
+  - Where is the ego agent in relation to the intersection center?
+  ego_a:
+  - Its current speed is 3 m/s.
+  - It is decelerating.
+  - It is turning right.
+  - The intersection center is 18.0 meters behind the ego agent, and is 4.0 meters
+    on the left of the ego agent.
+  sur_q:
+  - 'What type of agent is surrounding agent #0?'
+  - 'How fast is surrounding agent #0 currently moving?'
+  - 'What is the motion status of surrounding agent #0?'
+  - 'Where is surrounding agent #0 in relation to the ego agent?'
+  - 'What is the position of surrounding agent #0 with respect to the intersection?'
+  - 'What type of agent is surrounding agent #2?'
+  - 'Can you tell me the speed of surrounding agent #2?'
+  - 'Where is surrounding agent #2 located in relation to the ego agent?'
+  - 'What is the position of surrounding agent #2 with respect to the intersection?'
+  - 'What type of agent is surrounding agent #3?'
+  - 'What is the current speed of surrounding agent #3?'
+  - 'Where is surrounding agent #3 in relation to the ego agent?'
+  - 'What is the position of surrounding agent #3 with respect to the intersection?'
+  sur_a:
+  - It is a vehicle.
+  - Its current speed is 3 m/s.
+  - It is moving at a constant speed.
+  - It is 10 meters on the right of the ego agent, and is 2 meters behind the ego
+    agent.
+  - It is in the intersection.
+  - It is a vehicle.
+  - It is not moving.
+  - It is 15 meters on the right of the ego agent, and is 14 meters behind the ego
+    agent.
+  - It is in the intersection.
+  - It is a vehicle.
+  - It is not moving.
+  - It is 18 meters on the right of the ego agent, and is 13 meters behind the ego
+    agent.
+  - It is in the intersection.
+  int_q:
+  - 'What interactions are anticipated between the ego agent and surrounding agent
+    #0 as they navigate the intersection?'
+  - 'Considering their current positions and statuses, how will surrounding agent
+    #2 interact with the ego agent?'
+  - 'What kind of interaction will occur between the ego agent and surrounding agent
+    #3?'
+  - What is the ego agent's next move in this driving scenario?
+  int_a:
+  - 'Surrounding agent #0 will have no interaction with the ego agent as they are
+    both in the intersection but will be on different paths after the ego agent completes
+    its right turn.'
+  - 'Surrounding agent #2 will not interact with the ego agent as it is not moving
+    and the ego agent is departing from the intersection.'
+  - 'Surrounding agent #3 will not interact with the ego agent as it is not moving
+    and the ego agent is departing from the intersection.'
+  - 'The ego agent intends to complete its right turn and exit the intersection. Since
+    surrounding agents #2 and #3 are not moving and are positioned behind the ego
+    agent, they will not influence its immediate actions. Surrounding agent #0 is
+    also in the intersection but on a different path, so the ego agent will not need
+    to respond to it either. Therefore, the ego agent will continue to decelerate
+    and complete its right turn to exit the intersection.'

@@ -142,11 +142,11 @@
 | `surrounding_agents[0].agent_number` | 0 |
 | `surrounding_agents[0].id` | 949 |
 | `surrounding_agents[0].type` | vehicle |
-| `surrounding_agents[0].speed_mps` | 0 |
 | `surrounding_agents[0].motion` | stationary |
 | `surrounding_agents[0].position_relative_to_ego.front_m` | 17 |
 | `surrounding_agents[0].position_relative_to_ego.left_m` | 5 |
 | `surrounding_agents[0].position_relative_to_intersection.distance_m` | 10 |
+| `surrounding_agents[0].position_relative_to_intersection.side` | right_of_intersection |
 | `surrounding_agents[1].agent_number` | 2 |
 | `surrounding_agents[1].id` | 947 |
 | `surrounding_agents[1].type` | vehicle |
@@ -166,8 +166,9 @@
 | `surrounding_agents[2].position_relative_to_ego.front_m` | 16 |
 | `surrounding_agents[2].position_relative_to_ego.right_m` | 14 |
 | `surrounding_agents[2].position_relative_to_intersection.distance_m` | 26 |
+| `surrounding_agents[2].position_relative_to_intersection.side` | right_of_intersection |
 
-**Not specified (null), 69 fields:** `surrounding_agents[0].maneuver`, `surrounding_agents[0].lane.description`, `surrounding_agents[0].lane.index_from_left`, `surrounding_agents[0].lane.index_from_right`, `surrounding_agents[0].lane.relationship_to_ego_lane`, `surrounding_agents[0].intersection_state`, `surrounding_agents[0].position_relative_to_ego.behind_m`, `surrounding_agents[0].position_relative_to_ego.right_m`, `surrounding_agents[0].position_relative_to_ego.distance_m`, `surrounding_agents[0].position_relative_to_intersection.front_m`, `surrounding_agents[0].position_relative_to_intersection.behind_m`, `surrounding_agents[0].position_relative_to_intersection.left_m`, `surrounding_agents[0].position_relative_to_intersection.right_m`, `surrounding_agents[0].position_relative_to_intersection.side`, `surrounding_agents[0].heading.relative_to_intersection`, `surrounding_agents[0].heading.relative_to_ego`, `surrounding_agents[0].traffic_controls.traffic_light.present`, `surrounding_agents[0].traffic_controls.traffic_light.state`, `surrounding_agents[0].traffic_controls.traffic_light.distance_m`, `surrounding_agents[0].traffic_controls.stop_sign.present`, `surrounding_agents[0].road_features.crosswalk.present`, `surrounding_agents[0].road_features.crosswalk.distance_m`, `surrounding_agents[0].road_features.speed_bump.present`, `surrounding_agents[0].road_features.speed_bump.distance_m`, `surrounding_agents[1].motion`, `surrounding_agents[1].maneuver`, `surrounding_agents[1].lane.description`, `surrounding_agents[1].lane.index_from_left`, `surrounding_agents[1].lane.index_from_right`, `surrounding_agents[1].lane.relationship_to_ego_lane`, `surrounding_agents[1].position_relative_to_ego.front_m`, `surrounding_agents[1].position_relative_to_ego.left_m`, `surrounding_agents[1].position_relative_to_ego.distance_m`, `surrounding_agents[1].position_relative_to_intersection.front_m`, `surrounding_agents[1].position_relative_to_intersection.behind_m`, `surrounding_agents[1].position_relative_to_intersection.left_m`, `surrounding_agents[1].position_relative_to_intersection.right_m`, `surrounding_agents[1].heading.relative_to_intersection`, `surrounding_agents[1].heading.relative_to_ego`, `surrounding_agents[1].traffic_controls.traffic_light.present`, `surrounding_agents[1].traffic_controls.traffic_light.state`, `surrounding_agents[1].traffic_controls.traffic_light.distance_m`, `surrounding_agents[1].road_features.crosswalk.present`, `surrounding_agents[1].road_features.crosswalk.distance_m`, `surrounding_agents[1].road_features.speed_bump.present`, `surrounding_agents[1].road_features.speed_bump.distance_m`, `surrounding_agents[2].maneuver`, `surrounding_agents[2].lane.description`, `surrounding_agents[2].lane.index_from_left`, `surrounding_agents[2].lane.index_from_right`, `surrounding_agents[2].lane.relationship_to_ego_lane`, `surrounding_agents[2].position_relative_to_ego.behind_m`, `surrounding_agents[2].position_relative_to_ego.left_m`, `surrounding_agents[2].position_relative_to_ego.distance_m`, `surrounding_agents[2].position_relative_to_intersection.front_m`, `surrounding_agents[2].position_relative_to_intersection.behind_m`, `surrounding_agents[2].position_relative_to_intersection.left_m`, `surrounding_agents[2].position_relative_to_intersection.right_m`, `surrounding_agents[2].position_relative_to_intersection.side`, `surrounding_agents[2].heading.relative_to_intersection`, `surrounding_agents[2].heading.relative_to_ego`, `surrounding_agents[2].traffic_controls.traffic_light.present`, `surrounding_agents[2].traffic_controls.traffic_light.state`, `surrounding_agents[2].traffic_controls.traffic_light.distance_m`, `surrounding_agents[2].traffic_controls.stop_sign.present`, `surrounding_agents[2].road_features.crosswalk.present`, `surrounding_agents[2].road_features.crosswalk.distance_m`, `surrounding_agents[2].road_features.speed_bump.present`, `surrounding_agents[2].road_features.speed_bump.distance_m`
+**Not specified (null), 68 fields:** `surrounding_agents[0].speed_mps`, `surrounding_agents[0].maneuver`, `surrounding_agents[0].lane.description`, `surrounding_agents[0].lane.index_from_left`, `surrounding_agents[0].lane.index_from_right`, `surrounding_agents[0].lane.relationship_to_ego_lane`, `surrounding_agents[0].intersection_state`, `surrounding_agents[0].position_relative_to_ego.behind_m`, `surrounding_agents[0].position_relative_to_ego.right_m`, `surrounding_agents[0].position_relative_to_ego.distance_m`, `surrounding_agents[0].position_relative_to_intersection.front_m`, `surrounding_agents[0].position_relative_to_intersection.behind_m`, `surrounding_agents[0].position_relative_to_intersection.left_m`, `surrounding_agents[0].position_relative_to_intersection.right_m`, `surrounding_agents[0].heading.relative_to_intersection`, `surrounding_agents[0].heading.relative_to_ego`, `surrounding_agents[0].traffic_controls.traffic_light.present`, `surrounding_agents[0].traffic_controls.traffic_light.state`, `surrounding_agents[0].traffic_controls.traffic_light.distance_m`, `surrounding_agents[0].traffic_controls.stop_sign.present`, `surrounding_agents[0].road_features.crosswalk.present`, `surrounding_agents[0].road_features.crosswalk.distance_m`, `surrounding_agents[0].road_features.speed_bump.present`, `surrounding_agents[0].road_features.speed_bump.distance_m`, `surrounding_agents[1].motion`, `surrounding_agents[1].maneuver`, `surrounding_agents[1].lane.description`, `surrounding_agents[1].lane.index_from_left`, `surrounding_agents[1].lane.index_from_right`, `surrounding_agents[1].lane.relationship_to_ego_lane`, `surrounding_agents[1].position_relative_to_ego.front_m`, `surrounding_agents[1].position_relative_to_ego.left_m`, `surrounding_agents[1].position_relative_to_ego.distance_m`, `surrounding_agents[1].position_relative_to_intersection.front_m`, `surrounding_agents[1].position_relative_to_intersection.behind_m`, `surrounding_agents[1].position_relative_to_intersection.left_m`, `surrounding_agents[1].position_relative_to_intersection.right_m`, `surrounding_agents[1].heading.relative_to_intersection`, `surrounding_agents[1].heading.relative_to_ego`, `surrounding_agents[1].traffic_controls.traffic_light.present`, `surrounding_agents[1].traffic_controls.traffic_light.state`, `surrounding_agents[1].traffic_controls.traffic_light.distance_m`, `surrounding_agents[1].road_features.crosswalk.present`, `surrounding_agents[1].road_features.crosswalk.distance_m`, `surrounding_agents[1].road_features.speed_bump.present`, `surrounding_agents[1].road_features.speed_bump.distance_m`, `surrounding_agents[2].maneuver`, `surrounding_agents[2].lane.description`, `surrounding_agents[2].lane.index_from_left`, `surrounding_agents[2].lane.index_from_right`, `surrounding_agents[2].lane.relationship_to_ego_lane`, `surrounding_agents[2].position_relative_to_ego.behind_m`, `surrounding_agents[2].position_relative_to_ego.left_m`, `surrounding_agents[2].position_relative_to_ego.distance_m`, `surrounding_agents[2].position_relative_to_intersection.front_m`, `surrounding_agents[2].position_relative_to_intersection.behind_m`, `surrounding_agents[2].position_relative_to_intersection.left_m`, `surrounding_agents[2].position_relative_to_intersection.right_m`, `surrounding_agents[2].heading.relative_to_intersection`, `surrounding_agents[2].heading.relative_to_ego`, `surrounding_agents[2].traffic_controls.traffic_light.present`, `surrounding_agents[2].traffic_controls.traffic_light.state`, `surrounding_agents[2].traffic_controls.traffic_light.distance_m`, `surrounding_agents[2].traffic_controls.stop_sign.present`, `surrounding_agents[2].road_features.crosswalk.present`, `surrounding_agents[2].road_features.crosswalk.distance_m`, `surrounding_agents[2].road_features.speed_bump.present`, `surrounding_agents[2].road_features.speed_bump.distance_m`
 
 ## Agent 4 - Interactions and behaviors
 
@@ -197,30 +198,29 @@
 | `interactions[0].type` | yielding |
 | `interactions[0].yielding_agent` | 949 |
 | `interactions[0].priority_agent` | 3366 |
-| `interactions[0].ego_action` | Continue accelerating to complete the right turn and exit the intersection; does not need to yield. |
-| `interactions[0].surrounding_action` | Yield to the ego; the vehicle is not moving. |
+| `interactions[0].ego_action` | complete right turn and exit the intersection while continuing to accelerate |
+| `interactions[0].surrounding_action` | yield to the ego; stationary |
 | `interactions[1].surrounding_agent_id` | 947 |
 | `interactions[1].type` | yielding |
 | `interactions[1].yielding_agent` | 947 |
 | `interactions[1].priority_agent` | 3366 |
-| `interactions[1].ego_action` | Continue accelerating to complete the right turn and exit the intersection; does not need to yield. |
-| `interactions[1].surrounding_action` | Yield to the ego while approaching a stop sign. |
+| `interactions[1].ego_action` | complete right turn and exit the intersection while continuing to accelerate |
+| `interactions[1].surrounding_action` | yield to the ego while approaching a stop sign |
 | `interactions[2].surrounding_agent_id` | 960 |
 | `interactions[2].type` | no_interaction |
-| `interactions[2].ego_action` | Complete the right turn and exit the intersection; agent #3 does not influence the ego's movement. |
-| `interactions[2].surrounding_action` | Depart the intersection. |
+| `interactions[2].ego_action` | complete right turn and exit the intersection; agent 960 does not influence the ego's movement |
+| `interactions[2].surrounding_action` | depart the intersection |
 | `interactions[2].collision_risk` | false |
 | `behaviors.ego.name` | complete_right_turn_and_exit_intersection |
-| `behaviors.ego.parameters.action` | continue accelerating |
-| `behaviors.ego.parameters.yielding` | false |
+| `behaviors.ego.parameters.acceleration` | continue |
 | `behaviors.surrounding_agents[0].agent_id` | 949 |
 | `behaviors.surrounding_agents[0].name` | yield |
-| `behaviors.surrounding_agents[0].parameters.reason` | stationary while the ego is already in the intersection |
+| `behaviors.surrounding_agents[0].parameters.motion` | stationary |
 | `behaviors.surrounding_agents[1].agent_id` | 947 |
 | `behaviors.surrounding_agents[1].name` | yield |
-| `behaviors.surrounding_agents[1].parameters.reason` | approaching a stop sign while the ego is already in the intersection |
+| `behaviors.surrounding_agents[1].parameters.context` | approaching_stop_sign |
 | `behaviors.surrounding_agents[2].agent_id` | 960 |
 | `behaviors.surrounding_agents[2].name` | depart_intersection |
-| `behaviors.surrounding_agents[2].parameters.interaction_with_ego` | none |
+| `behaviors.surrounding_agents[2].parameters` | {} |
 
 **Not specified (null), 10 fields:** `interactions[0].leader_agent`, `interactions[0].follower_agent`, `interactions[0].collision_risk`, `interactions[1].leader_agent`, `interactions[1].follower_agent`, `interactions[1].collision_risk`, `interactions[2].yielding_agent`, `interactions[2].priority_agent`, `interactions[2].leader_agent`, `interactions[2].follower_agent`

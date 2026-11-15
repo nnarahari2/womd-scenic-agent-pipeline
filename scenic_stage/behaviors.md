@@ -8,7 +8,7 @@ These definitions are authoritative. Every behavior name in `schema.md` maps to 
 |---|---|---|
 | `BRAKE_DECEL` | 4 m/s² | Nominal deceleration for all braking |
 | `STOP_BUFFER` | 2 m | Distance before intersection boundary where vehicle stops when yielding |
-| `CLEARED_MARGIN` | 1 m | Rear of other vehicle must be this far past intersection boundary to count as "cleared" |
+| `CLEARED_MARGIN` | 15 m | The other vehicle must have driven this far past the intersection boundary (measured as distance travelled from its own spawn point) to count as "cleared" |
 | `RESUME_ACCEL` | 2 m/s² | Acceleration back to target_speed after a yield |
 
 Changing these constants changes behavior globally. This is intentional.
@@ -27,37 +27,36 @@ Drive the agent's specified intent at `target_speed` using Scenic's built-in tra
 
 ## `yield_to <agent_id>`
 
-The agent yields right-of-way to `<agent_id>` at the intersection.
+The agent yields right-of-way to `<agent_id>` at the intersection. Implemented as `YieldTo` (the other agent is an adversary) or `YieldToEgo` (an adversary yields to the ego).
 
 **Sequence:**
 1. Drive `follow_trajectory` while distance to intersection boundary > `STOP_BUFFER`.
-2. When front of vehicle is `STOP_BUFFER` meters from intersection boundary: brake at `BRAKE_DECEL` until fully stopped.
-3. Hold stop (throttle=0, brake engaged) until `<agent_id>` has fully cleared the intersection.
-   - "Fully cleared" = rear of `<agent_id>` is more than `CLEARED_MARGIN` meters past the intersection boundary on its exit side.
-4. Resume trajectory, accelerating at `RESUME_ACCEL` back to `target_speed`.
+2. When the vehicle is `STOP_BUFFER` meters from the intersection boundary (or already inside it): brake until fully stopped.
+3. Hold stop (throttle=0, brake engaged) until `<agent_id>` has driven more than `distance_from_intersection + CLEARED_MARGIN` meters from ITS OWN spawn point.
+   - This works even when `<agent_id>` has not reached the intersection yet, and for right turns that never enter the middle of the intersection.
+4. Resume trajectory at `target_speed`.
+
+**Arguments:**
+- `YieldTo(trajectory, target_speed, other, other_spawn, other_distance_to_intersection, intersection)`.
+- `YieldToEgo(trajectory, target_speed, ego_spawn, ego_distance_to_intersection, intersection)`. The ego is declared last and cannot be passed in, so the behavior reads the global `ego` object.
 
 **Notes:**
-- If `<agent_id>` never enters the intersection (e.g., stopped agent), the yielding agent will wait indefinitely until scenario termination.
-- The yielding agent ignores everything except `<agent_id>` for the purpose of this behavior. To yield to several agents, use the multi-agent form below.
+- If `<agent_id>` never moves (a stopped agent), the yielding agent waits until scenario termination.
+- The yielding agent ignores everything except `<agent_id>`. To yield to several agents, use the multi-agent form below.
 
 ---
 
 ## `yield_to <agent_id>, <agent_id>[, ...]`  (multi-agent form)
 
-> Added after the verified v1 set. Implemented as `YieldToAny` in `scenic_lib/behaviors.scenic`. Needs its own CARLA verification; `yield_to <agent_id>` with a single agent still uses the verified `YieldTo`.
+> Implemented as `YieldToAny` in `scenic_lib/behaviors.scenic`. Needs its own CARLA verification; single-agent `yield_to` uses the verified `YieldTo` / `YieldToEgo`.
 
-Same sequence as `yield_to`, but the agent holds its stop until NONE of the listed agents is in or at the intersection.
+Same sequence as `yield_to`, but the agent holds its stop until EVERY listed agent has driven more than its own `distance_from_intersection + CLEARED_MARGIN` meters from its spawn point.
 
-**Sequence:**
-1. Drive `follow_trajectory` while distance to intersection boundary > `STOP_BUFFER`.
-2. At `STOP_BUFFER` meters from the intersection boundary: brake at `BRAKE_DECEL` until fully stopped.
-3. Hold stop while ANY listed agent is within `CLEARED_MARGIN` of the intersection (the same test `yield_to` uses, applied to every listed agent).
-4. Resume trajectory, accelerating back to `target_speed`.
+**Arguments:** `YieldToAny(trajectory, target_speed, others, other_spawns, other_distances, intersection, yield_to_ego=False, ego_spawn=None, ego_distance_to_intersection=0)`. The three lists are in the same order and hold only non-ego cars. With `yield_to_ego=True` the ego is added, using `ego_spawn` and `ego_distance_to_intersection`.
 
 **Notes:**
-- A non-ego agent can yield to `ego` by listing `ego` (for example `yield_to ego` or `yield_to ego, adversary1`). The translator passes `yield_to_ego=True` for this, because the ego is declared last and cannot be named when the adversary is built.
 - A listed adversary must have a LOWER number than the yielding adversary (`adversary2` may yield to `adversary1`, not the reverse), because cars are declared in order.
-- `yield_to ego` is the only supported way for an adversary to refer to the ego. `brake_when_distance_to ego`, `accelerate_to ... ego` and similar are not supported for adversaries.
+- `yield_to ego` (alone or in a list) is the only supported way for an adversary to refer to the ego.
 
 ---
 

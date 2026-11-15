@@ -1,8 +1,10 @@
 title: WOMD scenario acb03d5c429dbe44
 description: 'Auto-generated from pipeline YAML (scenario acb03d5c429dbe44). Assumptions:
   ego distance missing: used default 15 m; ego lane missing: assumed outside; car 22 maneuver
-  missing: assumed straight; car 25 maneuver missing: assumed straight; car 14 maneuver missing:
-  assumed straight; car 14 moved to 30 m to keep 8 m from other cars in its lane.'
+  missing: assumed straight; car 25 is stationary in the YAML: speed set to 0 m/s; car 25
+  maneuver missing: assumed straight; car 14 is stationary in the YAML: speed set to 0 m/s;
+  car 14 maneuver missing: assumed straight; car 14 moved to 30 m to keep 8 m from other cars
+  in its lane.'
 location:
   map: Town05
   site: PRIMARY_4WAY

@@ -12,7 +12,7 @@ scenario:
   - 1
   - 2
 environment:
-  intersection_type: 4-way
+  intersection_type: 4 way
   lane_count: null
   road_lane_description: null
   traffic_controls:
@@ -38,7 +38,7 @@ ego:
   id: 1478
   speed_mps: 15
   motion: accelerating
-  maneuver: turning_left
+  maneuver: turning left
   lane:
     description: null
     index_from_left: null
@@ -51,7 +51,7 @@ ego:
     right_m: 1.0
     distance_m: null
   heading:
-    relative_to_intersection: turning_left
+    relative_to_intersection: turning left
   traffic_controls:
     traffic_light:
       present: true
@@ -103,7 +103,7 @@ surrounding_agents:
       present: null
   road_features:
     crosswalk:
-      present: null
+      present: true
       distance_m: null
     speed_bump:
       present: null
@@ -132,7 +132,7 @@ surrounding_agents:
     left_m: null
     right_m: null
     distance_m: null
-    side: null
+    side: left_of_intersection
   heading:
     relative_to_intersection: null
     relative_to_ego: null
@@ -145,7 +145,7 @@ surrounding_agents:
       present: null
   road_features:
     crosswalk:
-      present: null
+      present: true
       distance_m: null
     speed_bump:
       present: null
@@ -158,8 +158,7 @@ interactions:
   leader_agent: null
   follower_agent: null
   ego_action: continue exiting the intersection
-  surrounding_action: yield to the ego; the Q&A also describes this agent as stationary
-    due to the red light
+  surrounding_action: yield to the ego
   collision_risk: null
 - surrounding_agent_id: 1457
   type: yielding
@@ -168,30 +167,24 @@ interactions:
   leader_agent: null
   follower_agent: null
   ego_action: continue exiting the intersection
-  surrounding_action: yield to the ego; remain stationary due to the red light
+  surrounding_action: yield to the ego
   collision_risk: null
 behaviors:
   ego:
     name: continue exiting the intersection
     parameters:
       traffic_light: red
-      maneuver: turning_left
-      motion: accelerating
+      response_to_surrounding_agents: not needed
   surrounding_agents:
   - agent_id: 1458
     name: yield to the ego
     parameters:
       reason: red traffic light
-      q_and_a_stated_motion: stationary
-      extracted_motion: accelerating
-      extracted_speed_mps: 4
   - agent_id: 1457
     name: yield to the ego
     parameters:
       reason: red traffic light
-      q_and_a_stated_motion: stationary
-      extracted_motion: stationary
-      extracted_speed_mps: 0
+      motion: stationary
 source:
   env_q:
   - Can you describe the type of intersection present in the current driving scenario?

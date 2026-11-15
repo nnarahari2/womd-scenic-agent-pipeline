@@ -71,7 +71,7 @@ surrounding_agents:
 - agent_number: 0
   id: 949
   type: vehicle
-  speed_mps: 0
+  speed_mps: null
   motion: stationary
   maneuver: null
   lane:
@@ -92,7 +92,7 @@ surrounding_agents:
     left_m: null
     right_m: null
     distance_m: 10
-    side: null
+    side: right_of_intersection
   heading:
     relative_to_intersection: null
     relative_to_ego: null
@@ -176,7 +176,7 @@ surrounding_agents:
     left_m: null
     right_m: null
     distance_m: 26
-    side: null
+    side: right_of_intersection
   heading:
     relative_to_intersection: null
     relative_to_ego: null
@@ -201,9 +201,8 @@ interactions:
   priority_agent: 3366
   leader_agent: null
   follower_agent: null
-  ego_action: Continue accelerating to complete the right turn and exit the intersection;
-    does not need to yield.
-  surrounding_action: Yield to the ego; the vehicle is not moving.
+  ego_action: complete right turn and exit the intersection while continuing to accelerate
+  surrounding_action: yield to the ego; stationary
   collision_risk: null
 - surrounding_agent_id: 947
   type: yielding
@@ -211,9 +210,8 @@ interactions:
   priority_agent: 3366
   leader_agent: null
   follower_agent: null
-  ego_action: Continue accelerating to complete the right turn and exit the intersection;
-    does not need to yield.
-  surrounding_action: Yield to the ego while approaching a stop sign.
+  ego_action: complete right turn and exit the intersection while continuing to accelerate
+  surrounding_action: yield to the ego while approaching a stop sign
   collision_risk: null
 - surrounding_agent_id: 960
   type: no_interaction
@@ -221,29 +219,27 @@ interactions:
   priority_agent: null
   leader_agent: null
   follower_agent: null
-  ego_action: 'Complete the right turn and exit the intersection; agent #3 does not
-    influence the ego''s movement.'
-  surrounding_action: Depart the intersection.
+  ego_action: complete right turn and exit the intersection; agent 960 does not influence
+    the ego's movement
+  surrounding_action: depart the intersection
   collision_risk: false
 behaviors:
   ego:
     name: complete_right_turn_and_exit_intersection
     parameters:
-      action: continue accelerating
-      yielding: false
+      acceleration: continue
   surrounding_agents:
   - agent_id: 949
     name: yield
     parameters:
-      reason: stationary while the ego is already in the intersection
+      motion: stationary
   - agent_id: 947
     name: yield
     parameters:
-      reason: approaching a stop sign while the ego is already in the intersection
+      context: approaching_stop_sign
   - agent_id: 960
     name: depart_intersection
-    parameters:
-      interaction_with_ego: none
+    parameters: {}
 source:
   env_q:
   - Can you describe the type of intersection present in the current driving scenario?

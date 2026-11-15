@@ -12,7 +12,7 @@ from scenic_lib.behaviors import *
 
 ## LOCATION
 intersection = list(filter(lambda i: i.is4Way, network.intersections))[10]
-ego_approach_lane = intersection.incomingLanes[0]
+ego_approach_lane = intersection.incomingLanes[1]
 adversary1_approach_lane = intersection.incomingLanes[6]
 
 ## TRAJECTORIES
@@ -31,10 +31,11 @@ adversary1_spawn = OrientedPoint following roadDirection from adversary1_approac
 ## SCENARIO
 EGO_TARGET_SPEED = 17
 ADVERSARY1_TARGET_SPEED = 8
+EGO_DISTANCE = 5.1
 
 adversary1 = Car at adversary1_spawn,
    with blueprint 'vehicle.lincoln.mkz_2017',
-   with behavior YieldToAny(adversary1_trajectory, ADVERSARY1_TARGET_SPEED, [], intersection, yield_to_ego=True)
+   with behavior YieldToEgo(adversary1_trajectory, ADVERSARY1_TARGET_SPEED, ego_spawn, EGO_DISTANCE, intersection)
 
 ego = Car at ego_spawn,
    with blueprint 'vehicle.lincoln.mkz_2017',

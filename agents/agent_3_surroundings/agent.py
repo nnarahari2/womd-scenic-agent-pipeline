@@ -108,6 +108,8 @@ ALLOWED_VALUES = {
     "position_relative_to_intersection.side": {
         "same_side_as_ego",
         "opposite_side",
+        "left_of_intersection",
+        "right_of_intersection",
     },
     "heading.relative_to_intersection": {
         "toward",
