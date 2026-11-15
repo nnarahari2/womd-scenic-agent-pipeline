@@ -2,8 +2,9 @@ title: WOMD scenario cdcf19e4ba545190
 description: 'Auto-generated from pipeline YAML (scenario cdcf19e4ba545190). Assumptions:
   ego distance 23.1 m from the intersection (from front/side numbers); ego lane missing: assumed
   outside; car 300 maneuver missing: assumed straight; car 308 maneuver missing: assumed straight;
-  car 332 distance clamped to 45 m; car 332 maneuver missing: assumed straight; ignored yield
-  None -> None: yielding or priority agent is empty in the YAML.'
+  car 332 distance clamped to 45 m; car 332 maneuver missing: assumed straight; car 332 is
+  behind a slower car in its lane: speed lowered from 12 to 9 m/s so it does not run into
+  it; ignored yield None -> None: yielding or priority agent is empty in the YAML.'
 location:
   map: Town05
   site: PRIMARY_4WAY
@@ -40,8 +41,8 @@ agents:
     approach: east
     lane: inside
     distance_from_intersection: 45
-  initial_speed: 12
-  target_speed: 12
+  initial_speed: 9
+  target_speed: 9
   intent: straight
   vehicle_model: vehicle.lincoln.mkz_2017
 interaction:

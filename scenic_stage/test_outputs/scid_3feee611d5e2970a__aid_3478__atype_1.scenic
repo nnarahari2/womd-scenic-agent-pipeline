@@ -1,6 +1,11 @@
 """
 WOMD scenario 3feee611d5e2970a
-Auto-generated from pipeline YAML (scenario 3feee611d5e2970a). Assumptions: ego distance missing: used default 15 m; ego lane missing: assumed inside (the lane that allows a left turn); car 1197 maneuver missing: assumed straight; car 1199 maneuver missing: assumed straight; adversary2 queues behind another yielding car in its lane: stops 10 m before the intersection instead of 2 m.
+Auto-generated from pipeline YAML (scenario 3feee611d5e2970a). Assumptions:
+ego distance missing: used default 15 m; ego lane missing: assumed inside (the lane that
+allows a left turn); car 1197 maneuver missing: assumed straight; car 1199 maneuver missing:
+assumed straight; car 1199 is behind a slower car in its lane: speed lowered from 8 to 2
+m/s so it does not run into it; adversary2 queues behind another yielding car in its lane:
+stops 10 m before the intersection instead of 2 m.
 """
 
 ## MAP AND MODEL
@@ -37,7 +42,7 @@ adversary2_spawn = OrientedPoint following roadDirection from adversary2_approac
 ## SCENARIO
 EGO_TARGET_SPEED = 11
 ADVERSARY1_TARGET_SPEED = 2
-ADVERSARY2_TARGET_SPEED = 8
+ADVERSARY2_TARGET_SPEED = 2
 EGO_DISTANCE = 15
 
 adversary1 = Car at adversary1_spawn,

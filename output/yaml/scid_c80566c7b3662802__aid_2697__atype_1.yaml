@@ -14,7 +14,7 @@ scenario:
   - 1
   - 2
 environment:
-  intersection_type: 4-way intersection
+  intersection_type: 4 way intersection
   lane_count: null
   road_lane_description: null
   traffic_controls:
@@ -40,12 +40,12 @@ ego:
   id: 2697
   speed_mps: 7
   motion: decelerating
-  maneuver: straight
+  maneuver: going straight
   lane:
     description: null
     index_from_left: null
     index_from_right: null
-  intersection_state: inside
+  intersection_state: in the intersection
   position_relative_to_intersection:
     front_m: null
     behind_m: null

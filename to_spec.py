@@ -348,6 +348,41 @@ def space_out(ego, cars, notes):
         taken.append(car["distance"])
 
 
+def limit_to_car_ahead(cars, notes):
+    """Keep a car from driving into the car ahead of it in the same approach+lane.
+
+    The yield behaviors have no car-following: every car just drives its own
+    trajectory at its own target speed. So, for cars in the same lane (closest to
+    the junction first):
+      - behind a STATIONARY car: the car is made stationary too, since it would
+        otherwise drive straight into it;
+      - behind a slower MOVING car: its speed is lowered to that car's speed.
+    """
+    groups = {}
+    for car in cars:
+        groups.setdefault((car["approach"], car["lane"]), []).append(car)
+    for group in groups.values():
+        lead_speed = None
+        blocked = False
+        for car in sorted(group, key=lambda c: c["distance"]):
+            if blocked and car["speed"] >= 1.0:
+                notes.append(
+                    f"car {car['src_id']} is behind a stationary car in its lane: made stationary "
+                    f"(speed {clean(car['speed'])} -> 0 m/s) so it does not drive into it"
+                )
+                car["speed"] = 0.0
+            elif lead_speed is not None and car["speed"] > lead_speed:
+                notes.append(
+                    f"car {car['src_id']} is behind a slower car in its lane: speed lowered from "
+                    f"{clean(car['speed'])} to {clean(lead_speed)} m/s so it does not run into it"
+                )
+                car["speed"] = lead_speed
+            if car["speed"] < 1.0:
+                blocked = True
+            else:
+                lead_speed = car["speed"] if lead_speed is None else min(lead_speed, car["speed"])
+
+
 def yield_relations(data, ego_id, kept_ids, notes):
     """{agent_id: [ids it yields to]} using only ego and kept cars."""
     valid = {str(ego_id)} | {str(k) for k in kept_ids}
@@ -401,8 +436,9 @@ def queue_buffers(agents, behaviors):
     for each yielding car ahead of it.
     """
     out = {}
+    stationary = {a["id"]: (a.get("target_speed") or 0) < 1.0 for a in agents}
     for a in agents:
-        if not behaviors.get(a["id"], "").startswith("yield_to"):
+        if not behaviors.get(a["id"], "").startswith("yield_to") or stationary.get(a["id"]):
             continue
         key = (a["spawn"]["approach"], a["spawn"]["lane"])
         ahead = [
@@ -411,6 +447,7 @@ def queue_buffers(agents, behaviors):
             and (b["spawn"]["approach"], b["spawn"]["lane"]) == key
             and b["spawn"]["distance_from_intersection"] < a["spawn"]["distance_from_intersection"]
             and behaviors.get(b["id"], "").startswith("yield_to")
+            and not stationary.get(b["id"])
         ]
         if ahead:
             out[a["id"]] = clean(STOP_BUFFER + QUEUE_GAP * len(ahead))
@@ -426,6 +463,7 @@ def convert(data):
     ego = ego_spawn(data, notes)
     cars = build_agents(data, ego, notes)
     space_out(ego, cars, notes)
+    limit_to_car_ahead(cars, notes)
 
     ego_id = get(data, "ego", "id")
     relations = yield_relations(data, ego_id, [c["src_id"] for c in cars], notes)

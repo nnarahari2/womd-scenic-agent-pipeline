@@ -1,10 +1,11 @@
 """
 WOMD scenario cdcf19e4ba545190
 Auto-generated from pipeline YAML (scenario cdcf19e4ba545190). Assumptions:
-ego distance 23.1 m from the intersection (from front/side numbers); ego lane missing: assumed
-outside; car 300 maneuver missing: assumed straight; car 308 maneuver missing: assumed straight;
-car 332 distance clamped to 45 m; car 332 maneuver missing: assumed straight; ignored yield
-None -> None: yielding or priority agent is empty in the YAML.
+  ego distance 23.1 m from the intersection (from front/side numbers); ego lane missing: assumed
+  outside; car 300 maneuver missing: assumed straight; car 308 maneuver missing: assumed straight;
+  car 332 distance clamped to 45 m; car 332 maneuver missing: assumed straight; car 332 is
+  behind a slower car in its lane: speed lowered from 12 to 9 m/s so it does not run into
+  it; ignored yield None -> None: yielding or priority agent is empty in the YAML.
 """
 
 ## MAP AND MODEL
@@ -48,7 +49,7 @@ adversary3_spawn = OrientedPoint following roadDirection from adversary3_approac
 EGO_TARGET_SPEED = 3
 ADVERSARY1_TARGET_SPEED = 9
 ADVERSARY2_TARGET_SPEED = 1
-ADVERSARY3_TARGET_SPEED = 12
+ADVERSARY3_TARGET_SPEED = 9
 EGO_DISTANCE = 23.1
 
 adversary1 = Car at adversary1_spawn,

@@ -1,6 +1,8 @@
 """
 WOMD scenario 9fa03268196117ba
-Auto-generated from pipeline YAML (scenario 9fa03268196117ba). Assumptions: ego distance missing: used default 15 m; ego lane missing: assumed outside; car 1 maneuver missing: assumed straight.
+Auto-generated from pipeline YAML (scenario 9fa03268196117ba). Assumptions:
+ego distance missing: used default 15 m; ego lane missing: assumed inside (the lane that
+allows a left turn); car 1 maneuver missing: assumed straight.
 """
 
 ## MAP AND MODEL
@@ -13,7 +15,7 @@ from scenic_lib.behaviors import *
 ## LOCATION
 intersection = list(filter(lambda i: i.is4Way, network.intersections))[10]
 ego_approach_lane = intersection.incomingLanes[0]
-adversary1_approach_lane = intersection.incomingLanes[5]
+adversary1_approach_lane = intersection.incomingLanes[4]
 
 ## TRAJECTORIES
 ego_maneuver = Uniform(*filter(lambda m: m.type is ManeuverType.LEFT_TURN,
