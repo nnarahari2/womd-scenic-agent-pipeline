@@ -1,8 +1,8 @@
 """
 WOMD scenario ef36a770bbdf113a
 Auto-generated from pipeline YAML (scenario ef36a770bbdf113a). Assumptions:
-ego distance missing: used default 15 m; ego lane missing: assumed outside; car 1091 maneuver
-missing: assumed straight.
+ego distance missing: used default 15 m; ego lane missing: assumed inside (the lane that
+allows a left turn); car 1091 maneuver missing: assumed straight.
 """
 
 ## MAP AND MODEL
@@ -14,7 +14,7 @@ from scenic_lib.behaviors import *
 
 ## LOCATION
 intersection = list(filter(lambda i: i.is4Way, network.intersections))[10]
-ego_approach_lane = intersection.incomingLanes[1]
+ego_approach_lane = intersection.incomingLanes[0]
 adversary1_approach_lane = intersection.incomingLanes[4]
 
 ## TRAJECTORIES
@@ -36,12 +36,12 @@ ADVERSARY1_TARGET_SPEED = 12
 EGO_DISTANCE = 15
 
 adversary1 = Car at adversary1_spawn,
-    with blueprint 'vehicle.lincoln.mkz_2017',
-    with behavior YieldToEgo(adversary1_trajectory, ADVERSARY1_TARGET_SPEED, ego_spawn, EGO_DISTANCE, intersection)
+   with blueprint 'vehicle.lincoln.mkz_2017',
+   with behavior YieldToEgo(adversary1_trajectory, ADVERSARY1_TARGET_SPEED, ego_spawn, EGO_DISTANCE, intersection)
 
 ego = Car at ego_spawn,
-    with blueprint 'vehicle.lincoln.mkz_2017',
-    with behavior FollowTrajectory(ego_trajectory, EGO_TARGET_SPEED)
+   with blueprint 'vehicle.lincoln.mkz_2017',
+   with behavior FollowTrajectory(ego_trajectory, EGO_TARGET_SPEED)
 
 ## TERMINATION
 terminate when (distance from ego to ego_spawn) > 30
