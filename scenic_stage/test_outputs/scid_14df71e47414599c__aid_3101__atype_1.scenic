@@ -4,9 +4,9 @@ Auto-generated from pipeline YAML (scenario 14df71e47414599c). Assumptions:
 ego distance 13.6 m from the intersection (from front/side numbers); ego lane missing: assumed
 outside; car 90 maneuver missing: assumed straight; car 100 maneuver missing: assumed straight;
 car 85 maneuver missing: assumed straight; car 100 moved to 21.6 m to keep 8 m from other
-cars in its lane; ignored yield surrounding_agent -> ego: one of the cars is not in the
-scenario; ignored yield surrounding_agent -> ego: one of the cars is not in the scenario;
-ignored yield surrounding_agent -> ego: one of the cars is not in the scenario.
+cars in its lane; yield surrounding_agent -> ego read as car 90 -> car 3101; yield surrounding_agent
+-> ego read as car 100 -> car 3101; yield surrounding_agent -> ego read as car 85 -> car
+3101.
 """
 
 ## MAP AND MODEL
@@ -51,18 +51,19 @@ EGO_TARGET_SPEED = 7
 ADVERSARY1_TARGET_SPEED = 2
 ADVERSARY2_TARGET_SPEED = 1
 ADVERSARY3_TARGET_SPEED = 1
+EGO_DISTANCE = 13.6
 
 adversary1 = Car at adversary1_spawn,
     with blueprint 'vehicle.lincoln.mkz_2017',
-    with behavior FollowTrajectory(adversary1_trajectory, ADVERSARY1_TARGET_SPEED)
+    with behavior YieldToEgo(adversary1_trajectory, ADVERSARY1_TARGET_SPEED, ego_spawn, EGO_DISTANCE, intersection)
 
 adversary2 = Car at adversary2_spawn,
     with blueprint 'vehicle.lincoln.mkz_2017',
-    with behavior FollowTrajectory(adversary2_trajectory, ADVERSARY2_TARGET_SPEED)
+    with behavior YieldToEgo(adversary2_trajectory, ADVERSARY2_TARGET_SPEED, ego_spawn, EGO_DISTANCE, intersection)
 
 adversary3 = Car at adversary3_spawn,
     with blueprint 'vehicle.lincoln.mkz_2017',
-    with behavior FollowTrajectory(adversary3_trajectory, ADVERSARY3_TARGET_SPEED)
+    with behavior YieldToEgo(adversary3_trajectory, ADVERSARY3_TARGET_SPEED, ego_spawn, EGO_DISTANCE, intersection)
 
 ego = Car at ego_spawn,
     with blueprint 'vehicle.lincoln.mkz_2017',

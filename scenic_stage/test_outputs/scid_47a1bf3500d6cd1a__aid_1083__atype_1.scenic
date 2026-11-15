@@ -2,7 +2,7 @@
 WOMD scenario 47a1bf3500d6cd1a
 Auto-generated from pipeline YAML (scenario 47a1bf3500d6cd1a). Assumptions:
 ego distance missing: used default 15 m; ego lane missing: assumed outside; car 217 maneuver
-missing: assumed straight; ignored yield ego -> 217: one of the cars is not in the scenario.
+missing: assumed straight; yield ego -> 217 read as car 1083 -> car 217.
 """
 
 ## MAP AND MODEL
@@ -33,6 +33,7 @@ adversary1_spawn = OrientedPoint following roadDirection from adversary1_approac
 ## SCENARIO
 EGO_TARGET_SPEED = 10
 ADVERSARY1_TARGET_SPEED = 13
+ADVERSARY1_DISTANCE = 22
 
 adversary1 = Car at adversary1_spawn,
     with blueprint 'vehicle.lincoln.mkz_2017',
@@ -40,7 +41,7 @@ adversary1 = Car at adversary1_spawn,
 
 ego = Car at ego_spawn,
     with blueprint 'vehicle.lincoln.mkz_2017',
-    with behavior FollowTrajectory(ego_trajectory, EGO_TARGET_SPEED)
+    with behavior YieldTo(ego_trajectory, EGO_TARGET_SPEED, adversary1, adversary1_spawn, ADVERSARY1_DISTANCE, intersection)
 
 ## TERMINATION
 terminate when (distance from ego to ego_spawn) > 30

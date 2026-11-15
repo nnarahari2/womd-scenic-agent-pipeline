@@ -1,10 +1,10 @@
 title: WOMD scenario 9a2724950eb49dc2
 description: 'Auto-generated from pipeline YAML (scenario 9a2724950eb49dc2). Assumptions:
   ego distance missing: used default 15 m; ego lane missing: assumed outside; car 3 distance
-  missing: used default 15 m; car 3 maneuver missing: assumed straight; car 1 distance missing:
-  used default 15 m; car 1 maneuver missing: assumed straight; car 4 distance missing: used
-  default 15 m; car 4 maneuver missing: assumed straight; car 1 moved to 23 m to keep 8 m
-  from other cars in its lane.'
+  3.2 m (assumed the ego is at the intersection centre); car 3 distance clamped to 4 m; car
+  3 maneuver missing: assumed straight; car 1 distance 13.3 m (assumed the ego is at the intersection
+  centre); car 1 maneuver missing: assumed straight; car 4 distance 29.8 m (assumed the ego
+  is at the intersection centre); car 4 maneuver missing: assumed straight.'
 location:
   map: Town05
   site: PRIMARY_4WAY
@@ -22,7 +22,7 @@ agents:
   spawn:
     approach: south
     lane: inside
-    distance_from_intersection: 15
+    distance_from_intersection: 4
   initial_speed: 15
   target_speed: 15
   intent: straight
@@ -31,7 +31,7 @@ agents:
   spawn:
     approach: south
     lane: inside
-    distance_from_intersection: 23
+    distance_from_intersection: 13.3
   initial_speed: 2
   target_speed: 2
   intent: straight
@@ -40,7 +40,7 @@ agents:
   spawn:
     approach: north
     lane: inside
-    distance_from_intersection: 15
+    distance_from_intersection: 29.8
   initial_speed: 3
   target_speed: 3
   intent: straight

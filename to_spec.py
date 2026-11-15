@@ -30,6 +30,7 @@ Mapping (see the notes the script writes for what it actually did):
 
 import argparse
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -383,6 +384,25 @@ def limit_to_car_ahead(cars, notes):
                 lead_speed = car["speed"] if lead_speed is None else min(lead_speed, car["speed"])
 
 
+def read_agent_id(value, item, data, ego_id):
+    """The agents sometimes write a word instead of a car number in an
+    interaction ("ego", "surrounding_agent", "surrounding agent #2"). Turn
+    those into the real car id. Anything else is returned unchanged."""
+    text = str(value).strip()
+    low = text.lower().replace("_", " ")
+    if low in ("ego", "ego agent", "ego vehicle", "ego car"):
+        return str(ego_id)
+    if low in ("surrounding agent", "surrounding"):
+        sid = item.get("surrounding_agent_id")
+        return str(sid) if sid is not None else text
+    m = re.match(r"^surrounding agent\s*#?\s*(\d+)$", low)
+    if m:
+        for agent in data.get("surrounding_agents") or []:
+            if str(agent.get("agent_number")) == m.group(1) and agent.get("id") is not None:
+                return str(agent["id"])
+    return text
+
+
 def yield_relations(data, ego_id, kept_ids, notes):
     """{agent_id: [ids it yields to]} using only ego and kept cars."""
     valid = {str(ego_id)} | {str(k) for k in kept_ids}
@@ -394,6 +414,11 @@ def yield_relations(data, ego_id, kept_ids, notes):
                 notes.append(f"ignored yield {yielding} -> {priority}: yielding or priority agent is empty in the YAML")
             continue
         y, p = str(yielding), str(priority)
+        y_new = read_agent_id(yielding, item, data, ego_id)
+        p_new = read_agent_id(priority, item, data, ego_id)
+        if (y_new, p_new) != (y, p):
+            notes.append(f"yield {y} -> {p} read as car {y_new} -> car {p_new}")
+            y, p = y_new, p_new
         if y not in valid or p not in valid or y == p:
             notes.append(f"ignored yield {y} -> {p}: one of the cars is not in the scenario")
             continue
@@ -429,11 +454,12 @@ def order_adversaries(cars, relations):
 
 
 def queue_buffers(agents, behaviors):
-    """{agent_name: stop_buffer} for yielding cars queued behind another yielding car.
+    """{agent_name: stop_buffer} for yielding cars that are queued behind another
+    moving yielding car in the same approach+lane.
 
-    Two yielding cars on the same approach+lane would otherwise both stop at the
-    same spot and overlap, so the car further back stops QUEUE_GAP metres earlier
-    for each yielding car ahead of it.
+    Each such car stops QUEUE_GAP metres earlier for every moving yielding car ahead
+    of it, so the cars do not stop on the same spot. Cars that never move (speed
+    below 1 m/s) need no buffer and do not count as a car ahead.
     """
     out = {}
     stationary = {a["id"]: (a.get("target_speed") or 0) < 1.0 for a in agents}

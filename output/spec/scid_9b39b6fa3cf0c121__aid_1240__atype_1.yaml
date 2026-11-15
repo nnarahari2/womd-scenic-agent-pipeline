@@ -1,9 +1,12 @@
 title: WOMD scenario 9b39b6fa3cf0c121
 description: 'Auto-generated from pipeline YAML (scenario 9b39b6fa3cf0c121). Assumptions:
-  ego distance missing: used default 15 m; ego lane missing: assumed outside; car 1154 distance
-  missing: used default 15 m; car 1154 maneuver missing: assumed straight; car 1155 distance
-  missing: used default 15 m; car 1155 maneuver missing: assumed straight; car 1159 distance
-  missing: used default 15 m; car 1159 maneuver missing: assumed straight; car 1154 moved
+  ego distance missing: used default 15 m; ego lane missing: assumed inside (the lane that
+  allows a left turn); car 1154 distance 22 m (assumed the ego is at the intersection centre);
+  car 1154 is stationary in the YAML: speed set to 0 m/s; car 1154 maneuver missing: assumed
+  straight; car 1155 distance 17.9 m (assumed the ego is at the intersection centre); car
+  1155 is stationary in the YAML: speed set to 0 m/s; car 1155 maneuver missing: assumed straight;
+  car 1159 distance 21.1 m (assumed the ego is at the intersection centre); car 1159 is stationary
+  in the YAML: speed set to 0 m/s; car 1159 maneuver missing: assumed straight; car 1154 moved
   to 23 m to keep 8 m from other cars in its lane.'
 location:
   map: Town05
@@ -12,7 +15,7 @@ agents:
 - id: ego
   spawn:
     approach: south
-    lane: outside
+    lane: inside
     distance_from_intersection: 15
   initial_speed: 8
   target_speed: 8
@@ -20,27 +23,27 @@ agents:
   vehicle_model: vehicle.lincoln.mkz_2017
 - id: adversary1
   spawn:
-    approach: south
-    lane: outside
-    distance_from_intersection: 23
+    approach: west
+    lane: inside
+    distance_from_intersection: 17.9
   initial_speed: 0
   target_speed: 0
   intent: straight
   vehicle_model: vehicle.lincoln.mkz_2017
 - id: adversary2
   spawn:
-    approach: west
+    approach: east
     lane: inside
-    distance_from_intersection: 15
+    distance_from_intersection: 21.1
   initial_speed: 0
   target_speed: 0
   intent: straight
   vehicle_model: vehicle.lincoln.mkz_2017
 - id: adversary3
   spawn:
-    approach: east
+    approach: south
     lane: inside
-    distance_from_intersection: 15
+    distance_from_intersection: 23
   initial_speed: 0
   target_speed: 0
   intent: straight
@@ -49,11 +52,11 @@ interaction:
 - agent: ego
   behavior: follow_trajectory
 - agent: adversary1
-  behavior: yield_to ego
+  behavior: follow_trajectory
 - agent: adversary2
   behavior: follow_trajectory
 - agent: adversary3
-  behavior: follow_trajectory
+  behavior: yield_to ego
 termination:
 - distance_traveled: 30
 - time_elapsed: 30

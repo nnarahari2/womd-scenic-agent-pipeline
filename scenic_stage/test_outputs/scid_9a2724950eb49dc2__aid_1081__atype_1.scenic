@@ -2,10 +2,9 @@
 WOMD scenario 9a2724950eb49dc2
 Auto-generated from pipeline YAML (scenario 9a2724950eb49dc2). Assumptions:
 ego distance missing: used default 15 m; ego lane missing: assumed outside; car 3 distance
-missing: used default 15 m; car 3 maneuver missing: assumed straight; car 1 distance missing:
-used default 15 m; car 1 maneuver missing: assumed straight; car 4 distance missing: used
-default 15 m; car 4 maneuver missing: assumed straight; car 1 moved to 23 m to keep 8 m
-from other cars in its lane.
+3.2 m (assumed the ego is at the intersection centre); car 3 distance clamped to 4 m; car
+1 distance 13.3 m (assumed the ego is at the intersection centre); car 1 maneuver missing: assumed straight; car 4 distance 29.8 m (assumed the ego
+is at the intersection centre); car 4 maneuver missing: assumed straight.
 """
 
 ## MAP AND MODEL
@@ -41,15 +40,16 @@ adversary3_trajectory = [adversary3_approach_lane, adversary3_maneuver.connectin
 
 ## SPAWN POINTS
 ego_spawn = OrientedPoint following roadDirection from ego_approach_lane.centerline[-1] for -15
-adversary1_spawn = OrientedPoint following roadDirection from adversary1_approach_lane.centerline[-1] for -15
-adversary2_spawn = OrientedPoint following roadDirection from adversary2_approach_lane.centerline[-1] for -23
-adversary3_spawn = OrientedPoint following roadDirection from adversary3_approach_lane.centerline[-1] for -15
+adversary1_spawn = OrientedPoint following roadDirection from adversary1_approach_lane.centerline[-1] for -4
+adversary2_spawn = OrientedPoint following roadDirection from adversary2_approach_lane.centerline[-1] for -13.3
+adversary3_spawn = OrientedPoint following roadDirection from adversary3_approach_lane.centerline[-1] for -29.8
 
 ## SCENARIO
 EGO_TARGET_SPEED = 16
 ADVERSARY1_TARGET_SPEED = 15
 ADVERSARY2_TARGET_SPEED = 2
 ADVERSARY3_TARGET_SPEED = 3
+EGO_DISTANCE = 15
 
 adversary1 = Car at adversary1_spawn,
    with blueprint 'vehicle.lincoln.mkz_2017',
@@ -61,7 +61,7 @@ adversary2 = Car at adversary2_spawn,
 
 adversary3 = Car at adversary3_spawn,
    with blueprint 'vehicle.lincoln.mkz_2017',
-   with behavior YieldToAny(adversary3_trajectory, ADVERSARY3_TARGET_SPEED, [], intersection, yield_to_ego=True)
+   with behavior YieldToEgo(adversary3_trajectory, ADVERSARY3_TARGET_SPEED, ego_spawn, EGO_DISTANCE, intersection)
 
 ego = Car at ego_spawn,
    with blueprint 'vehicle.lincoln.mkz_2017',

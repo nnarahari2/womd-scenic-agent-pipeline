@@ -1,8 +1,9 @@
 title: WOMD scenario 7f43171aded51651
 description: 'Auto-generated from pipeline YAML (scenario 7f43171aded51651). Assumptions:
   ego distance missing: used default 15 m; ego lane missing: assumed outside; car 648 maneuver
-  missing: assumed straight; car 637 speed missing: used default 8 m/s; car 637 maneuver missing:
-  assumed straight; car 648 moved to 23 m to keep 8 m from other cars in its lane.'
+  missing: assumed straight; car 637 is stationary in the YAML: speed set to 0 m/s; car 637
+  maneuver missing: assumed straight; car 648 moved to 23 m to keep 8 m from other cars in
+  its lane.'
 location:
   map: Town05
   site: PRIMARY_4WAY
@@ -30,8 +31,8 @@ agents:
     approach: south
     lane: inside
     distance_from_intersection: 31
-  initial_speed: 8
-  target_speed: 8
+  initial_speed: 0
+  target_speed: 0
   intent: straight
   vehicle_model: vehicle.lincoln.mkz_2017
 interaction:
