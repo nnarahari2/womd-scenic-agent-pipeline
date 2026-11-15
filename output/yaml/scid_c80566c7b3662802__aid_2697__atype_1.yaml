@@ -40,7 +40,7 @@ ego:
   id: 2697
   speed_mps: 7
   motion: decelerating
-  maneuver: going straight
+  maneuver: straight
   lane:
     description: null
     index_from_left: null
@@ -53,7 +53,7 @@ ego:
     right_m: null
     distance_m: null
   heading:
-    relative_to_intersection: going straight
+    relative_to_intersection: straight
   traffic_controls:
     traffic_light:
       present: null

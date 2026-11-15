@@ -2,7 +2,8 @@ title: WOMD scenario 6a996c806be3b611
 description: 'Auto-generated from pipeline YAML (scenario 6a996c806be3b611). Assumptions:
   ego distance missing: used default 15 m; ego lane missing: assumed outside; car 9 maneuver
   missing: assumed straight; car 2 maneuver missing: assumed straight; car 10 maneuver missing:
-  assumed straight.'
+  assumed straight; adversary2 queues behind another yielding car in its lane: stops 10 m
+  before the intersection instead of 2 m.'
 location:
   map: Town05
   site: PRIMARY_4WAY
@@ -50,6 +51,7 @@ interaction:
   behavior: yield_to ego
 - agent: adversary2
   behavior: yield_to ego
+  stop_buffer: 10
 - agent: adversary3
   behavior: yield_to ego
 termination:

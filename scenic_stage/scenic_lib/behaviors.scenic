@@ -20,7 +20,7 @@ model scenic.simulators.carla.model
 ##############################
 
 BRAKE_DECEL = 4.0          # m/s^2, nominal deceleration (documentary; SetBrakeAction uses [0,1])
-STOP_BUFFER = 2.0          # m, before intersection boundary for yield stop
+STOP_BUFFER = 2.0          # m, default distance before the intersection boundary where a yielding car stops (each Yield behavior takes an optional stop_buffer= to stop further back, e.g. a second car queued behind the first in the same lane)
 CLEARED_MARGIN = 15.0      # m, past intersection boundary to count as "cleared" -- must cover the FULL width of a real intersection crossing (typically 10-20m), not just its near edge. Was 1.0, which only confirmed the other agent had reached the intersection, not driven all the way through it -- found live: the waiting agent was resuming while the other agent was still only halfway across.
 RESUME_ACCEL = 2.0         # m/s^2,  acceleration after yield 
 STOP_TOLERANCE = 0.5       # m, tolerance for "reached stop location"
@@ -38,7 +38,7 @@ behavior FollowTrajectory(trajectory, target_speed):
     do FollowTrajectoryBehavior(target_speed=target_speed, trajectory=trajectory)
 
 
-behavior YieldTo(trajectory, target_speed, other, other_spawn, other_distance_to_intersection, intersection):
+behavior YieldTo(trajectory, target_speed, other, other_spawn, other_distance_to_intersection, intersection, stop_buffer=STOP_BUFFER):
     """
     yield_to <other>:
         1. Follow trajectory until STOP_BUFFER meters before intersection
@@ -67,7 +67,7 @@ behavior YieldTo(trajectory, target_speed, other, other_spawn, other_distance_to
     """
     try:
         do FollowTrajectoryBehavior(target_speed=target_speed, trajectory=trajectory)
-    interrupt when (distance from self to intersection) <= STOP_BUFFER:
+    interrupt when (distance from self to intersection) <= stop_buffer:
         while self.speed > SPEED_EPSILON:
             take SetBrakeAction(1.0)
         while (distance from other to other_spawn) < other_distance_to_intersection + CLEARED_MARGIN:
@@ -75,7 +75,7 @@ behavior YieldTo(trajectory, target_speed, other, other_spawn, other_distance_to
         do FollowTrajectoryBehavior(target_speed=target_speed, trajectory=trajectory)
 
 
-behavior YieldToEgo(trajectory, target_speed, ego_spawn, ego_distance_to_intersection, intersection):
+behavior YieldToEgo(trajectory, target_speed, ego_spawn, ego_distance_to_intersection, intersection, stop_buffer=STOP_BUFFER):
     """
     yield_to ego, usable by an agent that must be DECLARED BEFORE `ego`
     in the scenario file (e.g. because it's not the last Car statement).
@@ -101,7 +101,7 @@ behavior YieldToEgo(trajectory, target_speed, ego_spawn, ego_distance_to_interse
     """
     try:
         do FollowTrajectoryBehavior(target_speed=target_speed, trajectory=trajectory)
-    interrupt when (distance from self to intersection) <= STOP_BUFFER:
+    interrupt when (distance from self to intersection) <= stop_buffer:
         while self.speed > SPEED_EPSILON:
             take SetBrakeAction(1.0)
         while (distance from ego to ego_spawn) < ego_distance_to_intersection + CLEARED_MARGIN:
@@ -109,7 +109,7 @@ behavior YieldToEgo(trajectory, target_speed, ego_spawn, ego_distance_to_interse
         do FollowTrajectoryBehavior(target_speed=target_speed, trajectory=trajectory)
 
 
-behavior YieldToAny(trajectory, target_speed, others, other_spawns, other_distances, intersection, yield_to_ego=False, ego_spawn=None, ego_distance_to_intersection=0):
+behavior YieldToAny(trajectory, target_speed, others, other_spawns, other_distances, intersection, yield_to_ego=False, ego_spawn=None, ego_distance_to_intersection=0, stop_buffer=STOP_BUFFER):
     """
     yield_to <id1>, <id2>, ...   (several cars at once; NOT yet verified in CARLA)
         1. Follow trajectory until STOP_BUFFER meters before intersection
@@ -129,7 +129,7 @@ behavior YieldToAny(trajectory, target_speed, others, other_spawns, other_distan
     """
     try:
         do FollowTrajectoryBehavior(target_speed=target_speed, trajectory=trajectory)
-    interrupt when (distance from self to intersection) <= STOP_BUFFER:
+    interrupt when (distance from self to intersection) <= stop_buffer:
         while self.speed > SPEED_EPSILON:
             take SetBrakeAction(1.0)
         blocked = True

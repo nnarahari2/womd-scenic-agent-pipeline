@@ -39,6 +39,8 @@ DEFAULT_SPEED = 8.0          # m/s, used when speed is missing
 DEFAULT_DISTANCE = 15.0      # m from intersection, used when position is missing
 MIN_DISTANCE = 4.0
 MAX_DISTANCE = 45.0
+STOP_BUFFER = 2.0            # m, stop distance used by the yield behaviors (library default)
+QUEUE_GAP = 8.0              # m, extra stop distance for each yielding car already queued ahead in the same lane
 MIN_GAP = 8.0                # m between cars on the same approach + lane
 MAX_ADVERSARIES = 3
 VEHICLE_MODEL = "vehicle.lincoln.mkz_2017"
@@ -391,6 +393,30 @@ def order_adversaries(cars, relations):
     return ordered
 
 
+def queue_buffers(agents, behaviors):
+    """{agent_name: stop_buffer} for yielding cars queued behind another yielding car.
+
+    Two yielding cars on the same approach+lane would otherwise both stop at the
+    same spot and overlap, so the car further back stops QUEUE_GAP metres earlier
+    for each yielding car ahead of it.
+    """
+    out = {}
+    for a in agents:
+        if not behaviors.get(a["id"], "").startswith("yield_to"):
+            continue
+        key = (a["spawn"]["approach"], a["spawn"]["lane"])
+        ahead = [
+            b for b in agents
+            if b is not a
+            and (b["spawn"]["approach"], b["spawn"]["lane"]) == key
+            and b["spawn"]["distance_from_intersection"] < a["spawn"]["distance_from_intersection"]
+            and behaviors.get(b["id"], "").startswith("yield_to")
+        ]
+        if ahead:
+            out[a["id"]] = clean(STOP_BUFFER + QUEUE_GAP * len(ahead))
+    return out
+
+
 def convert(data):
     """Return (spec dict, notes). Raises Unsupported if the scenario is out of scope."""
     notes = []
@@ -438,6 +464,14 @@ def convert(data):
 
     agents = [agent_block("ego", ego)] + [agent_block(c["name"], c) for c in cars]
     interaction = [{"agent": a["id"], "behavior": behaviors[a["id"]]} for a in agents]
+    buffers = queue_buffers(agents, behaviors)
+    for entry in interaction:
+        if entry["agent"] in buffers:
+            entry["stop_buffer"] = buffers[entry["agent"]]
+            notes.append(
+                f"{entry['agent']} queues behind another yielding car in its lane: "
+                f"stops {clean(buffers[entry['agent']])} m before the intersection instead of {clean(STOP_BUFFER)} m"
+            )
 
     sid = get(data, "scenario", "sid")
     description = (

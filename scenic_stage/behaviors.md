@@ -37,10 +37,11 @@ The agent yields right-of-way to `<agent_id>` at the intersection. Implemented a
 4. Resume trajectory at `target_speed`.
 
 **Arguments:**
-- `YieldTo(trajectory, target_speed, other, other_spawn, other_distance_to_intersection, intersection)`.
-- `YieldToEgo(trajectory, target_speed, ego_spawn, ego_distance_to_intersection, intersection)`. The ego is declared last and cannot be passed in, so the behavior reads the global `ego` object.
+- `YieldTo(trajectory, target_speed, other, other_spawn, other_distance_to_intersection, intersection, stop_buffer=STOP_BUFFER)`.
+- `YieldToEgo(trajectory, target_speed, ego_spawn, ego_distance_to_intersection, intersection, stop_buffer=STOP_BUFFER)`. The ego is declared last and cannot be passed in, so the behavior reads the global `ego` object.
 
 **Notes:**
+- `stop_buffer` (optional, default `STOP_BUFFER` = 2 m) is where the car starts braking, measured from the intersection boundary. A car queued behind another yielding car in the same lane gets a larger value (2 m + 8 m per car ahead) so the cars do not stop on top of each other. All three yield behaviors accept it.
 - If `<agent_id>` never moves (a stopped agent), the yielding agent waits until scenario termination.
 - The yielding agent ignores everything except `<agent_id>`. To yield to several agents, use the multi-agent form below.
 

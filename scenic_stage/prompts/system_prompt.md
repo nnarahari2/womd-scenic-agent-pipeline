@@ -64,6 +64,8 @@ Declared in `scenic_lib/behaviors.scenic`. All behaviors assume physics is enabl
 
 `trajectory` is a list `[approach_lane, connecting_lane, exit_lane]` for intersection sites, or `[lane]` for straight-road sites.
 
+**Optional `stop_buffer`.** If an `interaction` entry has a `stop_buffer: <m>` key (only on yield behaviors), add `stop_buffer=<m>` as the LAST keyword argument of that agent's `YieldTo`, `YieldToEgo` or `YieldToAny` call, using the number exactly as written. It makes a car that is queued behind another yielding car in the same lane stop further back so the two cars do not overlap. If the key is absent, add nothing (the library default is used). Example: `YieldToEgo(adversary2_trajectory, ADVERSARY2_TARGET_SPEED, ego_spawn, EGO_DISTANCE, intersection, stop_buffer=10)`.
+
 For `stop_at stop_line_of_own_approach`, the stop point is computed as:
 ```
 <agent>_stop_point = OrientedPoint following roadDirection from <agent>_approach_lane.centerline[-1] for -STOP_BUFFER

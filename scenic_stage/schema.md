@@ -84,6 +84,16 @@ interaction:
     behavior: follow_trajectory
 ```
 
+An entry for a yield behavior may also carry an optional `stop_buffer` (metres). It is written by `to_spec.py` when a yielding car is queued behind another yielding car in the same lane, so the rear car stops further back:
+
+```yaml
+  - agent: adversary2
+    behavior: yield_to ego
+    stop_buffer: 10
+```
+
+Leave it out for every other entry. The library default is 2 m.
+
 ### Rules for referring to other agents
 
 - Every agent still has exactly one behavior entry.

@@ -3,7 +3,8 @@ WOMD scenario 6a996c806be3b611
 Auto-generated from pipeline YAML (scenario 6a996c806be3b611). Assumptions:
 ego distance missing: used default 15 m; ego lane missing: assumed outside; car 9 maneuver
 missing: assumed straight; car 2 maneuver missing: assumed straight; car 10 maneuver missing:
-assumed straight.
+assumed straight; adversary2 queues behind another yielding car in its lane: stops 10 m
+before the intersection instead of 2 m.
 """
 
 ## MAP AND MODEL
@@ -51,20 +52,20 @@ ADVERSARY3_TARGET_SPEED = 7
 EGO_DISTANCE = 15
 
 adversary1 = Car at adversary1_spawn,
-    with blueprint 'vehicle.lincoln.mkz_2017',
-    with behavior YieldToEgo(adversary1_trajectory, ADVERSARY1_TARGET_SPEED, ego_spawn, EGO_DISTANCE, intersection)
+   with blueprint 'vehicle.lincoln.mkz_2017',
+   with behavior YieldToEgo(adversary1_trajectory, ADVERSARY1_TARGET_SPEED, ego_spawn, EGO_DISTANCE, intersection)
 
 adversary2 = Car at adversary2_spawn,
-    with blueprint 'vehicle.lincoln.mkz_2017',
-    with behavior YieldToEgo(adversary2_trajectory, ADVERSARY2_TARGET_SPEED, ego_spawn, EGO_DISTANCE, intersection)
+   with blueprint 'vehicle.lincoln.mkz_2017',
+   with behavior YieldToEgo(adversary2_trajectory, ADVERSARY2_TARGET_SPEED, ego_spawn, EGO_DISTANCE, intersection, stop_buffer=10)
 
 adversary3 = Car at adversary3_spawn,
-    with blueprint 'vehicle.lincoln.mkz_2017',
-    with behavior YieldToEgo(adversary3_trajectory, ADVERSARY3_TARGET_SPEED, ego_spawn, EGO_DISTANCE, intersection)
+   with blueprint 'vehicle.lincoln.mkz_2017',
+   with behavior YieldToEgo(adversary3_trajectory, ADVERSARY3_TARGET_SPEED, ego_spawn, EGO_DISTANCE, intersection)
 
 ego = Car at ego_spawn,
-    with blueprint 'vehicle.lincoln.mkz_2017',
-    with behavior FollowTrajectory(ego_trajectory, EGO_TARGET_SPEED)
+   with blueprint 'vehicle.lincoln.mkz_2017',
+   with behavior FollowTrajectory(ego_trajectory, EGO_TARGET_SPEED)
 
 ## TERMINATION
 terminate when (distance from ego to ego_spawn) > 30
