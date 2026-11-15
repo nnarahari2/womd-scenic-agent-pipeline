@@ -2,9 +2,10 @@
 WOMD scenario 73eeff15f4ea2f4
 Auto-generated from pipeline YAML (scenario 73eeff15f4ea2f4). Assumptions: ego
 distance missing: used default 15 m; ego lane missing: assumed outside; car 2151 distance
-missing: used default 15 m; car 2151 maneuver missing: assumed straight; car 2152 distance
-missing: used default 15 m; car 2152 maneuver missing: assumed straight; car 2151 moved
-to 23 m to keep 8 m from other cars in its lane.
+12 m (assumed the ego is at the intersection centre); car 2151 maneuver missing: assumed
+straight; car 2152 distance 22.4 m (assumed the ego is at the intersection centre); car
+2152 maneuver missing: assumed straight; car 2151 moved to 23 m to keep 8 m from other cars
+in its lane.
 """
 
 ## MAP AND MODEL
@@ -36,24 +37,25 @@ adversary2_trajectory = [adversary2_approach_lane, adversary2_maneuver.connectin
 ## SPAWN POINTS
 ego_spawn = OrientedPoint following roadDirection from ego_approach_lane.centerline[-1] for -15
 adversary1_spawn = OrientedPoint following roadDirection from adversary1_approach_lane.centerline[-1] for -23
-adversary2_spawn = OrientedPoint following roadDirection from adversary2_approach_lane.centerline[-1] for -15
+adversary2_spawn = OrientedPoint following roadDirection from adversary2_approach_lane.centerline[-1] for -22.4
 
 ## SCENARIO
 EGO_TARGET_SPEED = 11
 ADVERSARY1_TARGET_SPEED = 2
 ADVERSARY2_TARGET_SPEED = 7
+EGO_DISTANCE = 15
 
 adversary1 = Car at adversary1_spawn,
-   with blueprint 'vehicle.lincoln.mkz_2017',
-   with behavior FollowTrajectory(adversary1_trajectory, ADVERSARY1_TARGET_SPEED)
+    with blueprint 'vehicle.lincoln.mkz_2017',
+    with behavior FollowTrajectory(adversary1_trajectory, ADVERSARY1_TARGET_SPEED)
 
 adversary2 = Car at adversary2_spawn,
-   with blueprint 'vehicle.lincoln.mkz_2017',
-   with behavior YieldToAny(adversary2_trajectory, ADVERSARY2_TARGET_SPEED, [], intersection, yield_to_ego=True)
+    with blueprint 'vehicle.lincoln.mkz_2017',
+    with behavior YieldToEgo(adversary2_trajectory, ADVERSARY2_TARGET_SPEED, ego_spawn, EGO_DISTANCE, intersection)
 
 ego = Car at ego_spawn,
-   with blueprint 'vehicle.lincoln.mkz_2017',
-   with behavior FollowTrajectory(ego_trajectory, EGO_TARGET_SPEED)
+    with blueprint 'vehicle.lincoln.mkz_2017',
+    with behavior FollowTrajectory(ego_trajectory, EGO_TARGET_SPEED)
 
 ## TERMINATION
 terminate when (distance from ego to ego_spawn) > 30

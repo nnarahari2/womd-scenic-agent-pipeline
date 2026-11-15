@@ -34,6 +34,7 @@
 - Is each agent approaching, entering, inside, or exiting the intersection?
 - Is a distance from the intersection center explicitly provided?
 - Is each agent on the same side of the intersection as the ego vehicle or another side?
+- If an agent is described as on the left or on the right of the intersection, record it as the left or right side of the intersection (left_of_intersection or right_of_intersection).
 - How does each agent's position relate to the previously extracted environment?
 
 ## Heading

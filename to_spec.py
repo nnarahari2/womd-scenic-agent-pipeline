@@ -133,12 +133,15 @@ def ego_spawn(data, notes):
         raise Unsupported(f"ego is already {state} the intersection")
 
     offset = offset_in_ego_frame(ego.get("position_relative_to_intersection"))
+    from_env = False
+    if offset is None:
+        offset = offset_in_ego_frame(get(data, "environment", "intersection_center"))
+        from_env = offset is not None
     if offset is not None:
         forward, side = offset
         distance = math.hypot(forward, side)
-        notes.append(
-            f"ego distance {clean(distance)} m from the intersection (from front/side numbers)"
-        )
+        source = "the environment's intersection center numbers" if from_env else "front/side numbers"
+        notes.append(f"ego distance {clean(distance)} m from the intersection (from {source})")
     elif num(get(ego, "position_relative_to_intersection", "distance_m")) is not None:
         distance = num(get(ego, "position_relative_to_intersection", "distance_m"))
         notes.append(f"ego distance {clean(distance)} m (distance_m)")
@@ -177,6 +180,7 @@ def ego_spawn(data, notes):
     return {
         "approach": "south", "lane": lane, "distance": distance,
         "speed": speed, "intent": intent, "offset": offset,
+        "inside": state == "inside",
     }
 
 
@@ -216,6 +220,10 @@ def choose_approach(agent, ego_lane):
         approach = "south"
     elif side == "opposite_side":
         approach = "north"
+    elif side == "left_of_intersection":
+        approach = "west"
+    elif side == "right_of_intersection":
+        approach = "east"
     if approach is None:
         return None
 
@@ -243,6 +251,9 @@ def agent_distance(agent, ego):
         return math.hypot(dx, dy), "from position relative to ego"
     if own is not None:
         return own, "from distance_m"
+    if offset is not None and ego.get("inside"):
+        # the ego is inside the intersection, so its own position is about the centre
+        return math.hypot(offset[0], offset[1]), "assuming the ego is at the intersection centre"
     return None, None
 
 
@@ -271,6 +282,8 @@ def build_agents(data, ego, notes):
             continue
         approach, lane = placement
         distance, how = agent_distance(agent, ego)
+        if how and how.startswith("assuming"):
+            notes.append(f"{label} distance {clean(distance)} m (assumed the ego is at the intersection centre)")
         if distance is None:
             distance = DEFAULT_DISTANCE
             notes.append(f"{label} distance missing: used default {clean(DEFAULT_DISTANCE)} m")

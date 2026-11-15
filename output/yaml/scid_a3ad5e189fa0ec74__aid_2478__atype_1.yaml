@@ -38,20 +38,20 @@ ego:
   id: 2478
   speed_mps: 9
   motion: accelerating
-  maneuver: straight
+  maneuver: going straight
   lane:
     description: null
     index_from_left: null
     index_from_right: null
-  intersection_state: null
+  intersection_state: approaching
   position_relative_to_intersection:
-    front_m: null
-    behind_m: 20
-    left_m: null
-    right_m: 10
+    front_m: 20.0
+    behind_m: null
+    left_m: 10.0
+    right_m: null
     distance_m: null
   heading:
-    relative_to_intersection: straight
+    relative_to_intersection: going straight
   traffic_controls:
     traffic_light:
       present: true
@@ -90,7 +90,7 @@ surrounding_agents:
     left_m: null
     right_m: null
     distance_m: 32
-    side: null
+    side: right_of_intersection
   heading:
     relative_to_intersection: toward
     relative_to_ego: left
@@ -158,32 +158,20 @@ interactions:
   leader_agent: null
   follower_agent: null
   ego_action: proceed straight and continue exiting the intersection
-  surrounding_action: yield to the ego agent
-  collision_risk: null
-- surrounding_agent_id: 756
-  type: no_interaction
-  yielding_agent: null
-  priority_agent: null
-  leader_agent: null
-  follower_agent: null
-  ego_action: no response needed
-  surrounding_action: no interaction expected
+  surrounding_action: yield to the ego
   collision_risk: null
 behaviors:
   ego:
-    name: continue_straight
+    name: proceed_straight
     parameters:
-      action: continue exiting the intersection
-      traffic_light: green
-      priority: right of way
+      continues_exiting_intersection: true
   surrounding_agents:
   - agent_id: 761
     name: yield
     parameters:
-      yielding_to: 2478
-      reason: ego has right of way at the green traffic light
+      yields_to: 2478
   - agent_id: 756
-    name: null
+    name: no_interaction_expected
     parameters: {}
 source:
   env_q:

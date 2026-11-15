@@ -52,9 +52,10 @@ Declared in `scenic_lib/behaviors.scenic`. All behaviors assume physics is enabl
 | YAML behavior | Scenic call | Arguments |
 |---|---|---|
 | `follow_trajectory` | `FollowTrajectory(trajectory, target_speed)` | Lane list and speed in m/s |
-| `yield_to <id>` | `YieldTo(trajectory, target_speed, <id>, intersection)` | Lane list, speed, other agent, intersection object |
-| `yield_to <id1>, <id2>[, ...]` (none of the ids is `ego`) | `YieldToAny(trajectory, target_speed, [<id1>, <id2>], intersection)` | Lane list, speed, LIST of other agents, intersection object |
-| `yield_to ego` or `yield_to ego, <id>[, ...]` (written by an adversary) | `YieldToAny(trajectory, target_speed, [<id>, ...], intersection, yield_to_ego=True)` | Same, with the other adversaries in the list (`[]` if none) and `yield_to_ego=True` |
+| `yield_to <id>` (single car, not `ego`; written by the ego or an adversary) | `YieldTo(trajectory, target_speed, <id>, <id>_spawn, <ID>_DISTANCE, intersection)` | Lane list, speed, the other agent, its spawn point, the constant holding its `distance_from_intersection`, intersection object |
+| `yield_to ego` (single; written by an adversary) | `YieldToEgo(trajectory, target_speed, ego_spawn, EGO_DISTANCE, intersection)` | Lane list, speed, the ego's spawn point, the constant holding the ego's `distance_from_intersection`, intersection object |
+| `yield_to <id1>, <id2>[, ...]` (several cars, none is `ego`) | `YieldToAny(trajectory, target_speed, [<id1>, <id2>], [<id1>_spawn, <id2>_spawn], [<ID1>_DISTANCE, <ID2>_DISTANCE], intersection)` | Lane list, speed, LIST of other agents, LIST of their spawn points, LIST of their distance constants, intersection object |
+| `yield_to ego, <id>[, ...]` (several cars including the ego; written by an adversary) | `YieldToAny(trajectory, target_speed, [<id>, ...], [<id>_spawn, ...], [<ID>_DISTANCE, ...], intersection, yield_to_ego=True, ego_spawn=ego_spawn, ego_distance_to_intersection=EGO_DISTANCE)` | Same, with only the NON-ego cars in the three lists, plus the three `ego` keywords |
 | `brake_when_distance_to <id> <= <m>` | `BrakeWhenClose(trajectory, target_speed, <id>, <m>)` | Lane list, speed, other agent, threshold |
 | `stop_at stop_line_of_own_approach` | `StopAtLocation(trajectory, target_speed, <stop_point>)` | Lane list, speed, named stop point |
 | `accelerate_to <new> when distance_to <id> <= <m>` | `AccelerateWhenCloseToAgent(trajectory, initial_speed, new_speed, <id>, <m>)` | Lane list, initial speed, new speed, other agent, threshold |
@@ -76,9 +77,9 @@ For `drive_then_brake`, `<spawn_point>` is the agent's own spawn OrientedPoint, 
 - Give EVERY agent its own set of variables, named exactly as in the examples: `<agent>_approach_lane`, `<agent>_maneuver`, `<agent>_trajectory`, `<agent>_spawn`, `<AGENT>_TARGET_SPEED`. Two cars on the same approach and lane each still get their own `<agent>_approach_lane` line (both may use the same `incomingLanes[N]`).
 - Declare the adversary Cars in numeric order (`adversary1`, `adversary2`, ...), then the ego LAST.
 - A behavior may name another adversary as an argument only if that adversary was declared earlier (a lower number). The YAML already follows this rule; do not reorder cars to get around it.
-- NEVER pass `ego` as an argument when building an adversary, because the ego does not exist yet at that point. For an adversary that yields to the ego, use `YieldToAny(..., yield_to_ego=True)` as shown in the library table and in Example 9.
-- Use `YieldToAny` only when `yield_to` lists more than one agent, or when an adversary yields to the ego. A plain `yield_to <id>` with a single non-ego agent still uses `YieldTo`.
-
+- NEVER pass `ego` as an argument when building an adversary, because the ego does not exist yet at that point. For an adversary that yields to the ego, use `YieldToEgo(...)` (ego only) or `YieldToAny(..., yield_to_ego=True, ...)` (ego plus other cars), as shown in the library table and in Example 9. They use `ego_spawn` and `EGO_DISTANCE`, which are plain values that already exist.
+- Use `YieldTo` or `YieldToEgo` when `yield_to` names exactly one agent. Use `YieldToAny` when it names more than one.
+- For EVERY agent that another agent yields to, define a constant `<AGENT>_DISTANCE` in the SCENARIO section, equal to that agent's `distance_from_intersection` (`EGO_DISTANCE`, `ADVERSARY1_DISTANCE`, ...). Define it next to the `<AGENT>_TARGET_SPEED` constants.
 ---
 
 ## Cheat sheet (authoritative location data)
@@ -341,6 +342,7 @@ adversary1_spawn = OrientedPoint following roadDirection from adversary1_approac
 ## SCENARIO
 EGO_TARGET_SPEED = 8
 ADVERSARY1_TARGET_SPEED = 8
+ADVERSARY1_DISTANCE = 15
 
 adversary1 = Car at adversary1_spawn,
    with blueprint 'vehicle.lincoln.mkz_2017',
@@ -348,7 +350,7 @@ adversary1 = Car at adversary1_spawn,
 
 ego = Car at ego_spawn,
    with blueprint 'vehicle.lincoln.mkz_2017',
-   with behavior YieldTo(ego_trajectory, EGO_TARGET_SPEED, adversary1, intersection)
+   with behavior YieldTo(ego_trajectory, EGO_TARGET_SPEED, adversary1, adversary1_spawn, ADVERSARY1_DISTANCE, intersection)
 
 ## TERMINATION
 terminate when (distance from ego to ego_spawn) > 30
@@ -939,6 +941,8 @@ adversary2_spawn = OrientedPoint following roadDirection from adversary2_approac
 EGO_TARGET_SPEED = 8
 ADVERSARY1_TARGET_SPEED = 8
 ADVERSARY2_TARGET_SPEED = 8
+ADVERSARY1_DISTANCE = 15
+ADVERSARY2_DISTANCE = 20
 
 adversary1 = Car at adversary1_spawn,
    with blueprint 'vehicle.lincoln.mkz_2017',
@@ -950,7 +954,7 @@ adversary2 = Car at adversary2_spawn,
 
 ego = Car at ego_spawn,
    with blueprint 'vehicle.lincoln.mkz_2017',
-   with behavior YieldToAny(ego_trajectory, EGO_TARGET_SPEED, [adversary1, adversary2], intersection)
+   with behavior YieldToAny(ego_trajectory, EGO_TARGET_SPEED, [adversary1, adversary2], [adversary1_spawn, adversary2_spawn], [ADVERSARY1_DISTANCE, ADVERSARY2_DISTANCE], intersection)
 
 ## TERMINATION
 terminate when (distance from ego to ego_spawn) > 30
@@ -1071,14 +1075,16 @@ EGO_TARGET_SPEED = 8
 ADVERSARY1_TARGET_SPEED = 8
 ADVERSARY2_TARGET_SPEED = 8
 ADVERSARY3_TARGET_SPEED = 8
+EGO_DISTANCE = 10
+ADVERSARY1_DISTANCE = 18
 
 adversary1 = Car at adversary1_spawn,
    with blueprint 'vehicle.lincoln.mkz_2017',
-   with behavior YieldToAny(adversary1_trajectory, ADVERSARY1_TARGET_SPEED, [], intersection, yield_to_ego=True)
+   with behavior YieldToEgo(adversary1_trajectory, ADVERSARY1_TARGET_SPEED, ego_spawn, EGO_DISTANCE, intersection)
 
 adversary2 = Car at adversary2_spawn,
    with blueprint 'vehicle.lincoln.mkz_2017',
-   with behavior YieldToAny(adversary2_trajectory, ADVERSARY2_TARGET_SPEED, [adversary1], intersection, yield_to_ego=True)
+   with behavior YieldToAny(adversary2_trajectory, ADVERSARY2_TARGET_SPEED, [adversary1], [adversary1_spawn], [ADVERSARY1_DISTANCE], intersection, yield_to_ego=True, ego_spawn=ego_spawn, ego_distance_to_intersection=EGO_DISTANCE)
 
 adversary3 = Car at adversary3_spawn,
    with blueprint 'vehicle.lincoln.mkz_2017',

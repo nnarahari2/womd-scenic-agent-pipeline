@@ -2,8 +2,8 @@
 WOMD scenario a3ad5e189fa0ec74
 Auto-generated from pipeline YAML (scenario a3ad5e189fa0ec74). Assumptions:
 ego distance 22.4 m from the intersection (from front/side numbers); ego lane missing: assumed
-outside; car 761 distance clamped to 45 m; car 761 maneuver missing: assumed straight; skipped
-car 756: already exiting the intersection.
+outside; car 761 maneuver missing: assumed straight; skipped car 756: already exiting the
+intersection.
 """
 
 ## MAP AND MODEL
@@ -29,15 +29,16 @@ adversary1_trajectory = [adversary1_approach_lane, adversary1_maneuver.connectin
 
 ## SPAWN POINTS
 ego_spawn = OrientedPoint following roadDirection from ego_approach_lane.centerline[-1] for -22.4
-adversary1_spawn = OrientedPoint following roadDirection from adversary1_approach_lane.centerline[-1] for -45
+adversary1_spawn = OrientedPoint following roadDirection from adversary1_approach_lane.centerline[-1] for -32.2
 
 ## SCENARIO
 EGO_TARGET_SPEED = 9
 ADVERSARY1_TARGET_SPEED = 7
+EGO_DISTANCE = 22.4
 
 adversary1 = Car at adversary1_spawn,
    with blueprint 'vehicle.lincoln.mkz_2017',
-   with behavior YieldToAny(adversary1_trajectory, ADVERSARY1_TARGET_SPEED, [], intersection, yield_to_ego=True)
+   with behavior YieldToEgo(adversary1_trajectory, ADVERSARY1_TARGET_SPEED, ego_spawn, EGO_DISTANCE, intersection)
 
 ego = Car at ego_spawn,
    with blueprint 'vehicle.lincoln.mkz_2017',

@@ -13,6 +13,7 @@
 - Which lane is the ego vehicle occupying?
 - Is the ego vehicle approaching, entering, inside, or exiting the intersection?
 - What distances or directions relative to the intersection are explicitly provided?
+- Which direction is each offset stated in? Record front, behind, left and right exactly as the answer states them. If the answer says "the intersection center is 20.0 meters in front of the ego agent and 10.0 meters on the left", then front_m is 20 and left_m is 10. Never swap front with behind or left with right.
 - How does the ego vehicle's described position relate to the environment information already extracted?
 
 ## Heading and Traffic Controls
@@ -35,4 +36,3 @@
 - Does the ego vehicle's motion agree with its described maneuver?
 - Are the ego vehicle's position and motion consistent with the existing environment information?
 - Do any differences between the ego Q&A and environment information represent a contradiction or different descriptions of the same situation?
-

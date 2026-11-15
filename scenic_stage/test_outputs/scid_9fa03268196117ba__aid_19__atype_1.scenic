@@ -1,8 +1,6 @@
 """
 WOMD scenario 9fa03268196117ba
-Auto-generated from pipeline YAML (scenario 9fa03268196117ba). Assumptions:
-ego distance missing: used default 15 m; ego lane missing: assumed outside; car 1 maneuver
-missing: assumed straight.
+Auto-generated from pipeline YAML (scenario 9fa03268196117ba). Assumptions: ego distance missing: used default 15 m; ego lane missing: assumed outside; car 1 maneuver missing: assumed straight.
 """
 
 ## MAP AND MODEL
@@ -33,10 +31,11 @@ adversary1_spawn = OrientedPoint following roadDirection from adversary1_approac
 ## SCENARIO
 EGO_TARGET_SPEED = 10
 ADVERSARY1_TARGET_SPEED = 5
+EGO_DISTANCE = 15
 
 adversary1 = Car at adversary1_spawn,
    with blueprint 'vehicle.lincoln.mkz_2017',
-   with behavior YieldToAny(adversary1_trajectory, ADVERSARY1_TARGET_SPEED, [], intersection, yield_to_ego=True)
+   with behavior YieldToEgo(adversary1_trajectory, ADVERSARY1_TARGET_SPEED, ego_spawn, EGO_DISTANCE, intersection)
 
 ego = Car at ego_spawn,
    with blueprint 'vehicle.lincoln.mkz_2017',

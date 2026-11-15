@@ -48,22 +48,23 @@ EGO_TARGET_SPEED = 4
 ADVERSARY1_TARGET_SPEED = 0
 ADVERSARY2_TARGET_SPEED = 5
 ADVERSARY3_TARGET_SPEED = 7
+EGO_DISTANCE = 15
 
 adversary1 = Car at adversary1_spawn,
-   with blueprint 'vehicle.lincoln.mkz_2017',
-   with behavior YieldToAny(adversary1_trajectory, ADVERSARY1_TARGET_SPEED, [], intersection, yield_to_ego=True)
+    with blueprint 'vehicle.lincoln.mkz_2017',
+    with behavior YieldToEgo(adversary1_trajectory, ADVERSARY1_TARGET_SPEED, ego_spawn, EGO_DISTANCE, intersection)
 
 adversary2 = Car at adversary2_spawn,
-   with blueprint 'vehicle.lincoln.mkz_2017',
-   with behavior YieldToAny(adversary2_trajectory, ADVERSARY2_TARGET_SPEED, [], intersection, yield_to_ego=True)
+    with blueprint 'vehicle.lincoln.mkz_2017',
+    with behavior YieldToEgo(adversary2_trajectory, ADVERSARY2_TARGET_SPEED, ego_spawn, EGO_DISTANCE, intersection)
 
 adversary3 = Car at adversary3_spawn,
-   with blueprint 'vehicle.lincoln.mkz_2017',
-   with behavior YieldToAny(adversary3_trajectory, ADVERSARY3_TARGET_SPEED, [], intersection, yield_to_ego=True)
+    with blueprint 'vehicle.lincoln.mkz_2017',
+    with behavior YieldToEgo(adversary3_trajectory, ADVERSARY3_TARGET_SPEED, ego_spawn, EGO_DISTANCE, intersection)
 
 ego = Car at ego_spawn,
-   with blueprint 'vehicle.lincoln.mkz_2017',
-   with behavior FollowTrajectory(ego_trajectory, EGO_TARGET_SPEED)
+    with blueprint 'vehicle.lincoln.mkz_2017',
+    with behavior FollowTrajectory(ego_trajectory, EGO_TARGET_SPEED)
 
 ## TERMINATION
 terminate when (distance from ego to ego_spawn) > 30
