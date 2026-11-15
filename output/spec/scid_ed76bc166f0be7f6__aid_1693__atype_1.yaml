@@ -1,7 +1,7 @@
 title: WOMD scenario ed76bc166f0be7f6
 description: 'Auto-generated from pipeline YAML (scenario ed76bc166f0be7f6). Assumptions:
   ego distance 5.1 m from the intersection (from front/side numbers); ego lane missing: assumed
-  outside; car 1672 maneuver missing: assumed straight.'
+  inside (the lane that allows a left turn); car 1672 maneuver missing: assumed straight.'
 location:
   map: Town05
   site: PRIMARY_4WAY
@@ -9,7 +9,7 @@ agents:
 - id: ego
   spawn:
     approach: south
-    lane: outside
+    lane: inside
     distance_from_intersection: 5.1
   initial_speed: 17
   target_speed: 17

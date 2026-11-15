@@ -153,16 +153,6 @@ def ego_spawn(data, notes):
     if clamped:
         notes.append(f"ego distance clamped to {clean(distance)} m")
 
-    lane_left = get(ego, "lane", "index_from_left")
-    lane_right = get(ego, "lane", "index_from_right")
-    if lane_left == 1:
-        lane = "inside"
-    elif lane_left is not None or lane_right is not None:
-        lane = "outside"
-    else:
-        lane = "outside"
-        notes.append("ego lane missing: assumed outside")
-
     maneuver = normalize_maneuver(ego.get("maneuver"))
     if maneuver == "u_turn":
         raise Unsupported("ego makes a u-turn")
@@ -171,6 +161,22 @@ def ego_spawn(data, notes):
     else:
         intent = "straight"
         notes.append("ego maneuver missing: assumed straight")
+
+    lane_left = get(ego, "lane", "index_from_left")
+    lane_right = get(ego, "lane", "index_from_right")
+    if lane_left == 1:
+        lane = "inside"
+    elif lane_left is not None or lane_right is not None:
+        lane = "outside"
+    elif intent == "left_turn":
+        lane = "inside"
+        notes.append("ego lane missing: assumed inside (the lane that allows a left turn)")
+    else:
+        lane = "outside"
+        notes.append("ego lane missing: assumed outside")
+    if intent == "left_turn" and lane == "outside":
+        lane = "inside"
+        notes.append("ego turns left, so its lane was set to inside (the outside lane has no left turn)")
 
     speed = num(ego.get("speed_mps"))
     if speed is None:

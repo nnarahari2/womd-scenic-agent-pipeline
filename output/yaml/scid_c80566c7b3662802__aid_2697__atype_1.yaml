@@ -14,7 +14,7 @@ scenario:
   - 1
   - 2
 environment:
-  intersection_type: 4 way intersection
+  intersection_type: 4-way intersection
   lane_count: null
   road_lane_description: null
   traffic_controls:
