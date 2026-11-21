@@ -1,8 +1,9 @@
 title: WOMD scenario 28d07a575c984ddf
 description: 'Auto-generated from pipeline YAML (scenario 28d07a575c984ddf). Assumptions:
-  ego distance missing: used default 15 m; ego lane missing: assumed outside; skipped car
-  894: already exiting the intersection; skipped car 893: already exiting the intersection;
-  skipped car 898: already exiting the intersection.'
+  ego distance 11 m from the intersection (from the environment''s intersection center numbers);
+  ego lane missing: assumed inside (the lane that allows a left turn); skipped car 894: already
+  exiting the intersection; skipped car 893: already exiting the intersection; skipped car
+  898: already exiting the intersection.'
 location:
   map: Town05
   site: PRIMARY_4WAY
@@ -10,8 +11,8 @@ agents:
 - id: ego
   spawn:
     approach: south
-    lane: outside
-    distance_from_intersection: 15
+    lane: inside
+    distance_from_intersection: 11
   initial_speed: 9
   target_speed: 9
   intent: left_turn

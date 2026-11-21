@@ -1,9 +1,10 @@
 title: WOMD scenario d8fa9f4e9c138bb7
 description: 'Auto-generated from pipeline YAML (scenario d8fa9f4e9c138bb7). Assumptions:
   ego distance missing: used default 15 m; ego lane missing: assumed outside; car 188 distance
-  missing: used default 15 m; car 188 maneuver missing: assumed straight; skipped agent #200:
-  no car id (pedestrian or other, not supported); skipped agent #201: no car id (pedestrian
-  or other, not supported).'
+  19 m (assumed the ego is at the intersection centre); car 188 is stationary in the YAML:
+  speed set to 0 m/s; car 188 maneuver missing: assumed straight; skipped agent #200: no car
+  id (pedestrian or other, not supported); skipped agent #201: no car id (pedestrian or other,
+  not supported).'
 location:
   map: Town05
   site: PRIMARY_4WAY
@@ -21,7 +22,7 @@ agents:
   spawn:
     approach: south
     lane: inside
-    distance_from_intersection: 15
+    distance_from_intersection: 19
   initial_speed: 0
   target_speed: 0
   intent: straight

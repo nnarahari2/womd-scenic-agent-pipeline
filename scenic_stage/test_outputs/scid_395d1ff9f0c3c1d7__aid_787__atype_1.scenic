@@ -1,9 +1,6 @@
 """
 WOMD scenario 395d1ff9f0c3c1d7
-Auto-generated from pipeline YAML (scenario 395d1ff9f0c3c1d7). Assumptions:
-ego distance missing: used default 15 m; ego lane missing: assumed outside; skipped car
-738: already exiting the intersection; skipped car 739: cannot tell which approach it is
-on; ignored yield 739 -> 787: one of the cars is not in the scenario.
+Auto-generated from pipeline YAML (scenario 395d1ff9f0c3c1d7). Assumptions: ego distance missing: used default 15 m; ego lane missing: assumed outside; skipped car 738: already exiting the intersection; skipped car 739: cannot tell which approach it is on; ignored yield 739 -> 787: one of the cars is not in the scenario.
 """
 
 ## MAP AND MODEL
@@ -29,8 +26,8 @@ ego_spawn = OrientedPoint following roadDirection from ego_approach_lane.centerl
 EGO_TARGET_SPEED = 11
 
 ego = Car at ego_spawn,
-   with blueprint 'vehicle.lincoln.mkz_2017',
-   with behavior FollowTrajectory(ego_trajectory, EGO_TARGET_SPEED)
+    with blueprint 'vehicle.lincoln.mkz_2017',
+    with behavior FollowTrajectory(ego_trajectory, EGO_TARGET_SPEED)
 
 ## TERMINATION
 terminate when (distance from ego to ego_spawn) > 30

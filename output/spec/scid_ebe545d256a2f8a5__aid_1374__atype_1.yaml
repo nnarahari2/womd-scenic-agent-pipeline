@@ -1,9 +1,11 @@
 title: WOMD scenario ebe545d256a2f8a5
 description: 'Auto-generated from pipeline YAML (scenario ebe545d256a2f8a5). Assumptions:
   ego distance 6.1 m from the intersection (from front/side numbers); ego lane missing: assumed
-  outside; car 1231 maneuver missing: assumed straight; car 1233 maneuver missing: assumed
-  straight; skipped car 1247: already exiting the intersection; car 1233 moved to 14.1 m to
-  keep 8 m from other cars in its lane.'
+  inside (the lane that allows a left turn); car 1231 maneuver missing: assumed straight;
+  car 1233 is stationary in the YAML: speed set to 0 m/s; car 1233 maneuver missing: assumed
+  straight; skipped car 1247: already exiting the intersection; car 1231 moved to 14.1 m to
+  keep 8 m from other cars in its lane; car 1233 moved to 22.1 m to keep 8 m from other cars
+  in its lane.'
 location:
   map: Town05
   site: PRIMARY_4WAY
@@ -11,7 +13,7 @@ agents:
 - id: ego
   spawn:
     approach: south
-    lane: outside
+    lane: inside
     distance_from_intersection: 6.1
   initial_speed: 7
   target_speed: 7
@@ -21,7 +23,7 @@ agents:
   spawn:
     approach: south
     lane: inside
-    distance_from_intersection: 6.4
+    distance_from_intersection: 14.1
   initial_speed: 1
   target_speed: 1
   intent: straight
@@ -29,8 +31,8 @@ agents:
 - id: adversary2
   spawn:
     approach: south
-    lane: outside
-    distance_from_intersection: 14.1
+    lane: inside
+    distance_from_intersection: 22.1
   initial_speed: 0
   target_speed: 0
   intent: straight

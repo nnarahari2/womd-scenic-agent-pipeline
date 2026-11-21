@@ -2,9 +2,9 @@
 WOMD scenario 72a773c12c26c762
 Auto-generated from pipeline YAML (scenario 72a773c12c26c762). Assumptions:
 ego distance missing: used default 15 m; ego lane missing: assumed outside; car 229 distance
-missing: used default 15 m; car 229 maneuver missing: assumed straight; skipped car 231:
-already exiting the intersection; skipped car 228: already exiting the intersection; car
-229 moved to 23 m to keep 8 m from other cars in its lane.
+15 m (assumed the ego is at the intersection centre); car 229 maneuver missing: assumed
+straight; skipped car 231: already exiting the intersection; skipped car 228: already exiting
+the intersection; car 229 moved to 23 m to keep 8 m from other cars in its lane.
 """
 
 ## MAP AND MODEL

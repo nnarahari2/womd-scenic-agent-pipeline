@@ -1,8 +1,8 @@
 title: WOMD scenario 9de21806a7345502
 description: 'Auto-generated from pipeline YAML (scenario 9de21806a7345502). Assumptions:
   ego distance 7 m from the intersection (from front/side numbers); ego lane missing: assumed
-  outside; car 307 distance clamped to 45 m; car 307 maneuver missing: assumed straight; ignored
-  yield surrounding agent -> ego: one of the cars is not in the scenario.'
+  outside; car 307 distance clamped to 45 m; car 307 maneuver missing: assumed straight; yield
+  surrounding agent -> ego read as car 307 -> car 557.'
 location:
   map: Town05
   site: PRIMARY_4WAY
@@ -29,7 +29,7 @@ interaction:
 - agent: ego
   behavior: follow_trajectory
 - agent: adversary1
-  behavior: follow_trajectory
+  behavior: yield_to ego
 termination:
 - distance_traveled: 30
 - time_elapsed: 30

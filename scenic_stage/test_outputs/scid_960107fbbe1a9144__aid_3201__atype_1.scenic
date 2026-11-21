@@ -2,9 +2,9 @@
 WOMD scenario 960107fbbe1a9144
 Auto-generated from pipeline YAML (scenario 960107fbbe1a9144). Assumptions:
 ego distance missing: used default 15 m; ego lane missing: assumed outside; car 1278 distance
-missing: used default 15 m; car 1278 maneuver missing: assumed straight; skipped car 1300:
-cannot tell which approach it is on; skipped car 1297: already exiting the intersection;
-ignored yield 1300 -> 3201: one of the cars is not in the scenario.
+4.5 m (assumed the ego is at the intersection centre); car 1278 maneuver missing: assumed
+straight; skipped car 1300: cannot tell which approach it is on; skipped car 1297: already
+exiting the intersection; ignored yield 1300 -> 3201: one of the cars is not in the scenario.
 """
 
 ## MAP AND MODEL
@@ -30,7 +30,7 @@ adversary1_trajectory = [adversary1_approach_lane, adversary1_maneuver.connectin
 
 ## SPAWN POINTS
 ego_spawn = OrientedPoint following roadDirection from ego_approach_lane.centerline[-1] for -15
-adversary1_spawn = OrientedPoint following roadDirection from adversary1_approach_lane.centerline[-1] for -15
+adversary1_spawn = OrientedPoint following roadDirection from adversary1_approach_lane.centerline[-1] for -4.5
 
 ## SCENARIO
 EGO_TARGET_SPEED = 4

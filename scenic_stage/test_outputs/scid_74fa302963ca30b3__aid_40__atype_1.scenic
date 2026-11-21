@@ -1,12 +1,13 @@
 """
 WOMD scenario 74fa302963ca30b3
 Auto-generated from pipeline YAML (scenario 74fa302963ca30b3). Assumptions:
-ego distance 13.3 m from the intersection (from front/side numbers); ego lane missing: assumed
-outside; skipped car 2: cannot tell which approach it is on; skipped car 9: cannot tell
-which approach it is on; skipped car 15: cannot tell which approach it is on; ignored yield
-surrounding_agent -> ego: one of the cars is not in the scenario; ignored yield surrounding_agent
--> ego: one of the cars is not in the scenario; ignored yield surrounding_agent -> ego: one of
-the cars is not in the scenario.
+  ego distance 13.3 m from the intersection (from front/side numbers); ego lane missing: assumed
+  outside; skipped car 2: cannot tell which approach it is on; skipped car 9: cannot tell
+  which approach it is on; skipped car 15: cannot tell which approach it is on; yield surrounding_agent
+  -> ego read as car 2 -> car 40; ignored yield 2 -> 40: one of the cars is not in the scenario;
+  yield surrounding_agent -> ego read as car 9 -> car 40; ignored yield 9 -> 40: one of the
+  cars is not in the scenario; yield surrounding_agent -> ego read as car 15 -> car 40; ignored
+  yield 15 -> 40: one of the cars is not in the scenario.
 """
 
 ## MAP AND MODEL

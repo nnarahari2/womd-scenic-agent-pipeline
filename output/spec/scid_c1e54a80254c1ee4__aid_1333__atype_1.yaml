@@ -1,13 +1,13 @@
 title: WOMD scenario c1e54a80254c1ee4
 description: 'Auto-generated from pipeline YAML (scenario c1e54a80254c1ee4). Assumptions:
   ego distance 15 m from the intersection (from front/side numbers); ego lane missing: assumed
-  outside; car 1086 speed missing: used default 8 m/s; car 1086 maneuver missing: assumed
-  straight; car 1088 speed missing: used default 8 m/s; car 1088 maneuver missing: assumed
-  straight; car 1087 speed missing: used default 8 m/s; car 1087 maneuver missing: assumed
-  straight; car 1088 moved to 26.4 m to keep 8 m from other cars in its lane; ignored yield
-  surrounding_agent -> ego: one of the cars is not in the scenario; ignored yield surrounding_agent
-  -> ego: one of the cars is not in the scenario; ignored yield surrounding_agent -> ego:
-  one of the cars is not in the scenario.'
+  outside; car 1086 is stationary in the YAML: speed set to 0 m/s; car 1086 maneuver missing:
+  assumed straight; car 1088 is stationary in the YAML: speed set to 0 m/s; car 1088 maneuver
+  missing: assumed straight; car 1087 is stationary in the YAML: speed set to 0 m/s; car 1087
+  maneuver missing: assumed straight; car 1088 moved to 26.4 m to keep 8 m from other cars
+  in its lane; yield surrounding_agent -> ego read as car 1086 -> car 1333; yield surrounding_agent
+  -> ego read as car 1088 -> car 1333; yield surrounding_agent -> ego read as car 1087 ->
+  car 1333.'
 location:
   map: Town05
   site: PRIMARY_4WAY
@@ -26,8 +26,8 @@ agents:
     approach: north
     lane: inside
     distance_from_intersection: 8
-  initial_speed: 8
-  target_speed: 8
+  initial_speed: 0
+  target_speed: 0
   intent: straight
   vehicle_model: vehicle.lincoln.mkz_2017
 - id: adversary2
@@ -35,8 +35,8 @@ agents:
     approach: east
     lane: inside
     distance_from_intersection: 18.4
-  initial_speed: 8
-  target_speed: 8
+  initial_speed: 0
+  target_speed: 0
   intent: straight
   vehicle_model: vehicle.lincoln.mkz_2017
 - id: adversary3
@@ -44,19 +44,19 @@ agents:
     approach: east
     lane: inside
     distance_from_intersection: 26.4
-  initial_speed: 8
-  target_speed: 8
+  initial_speed: 0
+  target_speed: 0
   intent: straight
   vehicle_model: vehicle.lincoln.mkz_2017
 interaction:
 - agent: ego
   behavior: follow_trajectory
 - agent: adversary1
-  behavior: follow_trajectory
+  behavior: yield_to ego
 - agent: adversary2
-  behavior: follow_trajectory
+  behavior: yield_to ego
 - agent: adversary3
-  behavior: follow_trajectory
+  behavior: yield_to ego
 termination:
 - distance_traveled: 30
 - time_elapsed: 30
