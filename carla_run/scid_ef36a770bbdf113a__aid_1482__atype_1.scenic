@@ -44,5 +44,5 @@ ego = Car at ego_spawn,
    with behavior FollowTrajectory(ego_trajectory, EGO_TARGET_SPEED)
 
 ## TERMINATION
-terminate when (distance from ego to ego_spawn) > 60
-terminate after 30 seconds
+terminate when (distance from ego to ego_spawn) > 150
+terminate after 40 seconds

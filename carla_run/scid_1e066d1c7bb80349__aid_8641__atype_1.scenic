@@ -45,5 +45,5 @@ ego = Car at ego_spawn,
    with behavior YieldTo(ego_trajectory, EGO_TARGET_SPEED, adversary1, adversary1_spawn, ADVERSARY1_DISTANCE, intersection)
 
 ## TERMINATION
-terminate when (distance from ego to ego_spawn) > 60
-terminate after 30 seconds
+terminate when (distance from ego to ego_spawn) > 150
+terminate after 40 seconds

@@ -1,0 +1,2 @@
+scenario,run,status,error,sim_seconds,ego_distance_m,collision,collision_with,min_gap_m,car_car_overlap,ego_intent_spec,ego_heading_change_deg,maneuver_ok,ego_yield,adversaries,yields_in_spec,yields_seen
+c80566c7,1,ok,,40.0,126.8,False,,,,STRAIGHT,-2.0,True,no yield peak=6.7 low=0.0 slowed,,0,0

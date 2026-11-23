@@ -1,0 +1,8 @@
+scenario,run,status,error,sim_seconds,ego_distance_m,collision,collision_with,min_gap_m,car_car_overlap,ego_intent_spec,ego_heading_change_deg,maneuver_ok,ego_yield,adversaries,yields_in_spec,yields_seen
+14df71e4,1,ok,,10.0,30.0,False,,2.1,,STRAIGHT,1.0,True,no yield peak=5.2 low=2.9 kept going,adversary1[yield peak=1.5 low=0.0 slowed] adversary2[yield peak=0.7 low=0.7 stationary] adversary3[yield peak=0.7 low=0.7 stationary],1,1
+9b8ab0e7,1,ok,,10.5,30.0,False,,1.6,,STRAIGHT,1.0,True,no yield peak=5.1 low=2.4 slowed,adversary1[follow peak=2.4 low=1.1 slowed] adversary2[yield peak=0.0 low=0.0 stationary] adversary3[yield peak=0.0 low=0.0 stationary],0,0
+aef8fcbd,1,ok,,11.0,40.9,False,,30.3,,RIGHT_TURN,-94.0,True,no yield peak=5.3 low=3.9 kept going,adversary1[follow peak=0.0 low=0.0 stationary] adversary2[yield peak=1.5 low=1.4 kept going] adversary3[yield peak=1.5 low=1.4 kept going],2,0
+9a272495,1,ok,,8.2,30.1,False,,1.6,,STRAIGHT,1.0,True,no yield peak=5.3 low=5.0 kept going,adversary1[follow peak=5.3 low=5.0 kept going] adversary2[follow peak=1.5 low=1.5 kept going] adversary3[yield peak=2.4 low=2.3 kept going],1,0
+7f43171a,1,ok,,11.3,40.8,False,,3.1,,RIGHT_TURN,-94.0,True,no yield peak=5.4 low=3.4 kept going,adversary1[yield peak=2.4 low=0.0 slowed] adversary2[follow peak=0.0 low=0.0 stationary],1,1
+47a1bf35,1,ok,,17.3,40.8,False,,12.4,,RIGHT_TURN,-94.0,True,yield peak=5.2 low=0.0 slowed,adversary1[follow peak=5.4 low=5.1 kept going],1,1
+9b39b6fa,1,ok,,10.1,32.7,False,,3.1,,LEFT_TURN,66.0,True,no yield peak=5.4 low=3.4 kept going,adversary1[follow peak=0.0 low=0.0 stationary] adversary2[follow peak=0.0 low=0.0 stationary] adversary3[yield peak=0.0 low=0.0 stationary],0,0

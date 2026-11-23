@@ -1,0 +1,51 @@
+"""
+WOMD scenario 7f8fe4b1dbb1d0a
+Auto-generated from pipeline YAML (scenario 7f8fe4b1dbb1d0a). Assumptions: ego
+distance missing: used default 15 m; ego lane missing: assumed inside (the lane that allows
+a left turn); car 28 distance 12 m (assumed the ego is at the intersection centre); car
+28 maneuver missing: assumed straight; skipped car 29: cannot tell which approach it is
+on; car 28 moved to 23 m to keep 8 m from other cars in its lane; ignored yield 29 -> 2119:
+one of the cars is not in the scenario.
+"""
+
+## MAP AND MODEL
+param map = localPath('/home/nitya/CARLA/CarlaUE4/Content/Carla/Maps/OpenDrive/Town05.xodr')
+param carla_map = 'Town05'
+model scenic.simulators.carla.model
+
+from scenic_lib.behaviors import *
+
+## LOCATION
+intersection = list(filter(lambda i: i.is4Way, network.intersections))[10]
+ego_approach_lane = intersection.incomingLanes[0]
+adversary1_approach_lane = intersection.incomingLanes[0]
+
+## TRAJECTORIES
+ego_maneuver = Uniform(*filter(lambda m: m.type is ManeuverType.LEFT_TURN,
+                              ego_approach_lane.maneuvers))
+ego_trajectory = [ego_approach_lane, ego_maneuver.connectingLane, ego_maneuver.endLane]
+
+adversary1_maneuver = Uniform(*filter(lambda m: m.type is ManeuverType.STRAIGHT,
+                                     adversary1_approach_lane.maneuvers))
+adversary1_trajectory = [adversary1_approach_lane, adversary1_maneuver.connectingLane, adversary1_maneuver.endLane]
+
+## SPAWN POINTS
+ego_spawn = OrientedPoint following roadDirection from ego_approach_lane.centerline[-1] for -15
+adversary1_spawn = OrientedPoint following roadDirection from adversary1_approach_lane.centerline[-1] for -23
+
+## SCENARIO
+EGO_TARGET_SPEED = 14
+ADVERSARY1_TARGET_SPEED = 3
+EGO_DISTANCE = 15
+
+adversary1 = Car at adversary1_spawn,
+    with blueprint 'vehicle.lincoln.mkz_2017',
+    with behavior YieldToEgo(adversary1_trajectory, ADVERSARY1_TARGET_SPEED, ego_spawn, EGO_DISTANCE, intersection)
+
+ego = Car at ego_spawn,
+    with blueprint 'vehicle.lincoln.mkz_2017',
+    with behavior FollowTrajectory(ego_trajectory, EGO_TARGET_SPEED)
+
+## TERMINATION
+terminate when (distance from ego to ego_spawn) > 150
+terminate after 40 seconds
