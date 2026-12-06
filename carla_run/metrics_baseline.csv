@@ -1,0 +1,51 @@
+scenario,run,status,error,sim_seconds,ego_distance_m,collision,collision_with,min_gap_m,car_car_overlap,ego_intent_spec,ego_heading_change_deg,maneuver_ok,ego_yield,adversaries,yields_in_spec,yields_seen,ego_maneuver_from_yaml,needs_rerun
+14df71e4,1,error,InvalidScenarioError: Object at (0 @ 9) does not fit in container,,,,,,,,,,,,,,straight,False
+1e066d1c,1,ok,,40.0,2.6,False,,17.1,,UNKNOWN,-0.0,,no yield peak=6.0 low=0.0 slowed,adversary0[follow peak=6.0 low=0.0 slowed],0.0,0.0,left,False
+1feefa07,1,error,InvalidScenarioError: Object at (18 @ 0) intersects object at (19 @ 0),,,,,,,,,,,,,,right,False
+28d07a57,1,ok,,40.0,4.5,False,,2.6,,UNKNOWN,-1.0,,no yield peak=9.0 low=0.0 slowed,adversary1[follow peak=6.0 low=0.0 slowed] adversary2[follow peak=17.0 low=0.0 slowed] adversary3[follow peak=18.0 low=0.0 slowed],0.0,0.0,left,False
+35ff8c73,1,ok,,40.0,8.9,False,,7.1,,UNKNOWN,-3.0,,no yield peak=15.0 low=0.0 slowed,adversary0[follow peak=4.0 low=0.0 slowed] adversary2[follow peak=0.0 low=0.0 stationary],0.0,0.0,left,False
+37ef64cb,1,ok,,40.0,3.8,False,,10.1,,UNKNOWN,-0.0,,no yield peak=8.0 low=0.0 slowed,adversary0[follow peak=5.0 low=0.0 slowed],0.0,0.0,straight,False
+395d1ff9,1,ok,,40.0,5.7,False,,11.5,,UNKNOWN,-1.0,,no yield peak=11.0 low=0.0 slowed,adversary0[follow peak=18.0 low=0.0 slowed] adversary1[follow peak=9.0 low=0.0 slowed],0.0,0.0,right,False
+3feee611,1,error,InvalidScenarioError: Object at (0 @ -18) does not fit in container,,,,,,,,,,,,,,left,False
+407dfb59,1,error,InvalidScenarioError: Object at (0 @ -3) intersects object at (0 @ 0),,,,,,,,,,,,,,straight,False
+47a1bf35,1,ok,,40.0,5.2,False,,13.4,,UNKNOWN,-2.0,,no yield peak=10.0 low=0.0 slowed,adversary0[follow peak=13.0 low=0.0 slowed],0.0,0.0,right,False
+4a8a0937,1,error,InvalidScenarioError: Object at (0 @ 9) does not fit in container,,,,,,,,,,,,,,u-turn,False
+4b6efbc0,1,ok,,40.0,5.7,False,,19.1,,UNKNOWN,-1.0,,no yield peak=11.0 low=0.0 slowed,adversary0[follow peak=0.0 low=0.0 stationary],0.0,0.0,straight,False
+4d25197a,1,ok,,40.0,5.2,False,,6.1,,UNKNOWN,-2.0,,no yield peak=10.0 low=0.0 slowed,adversary0[follow peak=9.0 low=0.0 slowed] adversary1[follow peak=0.0 low=0.0 stationary],0.0,0.0,left,False
+54aa65a0,1,ok,,40.0,1.7,False,,9.1,,UNKNOWN,-0.0,,no yield peak=4.0 low=0.0 slowed,adversary0[follow peak=1.0 low=1.0 stationary],0.0,0.0,right,False
+55944188,1,error,InvalidScenarioError: Object at (0 @ 13) does not fit in container,,,,,,,,,,,,,,left,False
+5ae55258,1,ok,,40.0,3.8,False,,12.1,,UNKNOWN,-0.0,,no yield peak=8.0 low=0.0 slowed,adversary0[follow peak=6.0 low=0.0 slowed] adversary1[follow peak=7.0 low=0.0 slowed],0.0,0.0,u-turn,False
+5b9daa6f,1,ok,,40.0,8.6,False,,19.1,,UNKNOWN,-4.0,,no yield peak=14.0 low=0.0 slowed,adversary0[follow peak=6.0 low=0.0 slowed],0.0,0.0,right,False
+5d3195c8,1,error,InvalidScenarioError: Object at (16 @ 0) intersects object at (17 @ 0),,,,,,,,,,,,,,right,False
+6a996c80,1,error,InvalidScenarioError: Object at (0 @ 18) does not fit in container,,,,,,,,,,,,,,straight,False
+6cc89654,1,error,InvalidScenarioError: Object at (20 @ 0) intersects object at (22 @ 0),,,,,,,,,,,,,,right,False
+72a773c1,1,error,InvalidScenarioError: Object at (1 @ 0) intersects object at (0 @ 0),,,,,,,,,,,,,,straight,False
+73eeff15,1,ok,,40.0,5.7,False,,8.1,,UNKNOWN,-1.0,,no yield peak=11.0 low=0.0 slowed,adversary0[follow peak=2.0 low=0.0 slowed] adversary1[follow peak=7.0 low=0.0 slowed],0.0,0.0,straight,False
+74fa3029,1,error,InvalidScenarioError: Object at (0 @ -13) does not fit in container,,,,,,,,,,,,,,straight,False
+74fbdcf9,1,ok,,40.0,3.8,False,,14.3,,UNKNOWN,-0.0,,no yield peak=8.0 low=0.0 slowed,adversary0[follow peak=17.0 low=0.0 slowed],0.0,0.0,right,False
+75c63f5f,1,ok,,40.0,8.6,False,,11.1,,UNKNOWN,-4.0,,no yield peak=14.0 low=0.0 slowed,adversary0[follow peak=2.0 low=0.0 slowed],0.0,0.0,right,False
+7f43171a,1,error,InvalidScenarioError: Object at (-19 @ 4) does not fit in container,,,,,,,,,,,,,,right,False
+7f8fe4b1,1,ok,,40.0,8.6,False,,8.1,,UNKNOWN,-4.0,,no yield peak=14.0 low=0.0 slowed,adversary0[follow peak=3.0 low=0.0 slowed] adversary2[follow peak=2.0 low=0.0 slowed],0.0,0.0,left,False
+8a770397,1,error,InvalidScenarioError: Object at (0 @ -3) intersects object at (0 @ 0),,,,,,,,,,,,,,straight,False
+938f1e04,1,error,InvalidScenarioError: Object at (18 @ 0) intersects object at (16 @ 0),,,,,,,,,,,,,,u-turn,False
+960107fb,1,error,InvalidScenarioError: Object at (-2 @ 0) intersects object at (0 @ 0),,,,,,,,,,,,,,straight,False
+9a272495,1,error,InvalidScenarioError: Object at (-1 @ 0) intersects object at (0 @ 0),,,,,,,,,,,,,,straight,False
+9b39b6fa,1,error,InvalidScenarioError: Object at (0 @ -16) does not fit in container,,,,,,,,,,,,,,left,False
+9b8ab0e7,1,error,InvalidScenarioError: Object at (0 @ -10) does not fit in container,,,,,,,,,,,,,,straight,False
+9de21806,1,ok,,40.0,3.2,False,,8.1,,UNKNOWN,-0.0,,no yield peak=7.0 low=0.0 slowed,adversary0[follow peak=14.0 low=0.0 slowed],0.0,0.0,right,False
+9fa03268,1,ok,,40.0,5.2,False,,29.1,,UNKNOWN,-2.0,,no yield peak=10.0 low=0.0 slowed,adversary0[follow peak=5.0 low=0.0 slowed],0.0,0.0,left,False
+a3ad5e18,1,ok,,40.0,4.5,False,,17.7,,UNKNOWN,-1.0,,no yield peak=9.0 low=0.0 slowed,adversary0[follow peak=7.0 low=0.0 slowed] adversary2[follow peak=18.0 low=0.0 slowed],0.0,0.0,straight,False
+a675349a,1,error,InvalidScenarioError: Object at (-1 @ 0) intersects object at (0 @ 0),,,,,,,,,,,,,,left,False
+acb03d5c,1,error,InvalidScenarioError: Object at (0 @ -3) intersects object at (0 @ 0),,,,,,,,,,,,,,straight,False
+ad121b23,1,error,InvalidScenarioError: Object at (0 @ -11) does not fit in container,,,,,,,,,,,,,,left,False
+aecf896c,1,error,InvalidScenarioError: Object at (12 @ 0) intersects object at (13 @ 0),,,,,,,,,,,,,,straight,False
+aef8fcbd,1,ok,,40.0,4.5,False,,7.8,,UNKNOWN,-1.0,,no yield peak=9.0 low=0.0 slowed,adversary0[follow peak=2.0 low=0.0 slowed] adversary1[follow peak=2.0 low=0.0 slowed] adversary3[follow peak=0.0 low=0.0 stationary],0.0,0.0,right,False
+c1e54a80,1,error,InvalidScenarioError: Object at (16 @ 0) intersects object at (14 @ 0),,,,,,,,,,,,,,straight,False
+c80566c7,1,error,InvalidScenarioError: Object at (0 @ 19) does not fit in container,,,,,,,,,,,,,,straight,False
+cdcf19e4,1,ok,,40.0,1.3,False,,7.8,,UNKNOWN,-0.0,,no yield peak=3.0 low=0.0 slowed,adversary0[follow peak=9.0 low=0.0 slowed] adversary1[follow peak=1.0 low=1.0 stationary] adversary2[follow peak=12.0 low=0.0 slowed],0.0,0.0,right,False
+d12ed9da,1,error,"RuntimeError: time-out of 10000ms while waiting for the simulator, make sure the simulator is ready and connected to 127.0.0.1:2000",,,,,,,,,,,,,,straight,True
+d79d80e7,1,error,"RuntimeError: time-out of 10000ms while waiting for the simulator, make sure the simulator is ready and connected to 127.0.0.1:2000",,,,,,,,,,,,,,right,True
+d8fa9f4e,1,error,InvalidScenarioError: Object at (2 @ 0) intersects object at (0 @ 0),,,,,,,,,,,,,,straight,False
+ebe545d2,1,error,InvalidScenarioError: Object at (0 @ 3) intersects object at (0 @ 0),,,,,,,,,,,,,,left,False
+ed76bc16,1,error,"RuntimeError: time-out of 10000ms while waiting for the simulator, make sure the simulator is ready and connected to 127.0.0.1:2000",,,,,,,,,,,,,,left,True
+ef36a770,1,error,"RuntimeError: time-out of 10000ms while waiting for the simulator, make sure the simulator is ready and connected to 127.0.0.1:2000",,,,,,,,,,,,,,left,True
